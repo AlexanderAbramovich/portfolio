@@ -6,6 +6,12 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const PROD = /production\.html$/.test(location.pathname);
   const DESIGN_URL = location.pathname.includes('/lab/') ? 'home.html' : './';   // в лаборатории главная = home.html, на сайте — корень
+  // «страница разобрана» (readyState interactive) — раньше DOMContentLoaded, который ждёт модули (на главной three.js с CDN)
+  const onParsed = (fn) => {
+    if (document.readyState !== 'loading') return fn();
+    const f = () => { if (document.readyState !== 'loading') { document.removeEventListener('readystatechange', f); fn(); } };
+    document.addEventListener('readystatechange', f);
+  };
   const st = document.createElement('style');
   st.textContent = `
   .mode { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; display:flex; padding:4px; border-radius:30px;
@@ -53,7 +59,7 @@
     tone(); new MutationObserver(() => setTimeout(tone, 420)).observe(hdr, { attributes: true, attributeFilter: ['class'] });
     m._place = place;
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  onParsed(mount);
 
   /* ——— полосы скорости ——— */
   const streaks = (cv, dir) => {
@@ -96,19 +102,25 @@
   };
   const read = () => { try { const v = sessionStorage.getItem('whip'); sessionStorage.removeItem('whip'); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
 
+  const OUT_MS = 420, IN_MS = 640;   // уход и влёт; было 560 и 760 — переход целиком тянулся полторы секунды
+
   /* ——— прилетели сюда пролётом: заслонка уезжает, страница влетает с той же стороны и тормозит ——— */
+  // Whip.landed — обещание «страница приземлилась»: тяжёлое (3D-голова на главной) страница запускает после него, иначе рывки посреди пролёта
+  let landed = Promise.resolve();
   const came = read();
   if (came && !RM.matches) {
-    const dir = came.dir;
+    let done; landed = new Promise((r) => { done = r; });
+    const dir = came.dir, root = document.documentElement;
     const w = document.createElement('div'); w.className = 'whip'; w.setAttribute('aria-hidden', 'true');
     w.style.setProperty('--whip-bg', came.bg);
     w.innerHTML = '<div class="pan"></div><canvas></canvas>';
-    (document.body || document.documentElement).appendChild(w);
+    (document.body || root).appendChild(w);
     const pan = w.querySelector('.pan'), sk = streaks(w.querySelector('canvas'), dir); sk.a = 1;
     const go = () => {
       const els = movers(), dev = blurSvg();
+      root.style.backgroundColor = came.bg;     // щель между влетающей страницей и заслонкой — в цвет заслонки (у главной фон html тёмный: была чёрная полоса); в <head> страницы это же ставится с первого кадра
       els.forEach((e) => { e.classList.add('whip-go'); e.style.filter = 'url(#whipBlur)'; });
-      anim(760, (k) => {
+      anim(IN_MS, (k) => {
         const e = ease(k), off = (1 - e) * 38 * dir;
         els.forEach((el) => { el.style.transform = `translate3d(${off}vw,0,0) skewX(${(1 - e) * -4 * dir}deg)`; });
         dev.setAttribute('stdDeviation', `${(1 - e) * 70} 0`);
@@ -116,11 +128,25 @@
         sk.a = 1 - e;
       }, () => {
         els.forEach((el) => { el.classList.remove('whip-go'); el.style.transform = ''; el.style.filter = ''; });
-        sk.stop(); w.remove();
+        root.style.backgroundColor = '';
+        sk.stop(); w.remove(); done();
       });
     };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(go)); else requestAnimationFrame(go);
+    // влетаем, как только страница разобрана, а не на DOMContentLoaded: на холодную тот ждал three.js 1,5–2,5 с, всё это время — пустой экран с полосами
+    onParsed(() => requestAnimationFrame(go));
   }
+  window.Whip = { landed };
+
+  /* ——— страницу назначения качаем заранее: при наведении на переключатель и в момент клика, пока идёт уход ——— */
+  const warm = new Set();
+  const prefetch = (href) => {
+    if (warm.has(href)) return; warm.add(href);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
+  };
+  const intent = (e) => { const a = e.target.closest && e.target.closest('a[data-whip]'); if (a && a.getAttribute('aria-current') !== 'true') prefetch(a.href); };
+  addEventListener('pointerover', intent, { passive: true });
+  addEventListener('touchstart', intent, { passive: true });
+  addEventListener('focusin', intent);
 
   /* ——— уходим: разгон камеры вбок ——— */
   let leaving = false;
@@ -134,15 +160,15 @@
     if (m) { m.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); m._place && m._place(); }
     try { sessionStorage.setItem('whip', JSON.stringify({ dir, bg })); } catch (err) {}
     if (RM.matches) { location.href = href; return; }
-    leaving = true;
+    leaving = true; prefetch(href);
     const w = document.createElement('div'); w.className = 'whip'; w.setAttribute('aria-hidden', 'true'); w.style.setProperty('--whip-bg', bg);
     w.innerHTML = '<canvas></canvas><div class="pan"></div>';
     document.body.appendChild(w);
     const pan = w.querySelector('.pan'); pan.style.transform = `translate3d(${140 * dir}%,0,0) skewX(${-12 * dir}deg)`;
     const sk = streaks(w.querySelector('canvas'), dir), els = movers(), dev = blurSvg();
     els.forEach((el) => { el.classList.add('whip-go'); el.style.filter = 'url(#whipBlur)'; });
-    setTimeout(() => { location.href = href; }, 560);
-    anim(540, (k) => {
+    setTimeout(() => { location.href = href; }, OUT_MS);
+    anim(OUT_MS - 20, (k) => {
       const e = easeIn(k);
       els.forEach((el) => { el.style.transform = `translate3d(${-e * 42 * dir}vw,0,0) skewX(${e * 4 * dir}deg)`; });
       dev.setAttribute('stdDeviation', `${e * 80} 0`);
@@ -150,6 +176,9 @@
       pan.style.transform = `translate3d(${(1 - easeIn(Math.max(0, (k - .35) / .65))) * 140 * dir}%,0,0) skewX(${-12 * dir}deg)`;
     });
   }, true);
-  addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; document.querySelectorAll('.whip').forEach((x) => x.remove());
+  addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; document.querySelectorAll('.whip').forEach((x) => x.remove()); document.documentElement.style.backgroundColor = '';
+    // вернулись «назад» из кэша: переключатель показывает раздел этой страницы, а не тот, куда уходили
+    const m = document.querySelector('.mode');
+    if (m) { m.querySelectorAll('a').forEach((x) => x.toggleAttribute('aria-current', (x.dataset.whip === '1') === PROD)); m.querySelectorAll('a[aria-current]').forEach((x) => x.setAttribute('aria-current', 'true')); m._place && m._place(); }
     movers().forEach((el) => { el.style.transform = ''; el.style.filter = ''; el.classList.remove('whip-go'); }); } });
 })();
