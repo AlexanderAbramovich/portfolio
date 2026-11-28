@@ -363,15 +363,28 @@ new IntersectionObserver((es) => { reelVis = es[0].isIntersecting; reelSync(reel
 document.addEventListener('visibilitychange', () => reelSync(reelVis));
 rv.addEventListener('playing', () => rv.classList.add('on'));
 
-/* ——— превью при наведении: беззвучный ролик в карточке ——— */
+/* ——— превью при наведении: беззвучный ролик в карточке ———
+   заводится, только если мышь задержалась на карточке, а не пролетела мимо при прокрутке; играет всегда одно.
+   Мышь ушла — через секунду ролик выгружается. Раньше каждое задетое превью докачивалось целиком (до 37 МБ) и после ухода мыши:
+   за одну прокрутку страницы набегало под 200 МБ, сеть и декодер забивались, и шоурил наверху вставал */
+let pvDrop = null;
 if (!IS_TOUCH) document.querySelectorAll('.shot').forEach((s) => {
-  let v = null;
+  let v = null, tIn = 0, tOut = 0;
+  const drop = () => {
+    clearTimeout(tOut); s.classList.remove('playing'); if (pvDrop === drop) pvDrop = null;
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); v = null; }
+  };
   s.addEventListener('mouseenter', () => {
     if (RM.matches) return;
-    if (!v) { v = document.createElement('video'); v.src = s.dataset.v; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; s.insertBefore(v, s.querySelector('.play')); }
-    v.currentTime = Math.min(v.currentTime || 0, 1e9); v.play().then(() => s.classList.add('playing')).catch(() => {});
+    clearTimeout(tOut); clearTimeout(tIn);
+    tIn = setTimeout(() => {
+      if (pvDrop && pvDrop !== drop) pvDrop();
+      pvDrop = drop;
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = s.dataset.v; s.insertBefore(v, s.querySelector('.play')); }
+      const me = v; v.play().then(() => { if (v === me) s.classList.add('playing'); }).catch(() => {});
+    }, 180);
   });
-  s.addEventListener('mouseleave', () => { if (v) { v.pause(); s.classList.remove('playing'); } });
+  s.addEventListener('mouseleave', () => { clearTimeout(tIn); if (v) { v.pause(); s.classList.remove('playing'); tOut = setTimeout(drop, 1200); } });
 });
 
 /* ——— плеер ——— */
