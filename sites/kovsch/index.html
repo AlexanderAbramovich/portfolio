@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOVSCH — уличный свет</title>
+<meta name="description" content="KOVSCH: световые комплексы, торшеры и ландшафтные светильники. Концепт редизайна.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/dubhe-off.webp">
+<link rel="preload" as="image" href="img/dubhe-on.webp">
+</head>
+<body>
+
+<header class="nav is-hidden">
+  <a class="logo" href="#top"><img src="img/logo-kovsch.png" alt="Kovsch" width="1400" height="416"></a>
+  <nav>
+    <a href="#sky">Созвездие</a>
+    <a href="#lines">Каталог</a>
+    <a href="#kelvin">Температура</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="btn btn--ghost" href="#contact">Рассчитать проект</a>
+</header>
+
+<main id="top">
+
+  <!-- Рамка кейса: вход. Голос дизайнера, светлый экран, потом «выключаем свет» -->
+  <section class="case case--in" aria-label="О кейсе">
+    <div class="case__top">
+      <a href="https://alexanderabramovich.github.io/portfolio/">Александр Абрамович</a>
+      <span>Концепт редизайна</span>
+    </div>
+    <div class="case-in__grid">
+      <div class="case-in__copy">
+        <h1>Сайт, где свет включается на скролле</h1>
+        <p class="case__lead">Kovsch делает уличные светильники в Иванове. Летом я делал для них визуализации всех 44 моделей. Потом пересобрал их сайт так, как продают свет: сначала темнота, потом включение.</p>
+        <dl class="case__facts">
+          <div><dt>Клиент</dt><dd>Kovsch, ООО «МГ-Технологии»</dd></div>
+          <div><dt>Что сделал</dt><dd>Сценарий, дизайн, моушн, вёрстка, 88 визуализаций товаров</dd></div>
+          <div><dt>Сейчас у них</dt><dd>Аккуратный сайт-каталог на Тильде</dd></div>
+        </dl>
+        <button class="btn btn--dark" type="button" data-start>Выключить свет и начать</button>
+      </div>
+      <figure class="case-in__before">
+        <div class="case-in__frame"><img src="img/before-site.webp" alt="Нынешний сайт mg-tehno.ru, первый экран" width="1200" height="750"></div>
+        <figcaption>Сейчас: mg-tehno.ru</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1. Включение -->
+  <section class="hero" aria-label="Дубхе включается">
+    <div class="hero__night"><img src="img/dubhe-night.webp" alt="Фонарь Дубхе ночью под навесом дома" decoding="async"></div>
+    <div class="hero__warm"></div>
+    <canvas class="hero__stars" aria-hidden="true"></canvas>
+
+    <div class="lamp">
+      <img class="lamp__off" src="img/dubhe-off.webp" alt="Подвесной фонарь Дубхе">
+      <img class="lamp__on" src="img/dubhe-on.webp" alt="" aria-hidden="true">
+      <div class="lamp__glow" aria-hidden="true"></div>
+      <canvas class="lamp__dust" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="hero__copy hero__copy--a">
+      <h1><span>Свет</span> <span>начинается</span> <span>с темноты.</span></h1>
+    </div>
+    <div class="hero__copy hero__copy--b">
+      <p class="label">Торшер, модель 11</p>
+      <h2>Дубхе</h2>
+      <dl class="spec">
+        <div><dt>Свет</dt><dd>2700 K</dd></div>
+        <div><dt>Стекло</dt><dd>янтарное, рифлёное</dd></div>
+        <div><dt>Корпус</dt><dd>литой металл</dd></div>
+      </dl>
+    </div>
+    <div class="hero__copy hero__copy--c">
+      <h2>Из мастерской<br>на вашу улицу.</h2>
+    </div>
+    <p class="hero__hint"><span class="hero__hint-line"></span>Листайте, чтобы включить</p>
+  </section>
+
+  <!-- 2. Манифест -->
+  <section class="manifest">
+    <p class="manifest__text">Мы проектируем ночь вокруг дома: дорожки, сады и фасады, на которых хочется задержаться ещё на минуту.</p>
+  </section>
+
+  <!-- 3. Созвездие -->
+  <section class="sky" id="sky">
+    <div class="sky__pin">
+      <div class="sky__head">
+        <h2>Каждый светильник назван звездой.<br><span class="hl">Пять из них взяты из Ковша.</span></h2>
+      </div>
+      <div class="sky__map">
+        <svg viewBox="0 0 1000 520" class="sky__svg" aria-hidden="true">
+          <path class="sky__line" d="M70 190 L240 150 L380 168 L510 212 L810 205 L770 392 L552 362 L510 212"/>
+        </svg>
+        <!-- звёзды раскладываются скриптом -->
+      </div>
+      <aside class="sky__card" aria-live="polite">
+        <img src="img/cat/micar-on.webp" alt="">
+        <p class="sky__card-name"></p>
+        <p class="sky__card-cat"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Три линии света -->
+  <section class="lines" id="lines">
+    <div class="lines__pin">
+      <div class="lines__head">
+        <h2>Три линии света</h2>
+        <p class="lines__note">44 модели. Карточка включается, когда доходит до центра.</p>
+      </div>
+      <div class="lines__track"></div>
+      <div class="lines__progress"><span></span></div>
+    </div>
+  </section>
+
+  <!-- 5. Весь каталог -->
+  <section class="grid-sec">
+    <div class="grid-sec__head">
+      <h2>Вся линейка</h2>
+      <button class="btn btn--light" type="button" data-all>Включить всё</button>
+    </div>
+    <div class="grid" role="list"></div>
+  </section>
+
+  <!-- 6. Температура -->
+  <section class="kelvin" id="kelvin">
+    <div class="kelvin__pin">
+      <div class="kelvin__photos">
+        <img class="kelvin__warm" src="img/cat/tarf-on.webp" alt="Классический светильник Тарф, тёплый свет">
+        <img class="kelvin__cool" src="img/cat/vega-on.webp" alt="Современный светильник Вега, нейтральный свет">
+      </div>
+      <div class="kelvin__copy">
+        <p class="kelvin__num"><span data-k>2700</span>&thinsp;K</p>
+        <p class="kelvin__label" data-klabel>Классика. Тёплый свет, как от старой лампы.</p>
+        <div class="kelvin__scale"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Инженерия -->
+  <section class="eng">
+    <h2>Что внутри светильника</h2>
+    <ul class="eng__list">
+      <li><h3>Точная геометрия</h3><p>Многоэтапный контроль металла и сварных швов. Каждое изделие выглядит так же, как образец.</p></li>
+      <li><h3>Своё производство</h3><p>Технологические процессы и оборудование держат характеристики от единичного образца до партии.</p></li>
+      <li><h3>Мороз, ветер, реагенты</h3><p>Конструкции рассчитаны на ветровые нагрузки, коррозию и перепады температур.</p></li>
+      <li><h3>Проект под объект</h3><p>Учитываем требования архитекторов, девелоперов и муниципальных стандартов.</p></li>
+    </ul>
+  </section>
+
+  <!-- 8. Контакт: фонарик под курсором -->
+  <section class="contact" id="contact">
+    <div class="contact__dark" aria-hidden="true"></div>
+    <div class="contact__lit" aria-hidden="true"></div>
+    <div class="contact__body">
+      <h2>Рассчитаем свет<br>для вашего объекта.</h2>
+      <div class="contact__row">
+        <a class="btn btn--violet" href="mailto:info@mg-tehno.ru?subject=Расчёт%20проекта">Оформить заявку</a>
+        <a class="contact__link" href="tel:+74932343010">+7 (4932) 34-30-10</a>
+        <a class="contact__link" href="mailto:info@mg-tehno.ru">info@mg-tehno.ru</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Рамка кейса: выход. Свет снова включён, рассказ о работе -->
+  <section class="case case--out" aria-label="Как это сделано">
+    <div class="case__top">
+      <a href="https://alexanderabramovich.github.io/portfolio/">Александр Абрамович</a>
+      <span>Концепт редизайна Kovsch</span>
+    </div>
+    <h2>Как это сделано</h2>
+    <div class="case-out__grid">
+      <div class="case-out__item"><h3>Идея</h3><p>Kovsch продаёт свет, а не металл. Поэтому каждая сцена что-то включает: фонарь, созвездие, карточки каталога, всю линейку сразу.</p></div>
+      <div class="case-out__item"><h3>Склейка</h3><p>Фонарь из студийного кадра долетает до своего места на ночном фото дома. Приём из монтажа кино, перенесённый на скролл.</p></div>
+      <div class="case-out__item"><h3>Созвездие</h3><p>Модели Kovsch названы звёздами, пять из них звёздами Ковша. Из этого вырос блок, где звёзды созвездия и есть светильники.</p></div>
+      <div class="case-out__item"><h3>Каталог</h3><p>88 визуализаций: каждая из 44 моделей в студии и ночью на улице, в одном свете и ракурсе. Касание включает модель.</p></div>
+      <div class="case-out__item"><h3>Подвал-фонарик</h3><p>Идея самого заказчика из брифа: тёмный подвал, курсор светит как фонарик. На телефоне свет идёт за скроллом.</p></div>
+      <div class="case-out__item"><h3>Бренд</h3><p>Фиолетовый и линия Ковша взяты из логотипа, тёплый цвет остался только у самого света. Шрифт свободный, его можно ставить на сайт без доплат.</p></div>
+    </div>
+    <dl class="case-out__nums">
+      <div><dt>8</dt><dd>сцен в одной истории</dd></div>
+      <div><dt>44</dt><dd>модели в каталоге</dd></div>
+      <div><dt>88</dt><dd>визуализаций товаров</dd></div>
+    </dl>
+    <div class="case-out__cta">
+      <p>Расскажу так же про ваш продукт.</p>
+      <div class="case-out__row">
+        <a class="btn btn--dark" href="https://t.me/Abramovich_AB">Написать в Телеграм</a>
+        <a class="case-out__link" href="https://alexanderabramovich.github.io/portfolio/">Все работы</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© ООО «МГ-Технологии», KOVSCH</span>
+  <span>Концепт редизайна сайта mg-tehno.ru. Дизайн: Александр Абрамович</span>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

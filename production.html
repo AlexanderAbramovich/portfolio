@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Продакшн — Александр Абрамович</title>
-<meta name="description" content="Клипы, концерты и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, трейлер «Инь и Янь».">
+<meta name="description" content="Клипы, концерты, рилсы и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA, трейлер «Инь и Янь».">
 <link rel="canonical" href="https://alexanderabramovich.github.io/portfolio/production.html">
 <meta name="theme-color" content="#F4F2F5">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://alexanderabramovich.github.io/portfolio/production.html">
 <meta property="og:title" content="Продакшн — Александр Абрамович">
-<meta property="og:description" content="Клипы, концерты и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, трейлер «Инь и Янь».">
+<meta property="og:description" content="Клипы, концерты, рилсы и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA, трейлер «Инь и Янь».">
 <meta property="og:image" content="https://alexanderabramovich.github.io/portfolio/og-prod-2026-11.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -133,9 +133,13 @@
 
   /* концерты: заголовок слева, три вертикали справа */
   .gig { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,2fr); gap:4vw; margin-bottom:12vh; align-items:start; }
-  .gig .w-name { font-size:clamp(40px,5.6vw,104px); }
+  .gig .w-name { font-size:clamp(34px,4.2vw,76px); }
+  .gig .w-name small { margin-top:14px; }
   .gig .verts { margin-top:0; }
   .gig-side { position:sticky; top:calc(var(--hdr) + 4vh); }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:4vw; margin-bottom:12vh; }
+  .solo { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:2vw; align-items:end; }
+  .solo .w-name { font-size:clamp(30px,3.4vw,60px); }
 
   /* ——— финал ——— */
   .reach { padding:18vh 4vw 16vh; text-align:left; position:relative; overflow:hidden; border-top:1px solid var(--line); }
@@ -175,6 +179,8 @@
     .verts.n4 { gap:8px; grid-template-columns:repeat(2, minmax(0,1fr)); }
     .gig { grid-template-columns:1fr; gap:22px; }
     .gig-side { position:static; }
+    .duo { grid-template-columns:1fr; gap:8vh; }
+    .solo { gap:16px; }
     .play { left:14px; bottom:14px; } .play span { display:none; }
     .verts .play b { width:32px; height:32px; } .verts .play b::before { border-width:5px 0 5px 8px; }
     .verts figure figcaption { font-size:10px; }
@@ -218,8 +224,8 @@
     <div class="hero-top">
       <p>Монтаж, цвет, звук, графика и 3D. Клипы артистам, рилсы с концертов, трейлеры спектаклей.</p>
       <ul class="stats">
-        <li><b>6</b><span>проектов<br>с октября</span></li>
-        <li><b>15</b><span>роликов<br>на странице</span></li>
+        <li><b>10</b><span>проектов<br>с октября</span></li>
+        <li><b>24</b><span>ролика<br>на странице</span></li>
         <li><b>3D</b><span>в одном кадре<br>с живыми актёрами</span></li>
       </ul>
     </div>
@@ -246,8 +252,13 @@
   </section>
 
   <section class="cat dark" id="gigs" aria-labelledby="h-gigs">
-    <div class="cat-h rv"><h2 id="h-gigs">Концерты<sup>02</sup></h2><span class="ln"></span><p>Снимаю из зала и сам монтирую вертикали под рилсы и клипы ВК.</p></div>
+    <div class="cat-h rv"><h2 id="h-gigs">Концерты<sup>03</sup></h2><span class="ln"></span><p>Монтирую вертикали под рилсы и клипы ВК: из своей съёмки из зала или из чужой.</p></div>
     <div id="gigList"></div>
+  </section>
+
+  <section class="cat dark" id="reels" aria-labelledby="h-reels">
+    <div class="cat-h rv"><h2 id="h-reels">Рилсы<sup>03</sup></h2><span class="ln"></span><p>Бэкстейдж, промо вечеринок и спорт: вертикали под соцсети артистов и организаторов.</p></div>
+    <div id="reelList"></div>
   </section>
 
   <section class="reach dark" id="reach" aria-labelledby="h-reach">
@@ -287,7 +298,7 @@ const CLIPS = [
 ];
 const TRAILERS = [
   { id:'zhuk', name:'Инь и Янь', sub:'Богдан Жук · трейлер спектакля', dur:'1:32', big:true,
-    desc:'Живые актёры и 3D-шахматы в одном кадре: фигуры разлетаются от смаха, камера пролетает над доской. Голос, музыка и грейд собраны в один ритм. К трейлеру — три сторис для соцсетей.',
+    desc:'Живые актёры и 3D-шахматы в одном кадре: фигуры разлетаются от смаха, камера пролетает над доской. Голос, музыка и грейд собраны в один ритм. К трейлеру сделал три сторис для соцсетей.',
     roles:['монтаж','цвет','звук','3D','VFX'],
     verts:[ { id:'zhuk-r2', cap:'сторис · закулисье', dur:'0:14' }, { id:'zhuk-r3', cap:'сторис · смах', dur:'0:14' }, { id:'zhuk-r1', cap:'сторис · пролёт', dur:'0:11' } ] },
 ];
@@ -295,9 +306,25 @@ const GIGS = [
   { name:'Дора', sub:'Концерт-холл, Иркутск · 7 ноября', desc:'Три рилса для организаторов: зал, артистка крупно, свет и шоу. Снимал из зала по аккредитации.',
     roles:['съёмка','монтаж','цвет'],
     verts:[ { src:P+'dora-1.mp4', poster:P+'dora-1.jpg', cap:'зал и энергия', dur:'0:26' }, { src:P+'dora-2.mp4', poster:P+'dora-2.jpg', cap:'дора крупно', dur:'0:24' }, { src:P+'dora-3.mp4', poster:P+'dora-3.jpg', cap:'свет и шоу', dur:'0:25' } ] },
-  { name:'The Weeknd', sub:'Бангкок · октябрь 2026', desc:'Снял концерт сам и смонтировал три вертикальных ролика под треки сета.',
-    roles:['съёмка','монтаж','саунд-дизайн'],
+  { name:'FORTUNA 812', sub:'Концерт-холл, Иркутск · 8 ноября', desc:'Три рилса под три трека сета и сторис на 43 секунды. Монтаж по чужой съёмке из зала, дополнил кадрами зала со своей съёмки Доры на той же площадке: склейки в долю, цвет и звук.',
+    roles:['монтаж','цвет','звук'],
+    verts:[ { id:'fortuna-r1', cap:'white like rolls', dur:'0:30' }, { id:'fortuna-r2', cap:'parislove', dur:'0:22' }, { id:'fortuna-r3', cap:'night club', dur:'0:36' }, { id:'fortuna-st', cap:'сторис · три трека', dur:'0:43' } ] },
+  { name:'The Weeknd', sub:'Бангкок · октябрь 2026', desc:'Смонтировал три вертикальных ролика под треки сета по съёмке друга из зала.',
+    roles:['монтаж','саунд-дизайн'],
     verts:[ { src:W+'1.mp4', poster:W+'poster-1.jpg', cap:'moth to a flame' }, { src:W+'2.mp4', poster:W+'poster-2.jpg', cap:'blinding lights' }, { src:W+'3.mp4', poster:W+'poster-3.jpg', cap:'são paulo' } ] },
+];
+const REELS = [
+  { name:'Слава, диджей', sub:'Бэкстейдж фотосъёмки · Иркутск, ноябрь 2026', desc:'Снял бэкстейдж и собрал три рилса в эстетике DV-камеры, каждый в своём темпе: тёмное электро, тех-хаус и хард-техно. Окна-кадры на чёрном, сплиты, срывы плёнки и стоп-кадр на дропе.',
+    roles:['съёмка','монтаж','цвет','звук'],
+    verts:[ { id:'slava-1', cap:'dv', dur:'0:23' }, { id:'slava-2', cap:'свет', dur:'0:21' }, { id:'slava-3', cap:'backstage', dur:'0:16' } ] },
+];
+const SOLO = [
+  { id:'ethna', name:'ETHNA', sub:'Промо вечеринки · Иркутск, 14 ноября', dur:'0:41',
+    desc:'Промо этно-электронного вечера из видео прошлых встреч: склейки в долю трека, титры и финал на графике организаторов.',
+    roles:['монтаж','графика','звук'] },
+  { id:'yoga', name:'Йога на Самуи', sub:'Рилс тренировки · Таиланд', dur:'0:26',
+    desc:'Две камеры одной тренировки в одном рилсе: общий план и ручная. Сплиты на удержаниях, склейки по битам трека.',
+    roles:['монтаж','звук'] },
 ];
 
 /* ——— разметка ——— */
@@ -308,17 +335,21 @@ const shot = (src, poster, label, cls = '', dur = '', cap = '') =>
 const roles = (w) => `<div class="roles">${w.roles.map((r) => `<span>${r}</span>`).join('')}${w.credit ? `<span class="cr">${w.credit}</span>` : ''}</div>`;
 const vertsHtml = (vs, title) => `<div class="verts${vs.length !== 3 ? ' n' + vs.length : ''}">${vs.map((v) => `<figure>${shot(v.src || P + v.id + '.mp4', v.poster || P + v.id + '.jpg', '', 'v916', v.dur || '', `${title} · ${v.cap}`)}<figcaption>${v.cap}</figcaption></figure>`).join('')}</div>`;
 const work = (w) => `<article class="work rv">
-    ${shot(P + w.id + '.mp4', P + w.id + '.jpg', 'смотреть', w.ar || '', w.dur, `${w.name} — ${w.sub}`)}
+    ${shot(P + w.id + '.mp4', P + w.id + '.jpg', 'смотреть', w.ar || '', w.dur, `${w.name} · ${w.sub}`)}
     <div class="w-info"><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><div><p class="w-desc">${w.desc}</p>${roles(w)}</div></div>
     ${w.verts ? `<div class="verts-head">вертикали</div>${vertsHtml(w.verts, w.name)}` : ''}
   </article>`;
 $('clipsList').innerHTML = work(CLIPS[0]) + `<div class="w-grid2">${work(CLIPS[1]) + work({ ...CLIPS[2], verts:null })}</div>`
   + `<div class="rv"><div class="verts-head">GIPPY · сопрано · вертикали</div>${vertsHtml(CLIPS[2].verts, 'Сопрано')}</div>`;
 $('trList').innerHTML = TRAILERS.map(work).join('');
-$('gigList').innerHTML = GIGS.map((g) => `<article class="gig rv">
+const gig = (g) => `<article class="gig rv">
     <div class="gig-side"><h3 class="w-name">${esc(g.name)}<small>${esc(g.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${g.desc}</p>${roles(g)}</div>
-    ${vertsHtml(g.verts, g.name)}</article>`).join('');
-const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','трейлеры'];
+    ${vertsHtml(g.verts, g.name)}</article>`;
+$('gigList').innerHTML = GIGS.map(gig).join('');
+$('reelList').innerHTML = REELS.map(gig).join('') + `<div class="duo">${SOLO.map((w) => `<article class="solo rv">
+    ${shot(P + w.id + '.mp4', P + w.id + '.jpg', '', 'v916', w.dur, `${w.name} · ${w.sub}`)}
+    <div><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${w.desc}</p>${roles(w)}</div></article>`).join('')}</div>`;
+const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры'];
 $('tick').innerHTML = [...words, ...words].map((w) => `<span>${w}</span><i>✦</i>`).join('');
 reveal();
 requestAnimationFrame(() => document.querySelector('.hero-h').classList.add('in'));

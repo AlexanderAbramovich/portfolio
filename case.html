@@ -121,6 +121,22 @@
   .g-plain { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; align-items:start; }
   .g-plain.one { grid-template-columns:1fr; max-width:1100px; }
   .g-plain .tile img, .g-3 .tile img { height:auto; }
+  /* сетки по проекту (p.grid): три в ряд, четыре в ряд, обложка крупно и шесть рядом */
+  .g-plain.c3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .sheet.c4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .sheet.lead { grid-template-columns:repeat(5, minmax(0,1fr)); }
+  .sheet.lead .tile:first-child { grid-column:span 2; grid-row:span 2; }
+
+  /* один вертикальный ролик рядом с текстом */
+  .solo-v { display:grid; grid-template-columns:minmax(0,.36fr) minmax(0,1fr); gap:4vw; align-items:end; }
+  .solo-v .vt { aspect-ratio:9/16; }
+  .solo-t { max-width:640px; padding-bottom:1vh; font:400 clamp(19px,1.7vw,28px)/1.4 'Golos Text', system-ui, sans-serif; color:var(--fg2); }
+
+  /* длинные ряды «было / стало»: сначала 12, остальное по кнопке */
+  .pairs .xtra { display:none; } .pairs.open .xtra { display:block; }
+  .more { display:flex; align-items:center; height:52px; margin:4vh auto 0; padding:0 26px; border-radius:26px; border:1.5px solid var(--fg); background:none; color:var(--fg);
+    cursor:pointer; font:600 13px 'Unbounded', 'Arial', sans-serif; text-transform:lowercase; }
+  .more:hover { border-color:var(--acc); color:var(--acc); }
 
   /* следующий проект — полоса в цветах следующего проекта */
   .next { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); align-items:center; gap:4vw; padding:9vh 4vw; overflow:hidden;
@@ -149,11 +165,12 @@
   @media (max-width:1100px) {
     .steps ol { grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:4vh; }
     .g-story, .vids.story, .g-card { grid-template-columns:repeat(3, minmax(0,1fr)); }
-    .sheet { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .sheet, .sheet.c4, .sheet.lead { grid-template-columns:repeat(2, minmax(0,1fr)); }
   }
   @media (max-width:900px) {
     .c-info { grid-template-columns:1fr; }
-    .g-3, .g-plain, .pairs.cols { grid-template-columns:1fr; }
+    .g-3, .g-plain, .g-plain.c3, .pairs.cols { grid-template-columns:1fr; }
+    .pairs.cols.dense { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
     .g-story, .vids.story, .g-card { grid-template-columns:repeat(2, minmax(0,1fr)); }
     .g-masonry { columns:1; }
     .next { grid-template-columns:1fr; }
@@ -166,6 +183,10 @@
     .blk-h { grid-template-columns:auto minmax(0,1fr); }
     .blk-h .k { display:none; }
     .sheet { grid-template-columns:1fr 1fr; gap:10px; }
+    .sheet .num { left:6px; top:auto; bottom:6px; padding:3px 7px; font-size:9px; }
+    .solo-v { grid-template-columns:1fr; gap:3vh; } .solo-v .vt { width:min(100%, 300px); } .solo-t { order:-1; }
+    .pairs.dense .ba .tag { display:none; }
+    .pairs.dense .ba .knob { width:34px; height:34px; margin:-17px 0 0 -17px; font-size:12px; }
     .pair-two { flex-direction:column; }
     .pair-h { width:100% !important; height:auto !important; } .pair-h img { height:auto; }
     .ov-p, .ov-n { top:auto; bottom:12px; margin-top:0; }
@@ -248,6 +269,7 @@ fetch('cases.json').then((r) => r.json()).then(({ cases, categories, ar: AR }) =
   if (p.liveUrl) h += `<section class="c-hero rv"><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Открыть живой сайт ↗</span></a></section>`;
   else if (firstVideo) h += `<section class="c-hero rv"><button type="button" data-vid="${esc(firstVideo)}"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Смотреть ролик ▸</span></button></section>`;
   else if (isDeck) h += `<section class="c-hero rv"><button type="button" data-deck="0"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Посмотреть презентацию ▸</span></button></section>`;
+  else if (p.hero) h += `<section class="c-hero rv"><button type="button" data-lb="0"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">${esc(p.hero)}</span></button></section>`;
 
   /* о проекте */
   h += `<section class="c-info">
@@ -278,19 +300,22 @@ fetch('cases.json').then((r) => r.json()).then(({ cases, categories, ar: AR }) =
       };
       h += `<div class="blk">
         <div class="blk-h rv"><span class="n">${pad(si + 1)}</span><h3>${esc(sec.title)}</h3><span class="k">${total}</span></div>
-        ${sec.note ? `<p class="note rv">${esc(sec.note)}</p>` : ''}`;
-      if (vids.length) h += `<div class="vids ${sec.layout === 'story' ? 'story' : ''} rv">${vids.map((v, i) =>
-        `<button class="vt" type="button" data-vid="${esc(v)}">${sec.posters && sec.posters[i] ? `<img src="${sec.posters[i]}" alt="${esc(p.title + ' — ' + sec.title + ' — ' + (i + 1))}" loading="lazy">` : ''}<span class="badge">Смотреть ▸</span></button>`).join('')}</div>`;
-      if (pairs.length) h += `<div class="pairs ${sec.pairCols ? 'cols' : ''}" style="${sec.pairCols ? '--cols:' + sec.pairCols : ''}">${pairs.map((pr) => {
+        ${sec.note && sec.layout !== 'solo' ? `<p class="note rv">${esc(sec.note)}</p>` : ''}`;
+      const vtile = (v, i) => `<button class="vt" type="button" data-vid="${esc(v)}">${sec.posters && sec.posters[i] ? `<img src="${sec.posters[i]}" alt="${esc(p.title + ' — ' + sec.title + ' — ' + (i + 1))}" loading="lazy">` : ''}<span class="badge">Смотреть ▸</span></button>`;
+      if (vids.length && sec.layout === 'solo') h += `<div class="solo-v rv">${vids.map(vtile).join('')}${sec.note ? `<p class="solo-t">${esc(sec.note)}</p>` : ''}</div>`;
+      else if (vids.length) h += `<div class="vids ${sec.layout === 'story' ? 'story' : ''} rv">${vids.map(vtile).join('')}</div>`;
+      const cut = sec.pairCols && pairs.length > 12 ? 12 : 0;
+      if (pairs.length) h += `<div class="pairs ${sec.pairCols ? 'cols' : ''} ${sec.pairCols >= 4 ? 'dense' : ''}" style="${sec.pairCols ? '--cols:' + sec.pairCols : ''}">${pairs.map((pr, pi) => {
+        const xtra = cut && pi >= cut ? ' xtra' : '';
         const cap = pr.what ? `<figcaption>${esc(pr.what)}</figcaption>` : '';
         if (pr.mode === 'pair') {
           const k = rowsSpecs.push({ pair: [{ src: pr.before, ar: arOf(pr.before), tag: 'было' }, { src: pr.after, ar: arOf(pr.after), tag: 'стало', after: true }] }) - 1;
-          return `<figure class="rv"><div class="pair-two" data-rows="${k}"></div>${cap}</figure>`;
+          return `<figure class="rv${xtra}"><div class="pair-two" data-rows="${k}"></div>${cap}</figure>`;
         }
-        return `<figure class="rv"><div class="ba" tabindex="0" role="slider" aria-label="Было и стало" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+        return `<figure class="rv${xtra}"><div class="ba" tabindex="0" role="slider" aria-label="Было и стало" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
           style="--ar:${arOf(pr.after)};--maxh:${sec.pairCols ? 900 : 560}px"><img src="${pr.after}" alt="стало" loading="lazy"><img class="before" src="${pr.before}" alt="было" loading="lazy">
           <span class="bar"></span><span class="knob" aria-hidden="true">⇔</span><span class="tag l">было</span><span class="tag r">стало</span></div>${cap}</figure>`;
-      }).join('')}</div>`;
+      }).join('')}</div>${cut ? `<button class="more" type="button" data-more>показать все ${pairs.length}</button>` : ''}`;
       if (photos.length) h += `<span class="sub-l red">готовый носитель</span>${group(photos, 'фото')}`;
       if (clean.length) h += `${pairs.length ? '<span class="sub-l">чистовик</span>' : ''}${group(clean, 'макет')}`;
       h += '</div>';
@@ -300,11 +325,11 @@ fetch('cases.json').then((r) => r.json()).then(({ cases, categories, ar: AR }) =
     const counts = {}; p.images.forEach((s) => { const k = arOf(s).toFixed(2); counts[k] = (counts[k] || 0) + 1; });
     const sar = Number(Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]);
     h += `<section class="blocks"><div class="blk"><div class="blk-h rv"><span class="n">01</span><h3>${p.category === 'web' ? 'Экраны' : 'Слайды'}</h3><span class="k">${p.images.length}</span></div>
-      <div class="sheet" style="--sar:${sar}">${p.images.map((s, i) => `<button class="tile rv" type="button" data-deck="${i}"><img src="${s}" alt="${esc(p.title + ' — ' + (i + 1))}" loading="lazy"><span class="num">${pad(i + 1)}</span></button>`).join('')}</div></div></section>`;
+      <div class="sheet ${p.grid === 'c4' || p.grid === 'lead' ? p.grid : ''}" style="--sar:${sar}">${p.images.map((s, i) => `<button class="tile rv" type="button" data-deck="${i}"><img src="${s}" alt="${esc(p.title + ' — ' + (i + 1))}" loading="lazy"><span class="num">${pad(i + 1)}</span></button>`).join('')}</div></div></section>`;
   } else if (p.images.length) {
     const one = ['identity', 'presentation', 'web'].includes(p.category);
     h += `<section class="blocks"><div class="blk"><div class="blk-h rv"><span class="n">01</span><h3>Галерея</h3><span class="k">${p.images.length}</span></div>
-      <div class="g-plain ${one ? 'one' : ''}">${p.images.map((s, i) => tile(s, p.title + ' — ' + (i + 1))).join('')}</div></div></section>`;
+      <div class="g-plain ${one ? 'one' : ''} ${p.grid === 'c3' ? 'c3' : ''}">${p.images.map((s, i) => tile(s, p.title + ' — ' + (i + 1))).join('')}</div></div></section>`;
   }
 
   /* следующий проект — в его цветах */
@@ -371,8 +396,9 @@ fetch('cases.json').then((r) => r.json()).then(({ cases, categories, ar: AR }) =
     else if (!vov.hidden && e.key === 'Escape') close(vov);
   });
   $('main').addEventListener('click', (e) => {
-    const lb = e.target.closest('[data-lb]'), dk = e.target.closest('[data-deck]'), vd = e.target.closest('[data-vid]');
-    if (lb) open(gal, +lb.dataset.lb);
+    const lb = e.target.closest('[data-lb]'), dk = e.target.closest('[data-deck]'), vd = e.target.closest('[data-vid]'), more = e.target.closest('[data-more]');
+    if (more) { more.previousElementSibling.classList.add('open'); more.remove(); Shell.relayout(); }
+    else if (lb) open(gal, +lb.dataset.lb);
     else if (dk) open(p.images, +dk.dataset.deck);
     else if (vd) { lastFocus = vd; vel.src = vd.dataset.vid; vov.hidden = false; document.body.style.overflow = 'hidden'; vel.play().catch(() => {}); vov.querySelector('[data-close]').focus(); }
   });

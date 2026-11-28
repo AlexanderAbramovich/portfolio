@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Работы — Александр Абрамович</title>
-<meta name="description" content="44 проектов: сайты, презентации, наружка, айдентика, карточки маркетплейсов.">
+<meta name="description" content="51 проектов: сайты, презентации, наружка, айдентика, карточки маркетплейсов.">
 <link rel="canonical" href="https://alexanderabramovich.github.io/portfolio/works.html">
 <meta name="theme-color" content="#F4F2F5">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://alexanderabramovich.github.io/portfolio/works.html">
 <meta property="og:title" content="Работы — Александр Абрамович">
-<meta property="og:description" content="44 проектов: сайты, презентации, наружка, айдентика, карточки маркетплейсов.">
+<meta property="og:description" content="51 проектов: сайты, презентации, наружка, айдентика, карточки маркетплейсов.">
 <meta property="og:image" content="https://alexanderabramovich.github.io/portfolio/og-card-2026-10b.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -126,7 +126,7 @@
   <section class="pg-head">
     <div class="pg-tag rv">Александр Абрамович<em>графический дизайнер · Иркутск</em></div>
     <h1 class="pg-h rv">Работы<sup id="total"></sup></h1>
-    <div class="w-sum rv"><span class="pill status">беру в работу</span><span class="pill" id="hint">наведите на проект — сайт примет его цвета</span></div>
+    <div class="w-sum rv"><span class="pill status">беру в работу</span><span class="pill" id="hint">наведите на проект: сайт примет его цвета</span></div>
   </section>
 
   <section class="co-sec" id="companies" aria-labelledby="coH">
@@ -174,7 +174,7 @@ function applyTheme(w){
   if (key && (IS_TOUCH || innerWidth <= 820)) noteT = setTimeout(() => $('note').classList.remove('on'), 2000);   // на телефоне не закрываем подписи
 }
 
-if (IS_TOUCH || !matchMedia('(min-width:821px)').matches) $('hint').textContent = 'листайте — сайт примет цвета проекта';
+if (IS_TOUCH || !matchMedia('(min-width:821px)').matches) $('hint').textContent = 'листайте: сайт примет цвета проекта';
 
 data().then((d) => {
   const works = d.works, byId = Object.fromEntries(works.map((w) => [w.id, w]));
