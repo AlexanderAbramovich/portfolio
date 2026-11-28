@@ -3,6 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="bootCss">
+#boot{display:none}
+html.boot #boot{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:250;pointer-events:auto;animation:bootKill 0s 4.2s forwards}
+html.boot #boot .pn{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#E8102A}
+html.boot #boot .pn::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:150%;background:linear-gradient(115deg,#E8102A 0%,#FF4F93 25%,#8F3BFF 48%,#3D6BFF 66%,#8F3BFF 84%,#FF4F93 100%);animation:bLq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+html.boot #boot .m{position:relative;display:flex;--F:clamp(64px,12vw,200px);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
+html.boot #boot .a{position:relative;display:block;width:calc(var(--F)*.93);height:calc(var(--F)*.726)}
+html.boot #boot .a+.a{margin-left:calc(var(--F)*-.027)}
+html.boot #boot .a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html.boot #boot .a>svg{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.5px}
+html.boot #boot .a+.a>svg{stroke:rgba(11,10,12,.42)}
+html.boot #boot .f{position:absolute;inset:0;clip-path:inset(calc(100% - var(--bp,.12)*100%) 0 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+html.boot #boot .a+.a .f{transition-delay:.09s}
+html.boot #boot .f svg{fill:#fff;stroke:none}
+html.boot #boot .a+.a .f svg{fill:#0B0A0C}
+html.boot #boot .tc,html.boot #boot .rec,html.boot #boot .sp{display:none}
+@keyframes bLq{to{transform:translateX(-33.3%)}}
+@keyframes bIn{to{opacity:1;transform:none}}
+@keyframes bootKill{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* уход дизайн-стороны: шторка уезжает вверх, монограмма вместе с ней — копия cOut / cLogoOut из curtain.js */
+html.boot #boot.out{pointer-events:none;animation:none}
+html.boot #boot.out .pn{animation:bOut .62s cubic-bezier(.7,0,.25,1) forwards}
+html.boot #boot.out .m{opacity:1;animation:bUp .62s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes bOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes bUp{from{transform:none}to{transform:translateY(-12vh)}}
+/* продакшн: чёрная плёнка, зерно мелкое и слабое, таймкод, REC; уход — пролёт вбок */
+html.boot-prod #boot .pn{background:#0B0A0C}
+html.boot-prod #boot .pn::before{display:none}
+html.boot-prod #boot .pn::after{content:'';position:absolute;inset:-24px;opacity:.05;pointer-events:none;mix-blend-mode:screen;animation:bGr .4s steps(4) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px}
+html.boot-prod #boot .a>svg{stroke:rgba(255,245,248,.32)}
+html.boot-prod #boot .a+.a>svg{stroke:rgba(255,245,248,.32)}
+html.boot-prod #boot .a:first-child .f svg{fill:url(#bLg)}
+html.boot-prod #boot .a+.a .f svg{fill:#FFF5F8}
+html.boot-prod #boot .tc{display:block;position:absolute;left:16px;bottom:16px;font:400 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:rgba(255,245,248,.45);font-style:normal}
+html.boot-prod #boot .rec{display:block;position:absolute;right:16px;top:16px;width:7px;height:7px;border-radius:50%;background:#E8102A;animation:bRec 1s steps(2) infinite}
+html.boot-prod #boot .sp{display:block;position:absolute;left:100%;height:2px;border-radius:1px;opacity:0;background:linear-gradient(90deg,rgba(255,79,147,0),#FF4F93 30%,#8F3BFF 70%,rgba(61,107,255,0))}
+html.boot-prod #boot .sp:nth-of-type(1){top:22%;width:60vw}
+html.boot-prod #boot .sp:nth-of-type(2){top:41%;width:86vw}
+html.boot-prod #boot .sp:nth-of-type(3){top:63%;width:70vw}
+html.boot-prod #boot .sp:nth-of-type(4){top:78%;width:90vw}
+@media (min-width:821px){
+  html.boot-prod #boot .tc{left:3vw;bottom:3vh;font-size:11px}
+  html.boot-prod #boot .rec{right:3vw;top:3vh}
+  html.boot-prod #boot .sp:nth-of-type(1){width:34vw} html.boot-prod #boot .sp:nth-of-type(2){width:52vw}
+  html.boot-prod #boot .sp:nth-of-type(3){width:40vw} html.boot-prod #boot .sp:nth-of-type(4){width:60vw}
+}
+html.boot-prod #boot.out .pn{animation:bWhip .52s cubic-bezier(.7,0,.25,1) forwards}
+html.boot-prod #boot.out .pn::after{animation:none}
+html.boot-prod #boot.out .m{animation:bSm .52s cubic-bezier(.7,0,.25,1) forwards;transform-origin:100% 50%;filter:url(#bMb)}
+html.boot-prod #boot.out .sp{opacity:.75;animation:bSp .38s cubic-bezier(.5,0,.2,1) forwards}
+html.boot-prod #boot.out .sp:nth-of-type(2){animation-delay:40ms} html.boot-prod #boot.out .sp:nth-of-type(3){animation-delay:70ms} html.boot-prod #boot.out .sp:nth-of-type(4){animation-delay:110ms}
+@keyframes bGr{0%{transform:translate(0,0)}25%{transform:translate(-12px,8px)}50%{transform:translate(10px,-6px)}75%{transform:translate(-6px,-12px)}}
+@keyframes bRec{50%{opacity:0}}
+@keyframes bWhip{to{transform:translateX(-110%)}}
+@keyframes bSm{0%{opacity:1;transform:none}58%{opacity:0}100%{opacity:0;transform:scaleX(1.3)}}
+@keyframes bSp{to{transform:translateX(-200vw)}}
+/* интро страницы ждут, пока шторка откроет экран: показ блоков и заголовок продакшна */
+html.fx.boot-hold .rv.in{opacity:0;transform:translateY(40px)}
+html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
+@media (prefers-reduced-motion:reduce){
+  html.boot #boot .pn::before,html.boot-prod #boot .pn::after,html.boot-prod #boot .rec{animation:none}
+  html.boot #boot .m{opacity:1;transform:none;animation:none}
+  html.boot #boot .f{transition:none}
+  html.boot #boot.out .pn,html.boot #boot.out .m,html.boot-prod #boot.out .pn,html.boot-prod #boot.out .m{animation:none;filter:none}
+  html.boot #boot.out{animation:bFade .2s linear forwards}
+  html.boot-prod #boot.out .sp{display:none}
+  @keyframes bFade{to{opacity:0}}
+}
+</style>
+<script id="bootJs">
+(function () {
+  var d = document, h = d.documentElement, landedR, landed = new Promise(function (r) { landedR = r; });
+  var B = window.Boot = { on: false, landed: Promise.resolve(), ready: function () {}, imgs: function () { return Promise.resolve(); } };
+  try {
+    if (window.__redir) return;                                              // главная уже уводит старую ссылку (#/works…) на новую страницу: заставка будет там
+    var ss = sessionStorage, nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, t = nav && nav.type;
+    if (ss.getItem('curtain') || ss.getItem('whip')) return;                 // пришли шторкой или пролётом: они уже закрывают экран (флаг не трогаем, его прочтут они)
+    if (t === 'back_forward') return;
+    var force = ss.getItem('bootGo'); if (force) ss.removeItem('bootGo');   // переадресация со старой ссылки или 404: это заход снаружи
+    var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+    // своя ссылка без шторки (уменьшенное движение) в той же вкладке; новая вкладка (Ctrl-клик) начинается с history.length 1 — ей заставка нужна
+    if (!force && t === 'navigate' && history.length > 1 && d.referrer && d.referrer.indexOf(base) === 0) return;
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var prod = /production(\.html)?$/.test(location.pathname);
+    var warm = nav && (nav.transferSize === 0 || (t === 'reload' && nav.transferSize < 1000));
+    var MIN = RM ? 300 : warm ? 450 : 700, t0 = performance.now();
+    var pending = 0, parsed = false, fonts = false, minOk = false, done = false, isLanded = false, P = .12;
+    h.classList.add('boot', 'boot-hold'); if (prod) h.classList.add('boot-prod'); h.setAttribute('aria-busy', 'true');
+    var el = function () { return d.getElementById('boot'); };
+    var mark = B.log = [], lg = function (k) { mark.push([k, Math.round(performance.now())]); };
+    var setP = function (v) { if (done || v <= P) return; P = v; lg('p' + v); h.style.setProperty('--bp', v); };
+    var land = function () { if (isLanded) return; isLanded = true; h.classList.remove('boot-hold'); landedR(); };
+    // пока шторка закрыта, страницу под ней не листают и фокус по невидимым ссылкам не гуляет: иначе шторка откроется посреди страницы
+    var KEYS = { Tab: 1, Enter: 1, ' ': 1, PageUp: 1, PageDown: 1, ArrowUp: 1, ArrowDown: 1, Home: 1, End: 1 };
+    var stop = function (e) { if (!done) e.preventDefault(); };
+    var stopKey = function (e) { if (!done && KEYS[e.key]) e.preventDefault(); };
+    addEventListener('wheel', stop, { passive: false }); addEventListener('touchmove', stop, { passive: false }); addEventListener('keydown', stopKey, true);
+    var free = function () { removeEventListener('wheel', stop, { passive: false }); removeEventListener('touchmove', stop, { passive: false }); removeEventListener('keydown', stopKey, true); };
+    var finish = function () { land(); free(); var b = el(); if (b) b.remove(); h.classList.remove('boot', 'boot-prod'); h.style.removeProperty('--bp'); h.removeAttribute('aria-busy'); };
+    var blur = function (b) {
+      var f = b.querySelector('#bMb feGaussianBlur'), s = performance.now();
+      if (!f) return;
+      var k = function (n) { var u = Math.min(1, (n - s) / 300); f.setAttribute('stdDeviation', (u * u * 28).toFixed(1) + ' 0'); if (u < 1 && el()) requestAnimationFrame(k); };
+      requestAnimationFrame(k);
+    };
+    var out = function () {
+      var b = el(); if (!b) return finish();
+      b.classList.add('out');
+      setTimeout(land, RM ? 0 : prod ? 160 : 220);
+      setTimeout(finish, RM ? 220 : prod ? 600 : 720);
+      if (prod && !RM) blur(b);
+    };
+    var go = function () {
+      if (done) return;
+      lg(parsed && fonts && minOk && pending <= 0 ? 'go' : 'cap ' + [parsed, fonts, minOk, pending].join());
+      h.style.setProperty('--bp', 1); done = true; h.removeAttribute('aria-busy');
+      setTimeout(out, RM ? 0 : 180);
+    };
+    var check = function () { if (!done && parsed && fonts && minOk && pending <= 0) go(); };
+    B.on = true; B.landed = landed;
+    B.ready = function (p) {
+      if (done) return;
+      pending++; lg('wait');
+      var dec = function () { pending--; lg('got'); if (pending <= 0) setP(.9); check(); };
+      Promise.resolve(p).then(dec, dec);
+    };
+    // первые картинки на экране: раскодированы (или упали) — можно открывать
+    B.imgs = function (root) {
+      var list = [].slice.call((root || d).querySelectorAll('img')).filter(function (i) { var r = i.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0; }).slice(0, 6);
+      return Promise.all(list.map(function (i) {
+        if (i.loading === 'lazy') i.loading = 'eager';
+        return (i.decode ? i.decode() : Promise.resolve()).catch(function () {});
+      }));
+    };
+    // шрифты: CSS Google Fonts теперь не блокирует отрисовку и зовёт __fcss по onload; дальше ждём сами файлы шрифтов
+    new Promise(function (r) { window.__fcss = r; setTimeout(r, 2500); })
+      .then(function () { lg('css'); return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 0); }); }); })
+      .then(function () { lg('frame'); return d.fonts && d.fonts.ready; })
+      .then(function () { lg('fonts.ready'); })
+      .then(function () { return d.fonts && !d.fonts.check("400 40px 'Dela Gothic One'", 'АА') && d.fonts.load("400 40px 'Dela Gothic One'", 'АА'); })
+      .catch(function () {})
+      .then(function () { fonts = true; setP(.6); check(); });
+    var onParsed = function () { if (parsed || d.readyState === 'loading') return; parsed = true; setP(.3); check(); };
+    d.addEventListener('readystatechange', onParsed); onParsed();
+    setTimeout(function () { minOk = true; check(); }, MIN);
+    setTimeout(go, 3000);                 // потолок: дольше трёх секунд не держим никогда
+    setTimeout(land, 3800);
+    addEventListener('pageshow', function (e) { if (e.persisted) { done = true; finish(); } });
+    if (prod && !RM) {                    // таймкод 25 к/с от первого кадра заставки
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tc = function () {
+        if (done) return;
+        var x = el() && el().querySelector('.tc');
+        if (x) { var f = Math.floor((performance.now() - t0) / 40), s = Math.floor(f / 25); x.textContent = '00:00:' + pad(s % 60) + ':' + pad(f % 25); }
+        requestAnimationFrame(tc);
+      };
+      requestAnimationFrame(tc);
+    }
+  } catch (e) { done = true; h.classList.remove('boot', 'boot-hold', 'boot-prod'); try { if (free) free(); } catch (x) {} }
+})();
+</script>
 <title>Услуги — Александр Абрамович</title>
 <meta name="description" content="Сайты, презентации, маркетплейсы, наружная реклама, айдентика и AI-контент. Смета после короткого разговора о задаче.">
 <link rel="canonical" href="https://alexanderabramovich.github.io/portfolio/services.html">
@@ -20,7 +182,11 @@
 <meta name="twitter:image" content="https://alexanderabramovich.github.io/portfolio/og-card-2026-10b.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cpath d='M32 11 51 53H41.5l-3.4-8H25.9l-3.4 8H13zm0 14-4 11h8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap">
+<!-- шрифты не держат первый кадр: пока они грузятся, экран закрыт заставкой (boot.html) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap" media="print" onload="this.media='all';window.__fcss&&__fcss()">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap"></noscript>
 <script>document.documentElement.classList.add('fx'); setTimeout(() => { if (!window.__fxOK) document.documentElement.classList.remove('fx'); }, 2500);</script>
 <link rel="stylesheet" href="shell.css">
 <style>
@@ -84,6 +250,7 @@
 </style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M671 726Q652 669 620 583L301 583L251 726L0 726L280 0L648 0L930 726ZM563 427Q525 322 485 217L461 152Q426 243 358 427Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
 <script src="curtain.js"></script>
 <script src="whip.js"></script>
 <div id="ring" aria-hidden="true"></div>

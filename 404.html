@@ -6,7 +6,7 @@
 <script>
 (function () {
   var m = location.pathname.match(/\/portfolio\/(works|services|contacts?|case)\/?$/);
-  if (m) location.replace('/portfolio/' + (m[1] === 'contact' ? 'contacts' : m[1]) + '.html' + location.search);
+  if (m) { try { sessionStorage.setItem('bootGo', '1'); } catch (e) {} location.replace('/portfolio/' + (m[1] === 'contact' ? 'contacts' : m[1]) + '.html' + location.search); }
 })();
 </script>
 <title>Страница не найдена — Александр Абрамович</title>
