@@ -225,6 +225,7 @@ export function mountBlob(host, opts = {}) {
 // mountHead(host, opts): хромовый человек по грудь. Поворачивается только голова на шее (кости neck_01 и head), плечи стоят.
 // Сама медленно оглядывается, на компьютере смотрит на курсор.
 // opts.place(w, h) → { cx, cy, r } — центр и половина высоты кадра «макушка → грудь» в пикселях контейнера. null, если WebGL нет.
+// opts.model — адрес .glb; opts.data (необязательно) — Promise<ArrayBuffer> той же модели, если страница уже начала её качать.
 export function mountHead(host, opts = {}) {
   if (host.__head) return host.__head;
   let renderer;
@@ -254,7 +255,7 @@ export function mountHead(host, opts = {}) {
   const loader = new GLTFLoader(), draco = new DRACOLoader();
   draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
   loader.setDRACOLoader(draco);
-  loader.load(opts.model, gltf => {
+  const onModel = gltf => {
     const root = gltf.scene; let frame = null;
     root.traverse(o => { if (o.isMesh) { o.material = o.material && o.material.name === 'lens' ? glass : mat; o.frustumCulled = false; } if (o.userData && o.userData.frame_top != null) frame = o.userData; });
     neckBone = root.getObjectByName('neck_01'); headBone = root.getObjectByName('head');
@@ -263,7 +264,12 @@ export function mountHead(host, opts = {}) {
     root.scale.setScalar(1 / half); root.position.y = -yc / half;
     neckBone.userData.rest = neckBone.quaternion.clone(); headBone.userData.rest = headBone.quaternion.clone();
     head = root; pivot.add(root); size(); sync(); draco.dispose();
-  }, undefined, e => { console.warn('head: модель не загрузилась', e); broken = true; host.classList.add('still-on'); });
+  };
+  const onFail = e => { console.warn('head: модель не загрузилась', e); broken = true; host.classList.add('still-on'); };
+  const fromUrl = () => loader.load(opts.model, onModel, undefined, onFail);
+  // opts.data: обещание с байтами модели, которые страница начала качать заранее (fetch в <head>); не вышло — качаем сами по opts.model
+  if (opts.data) opts.data.then(buf => { try { loader.parse(buf, THREE.LoaderUtils.extractUrlBase(opts.model), onModel, onFail); } catch (e) { onFail(e); } }, fromUrl);
+  else fromUrl();
 
   // поворот головы в мировых осях: шея берёт 40 %, голова 60 %; плечи и грудь не двигаются
   const _q = new THREE.Quaternion(), _pw = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ');

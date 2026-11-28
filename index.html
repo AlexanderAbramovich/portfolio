@@ -215,6 +215,12 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js">
+<!-- модель головы и декодер Draco качаем сразу, вместе с three.js: иначе модель ждёт запуска three.js, а декодер ждёт модель (цепочка +0,3–0,5 с до первого кадра головы).
+     Модель берём своим fetch (blob.js получит её как window.__bust), не <link rel="preload">: тот Safari не узнаёт и качает модель второй раз -->
+<script>if (!window.__redir) { window.__bust = fetch('bust.glb').then((r) => r.ok ? r.arrayBuffer() : Promise.reject(new Error('bust.glb ' + r.status))); window.__bust.catch(() => {}); }</script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js" as="fetch" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm" as="fetch" crossorigin>
 <script>
   // прилетели пролётом из продакшна: первый кадр — цвет заслонки, а не тёмный фон html, пока грузится whip.js (иначе мигал чёрный экран)
   (function () { try { var c = JSON.parse(sessionStorage.getItem('whip')); if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.style.backgroundColor = c.bg; } catch (e) {} })();
@@ -699,7 +705,7 @@ const host = document.getElementById('heroBlob');
 const rl = document.createElement('link').relList, early = rl && rl.supports && rl.supports('modulepreload') ? null : import('./blob.js');
 (window.Whip ? Whip.landed : Promise.resolve())
   .then(() => early || import('./blob.js'))
-  .then(({ mountHead }) => { if (!mountHead(host, { model: 'bust.glb', place: window.heroPlace })) host.classList.add('still-on'); })
+  .then(({ mountHead }) => { if (!mountHead(host, { model: 'bust.glb', data: window.__bust, place: window.heroPlace })) host.classList.add('still-on'); })
   .catch((e) => { console.warn('head: three.js не загрузилась', e); host.classList.add('still-on'); });
 </script>
 <script>
