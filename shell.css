@@ -51,7 +51,7 @@ header.solid.on-dark { background:rgba(11,10,12,.62); box-shadow:inset 0 -1px 0 
   border:1.5px solid transparent; background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)) padding-box, linear-gradient(100deg,var(--line),var(--line)) border-box;
   box-shadow:inset 0 1px 0 #fff, 0 6px 18px rgba(11,10,12,.05); color:var(--ink-d); }
 .status::before { content:''; width:9px; height:9px; border-radius:50%; background:#1FBF5A; animation:pingG 1.8s infinite; }
-.pill.status { background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)) padding-box, linear-gradient(100deg,#FF4F93,#E8102A 30%,#8F3BFF 65%,#3D6BFF) border-box; }
+.pill.status { background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)) padding-box, linear-gradient(100deg,var(--line),var(--line)) border-box; }
 @keyframes pingG { 0% { box-shadow:0 0 0 0 rgba(31,191,90,.5); } 70% { box-shadow:0 0 0 10px rgba(31,191,90,0); } 100% { box-shadow:0 0 0 0 rgba(31,191,90,0); } }
 .btn-red { display:inline-flex; align-items:center; justify-content:space-between; gap:22px; color:#fff; font:600 15px 'Unbounded', 'Arial', sans-serif; padding:0 26px; height:60px; border-radius:8px; white-space:nowrap;
   background-image:linear-gradient(100deg,#E8102A,#E8102A,#FF4F93,#8F3BFF,#3D6BFF); background-size:300% 100%; background-position:0 0; transition:background-position .7s cubic-bezier(.3,.7,.2,1); }

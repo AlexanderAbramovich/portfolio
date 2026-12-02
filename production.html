@@ -204,7 +204,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   html, body { background:var(--bg); color:var(--fg); }
   header.solid { background:rgba(11,10,12,.62); box-shadow:inset 0 -1px 0 rgba(255,255,255,.1); }
   .pill { color:var(--fg); background:linear-gradient(rgba(255,245,248,.06),rgba(255,245,248,.06)) padding-box, linear-gradient(100deg,var(--line),var(--line)) border-box; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
-  .pill.status { background:linear-gradient(rgba(11,10,12,.7),rgba(11,10,12,.7)) padding-box, linear-gradient(100deg,#FF4F93,#E8102A 30%,#8F3BFF 65%,#3D6BFF) border-box; }
+  .pill.status { background:linear-gradient(rgba(11,10,12,.7),rgba(11,10,12,.7)) padding-box, linear-gradient(100deg,var(--line),var(--line)) border-box; }
 
   /* ——— герой: шоурил на фоне ——— */
   #top { position:relative; height:100svh; min-height:640px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:0 4vw 6vh; }
@@ -240,7 +240,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   html.fx .hero-h > span > span { transform:translateY(105%); transition:transform 1.1s cubic-bezier(.2,.8,.1,1); }
   html.fx .hero-h.in > span > span { transform:none; }
   .hero-h > span:nth-child(2) > span { transition-delay:.08s !important; } .hero-h > span:nth-child(3) > span { transition-delay:.16s !important; }
-  .hero-h .grad { background:linear-gradient(100deg,#E8102A 0%,#FF4F93 40%,#8F3BFF 75%,#3D6BFF 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero-h .grad { color:var(--red); }
   .hero-copy { display:flex; justify-content:space-between; align-items:flex-end; gap:4vw; margin-top:5vh; }
   .hero-copy p { max-width:470px; font:500 clamp(16px,1.3vw,20px)/1.45 'Golos Text', system-ui, sans-serif; }
   .btns { display:flex; gap:10px; }
@@ -523,7 +523,7 @@ $('reelList').innerHTML = REELS.map(gig).join('') + `<div class="duo">${SOLO.map
     ${shot(P + w.id + '.mp4', P + w.id + '.jpg', '', 'v916', w.dur, `${w.name} · ${w.sub}`)}
     <div><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${w.desc}</p>${roles(w)}</div></article>`).join('')}</div>`;
 const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры'];
-$('tick').innerHTML = [...words, ...words].map((w) => `<span>${w}</span><i>✦</i>`).join('');
+$('tick').innerHTML = [...words, ...words].map((w) => `<span>${w}</span>`).join('');
 reveal();
 requestAnimationFrame(() => document.querySelector('.hero-h').classList.add('in'));
 
