@@ -4,7 +4,9 @@
 // Подключается сразу после curtain.js, первым делом в <body>: на новой странице заслонка есть с первого кадра.
 (function () {
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
-  const PROD = /production\.html$/.test(location.pathname);
+  // продакшн = сама страница production.html и страницы его кейсов (у них <html data-prod>, например trailer-yin-yang.html)
+  const PROD_MAIN = /production\.html$/.test(location.pathname);
+  const PROD = PROD_MAIN || document.documentElement.hasAttribute('data-prod');
   const DESIGN_URL = location.pathname.includes('/lab/') ? 'home.html' : './';   // в лаборатории главная = home.html, на сайте — корень
   // «страница разобрана» (readyState interactive) — раньше DOMContentLoaded, который ждёт модули (на главной three.js с CDN)
   const onParsed = (fn) => {
@@ -153,7 +155,9 @@
   addEventListener('click', (e) => {
     const a = e.target.closest('a[data-whip]');
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); e.stopPropagation();            // шторку curtain.js не зовём: у пролёта своя анимация
+    // со страницы кейса «продакшн» ведёт на сам продакшн обычной ссылкой (шторка curtain.js), без пролёта: мир тот же
+    if (PROD && !PROD_MAIN && a.dataset.whip === '1') return;
+    e.preventDefault(); e.stopPropagation();           // шторку curtain.js не зовём: у пролёта своя анимация
     if (a.getAttribute('aria-current') === 'true' || leaving) return;
     const dir = +a.dataset.whip, href = a.href, bg = dir > 0 ? '#0B0A0C' : '#F4F2F5';
     const m = a.closest('.mode');

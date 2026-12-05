@@ -22,9 +22,8 @@
 html.boot #boot{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:250;pointer-events:auto;animation:bootKill 0s 4.2s forwards}
 html.boot #boot .pn{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#E8102A}
 html.boot #boot .pn::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:150%;background:linear-gradient(115deg,#E8102A 0%,#FF4F93 25%,#8F3BFF 48%,#3D6BFF 66%,#8F3BFF 84%,#FF4F93 100%);animation:bLq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
-html.boot #boot .m{position:relative;display:flex;--F:clamp(64px,12vw,200px);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
-html.boot #boot .a{position:relative;display:block;width:calc(var(--F)*.93);height:calc(var(--F)*.726)}
-html.boot #boot .a+.a{margin-left:calc(var(--F)*-.027)}
+html.boot #boot .m{position:relative;display:block;--F:clamp(64px,12vw,200px);width:calc(var(--F)*1.365);height:calc(var(--F)*1.1);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
+html.boot #boot .a{position:absolute;inset:0;display:block}
 html.boot #boot .a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html.boot #boot .a>svg{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.5px}
 html.boot #boot .a+.a>svg{stroke:rgba(11,10,12,.42)}
@@ -101,7 +100,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     // своя ссылка без шторки (уменьшенное движение) в той же вкладке; новая вкладка (Ctrl-клик) начинается с history.length 1 — ей заставка нужна
     if (!force && t === 'navigate' && history.length > 1 && d.referrer && d.referrer.indexOf(base) === 0) return;
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var prod = /production(\.html)?$/.test(location.pathname);
+    var prod = /production(\.html)?$/.test(location.pathname) || d.documentElement.hasAttribute('data-prod');   // кейсы продакшна: <html data-prod>
     var warm = nav && (nav.transferSize === 0 || (t === 'reload' && nav.transferSize < 1000));
     var MIN = RM ? 300 : warm ? 450 : 700, t0 = performance.now();
     var pending = 0, parsed = false, fonts = false, minOk = false, done = false, isLanded = false, P = .12;
@@ -194,7 +193,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexanderabramovich.github.io/portfolio/og-card-2026-10b.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cpath d='M32 11 51 53H41.5l-3.4-8H25.9l-3.4 8H13zm0 14-4 11h8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cg fill='%23fff' transform='translate(8.78 14.00) scale(0.03744)'%3E%3Cpath fill-rule='evenodd' d='M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z'/%3E%3Cpath d='M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z'/%3E%3C/g%3E%3C/svg%3E">
 <!-- шрифты со своего адреса (fonts.css + fonts/, раньше Google Fonts) и не держат первый кадр: пока грузятся, экран закрыт заставкой (boot.html) -->
 <!-- эти 6 файлов нужны каждой странице на первом экране (проверено): качаем сразу, не дожидаясь fonts.css -->
 <link rel="preload" as="font" type="font/woff2" href="fonts/dela-cyrillic.woff2" crossorigin>
@@ -203,15 +202,17 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <link rel="preload" as="font" type="font/woff2" href="fonts/unbounded-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-latin.woff2" crossorigin>
-<link rel="preload" as="style" href="fonts.css">
-<link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all';window.__fcss&&__fcss()">
-<noscript><link rel="stylesheet" href="fonts.css"></noscript>
+<!-- Anton: большие слова первого экрана (ABRAMOVICH, DESIGN), @font-face в fonts.css. ?v=anton: браузеры держали старый fonts.css без Anton (сборка ставит свою метку) -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton-latin.woff2" crossorigin>
+<link rel="preload" as="style" href="fonts.css?v=540a4ee6">
+<link rel="stylesheet" href="fonts.css?v=540a4ee6" media="print" onload="this.media='all';window.__fcss&&__fcss()">
+<noscript><link rel="stylesheet" href="fonts.css?v=540a4ee6"></noscript>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
 </script>
 <!-- three.js качаем сразу, а не после blob.js: без этого голова ждала цепочку загрузок -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="blob.js">
+<link rel="modulepreload" href="blob.js?v=24fdb1e7">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js">
@@ -252,8 +253,10 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   header.solid { background:rgba(11,10,12,.62); -webkit-backdrop-filter:blur(20px) saturate(1.8); backdrop-filter:blur(20px) saturate(1.8);
     box-shadow:inset 0 -1px 0 rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.08); }
   header.solid.on-light { background:rgba(244,242,245,.7); box-shadow:inset 0 -1px 0 rgba(255,255,255,.9), 0 1px 0 rgba(11,10,12,.06); }
-  .logo { font:400 22px 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; padding:8px 0; }
-  .logo i { font-style:normal; color:var(--red); }
+  .logo { display:block; padding:8px 0; line-height:0; }
+  .logo .a2 { display:block; height:24px; width:auto; aspect-ratio:1240.7/1015.0; overflow:visible; }
+  .logo .a2a { fill:currentColor; }
+  .logo .a2b { fill:var(--red); transition:fill .5s; }
   .hline { flex:1; height:1.5px; background:currentColor; opacity:.85; margin:0 3vw; }
   .nav { display:flex; gap:28px; }
   .nav a { font:600 12px 'Unbounded', 'Arial', sans-serif; letter-spacing:.02em; text-transform:lowercase; position:relative; padding:10px 0; }
@@ -269,22 +272,36 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   #heroBlob .still { position:absolute; display:none; height:auto; }
   #heroBlob.still-on .still { display:block; }
   #heroBlob.still-on canvas { display:none; }
-  #dots { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1; pointer-events:none; }
-  .hero-tag { position:absolute; top:max(13vh,92px); left:4vw; z-index:2; font:600 12px/1.6 'Unbounded', 'Arial', sans-serif; }
-  .hero-tag em { font-style:normal; color:var(--muted); display:block; font-weight:400; }
-  .hero-h { position:absolute; z-index:2; left:4vw; top:max(34vh,270px); margin:0; pointer-events:none;
-    font:400 clamp(38px,7.3vw,150px)/.93 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.02em; text-transform:uppercase; }
-  .hero-h span { display:block; }
-  .hero-h .ln3 { margin-top:.16em; }
-  .hero-h .dots-line { display:inline-block; transition:color .6s; }
-  #hero.dots-on .dots-line { color:transparent; }           /* слово видно обычным текстом, пока частицы не собрались */
-  .hero-top { position:absolute; top:max(13vh,92px); right:4vw; z-index:2; width:min(420px,34vw); }
-  .hero-top p { font:500 15px/1.5 'Golos Text', system-ui, sans-serif; }
+  /* первый экран (Саша 05.12): ABRAMOVICH обычным чёрным текстом за бюстом, DESIGN красным текстом перед плечами, оба Anton одного кегля;
+     размер и место слов и бюста считает layoutHero по реальной ширине букв */
+  #heroBlob { z-index:2; }
+  .hx-w { position:absolute; left:0; top:0; margin:0; font:400 100px/1 'Anton', 'Arial Narrow', sans-serif; font-kerning:none; color:var(--dark); white-space:nowrap;
+    pointer-events:none; user-select:none; opacity:0; transition:opacity .5s; }
+  .hx-w .bl { display:inline-block; width:0; height:0; vertical-align:baseline; }
+  #hero.hx-ready .hx-w { opacity:1; }
+  #wTop { z-index:1; }
+  #wBot { z-index:3; color:var(--red); }   /* DESIGN красный (Саша 05.12: «сделай design красным всё таки»); без холста остаётся красным текстом */
+  /* частицы DESIGN (сейчас выключены, DOTS в скрипте): свой холст над бюстом; текст остаётся в разметке, но прозрачен, пока точки нарисованы */
+  .hx-d { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; }
+  #dBot { z-index:3; }
+  #hero.dots-on #wBot { color:transparent; }
+  /* мелкие подписи в узкой полосе между словами, как на рефе; место по вертикали задаёт скрипт */
+  .hx-cap { position:absolute; z-index:4; left:4vw; right:4vw; top:0; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; pointer-events:none;
+    font:600 10px/1.35 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; letter-spacing:.04em; color:var(--dark); opacity:0; transition:opacity .5s; }
+  .hx-cap .r { display:flex; gap:clamp(24px,4vw,64px); text-align:left; }
+  #hero.hx-ready .hx-cap { opacity:var(--cap,1); }
+  .hx-cap.sc { transition:none; }   /* при прокрутке подписи гаснут вровень с пальцем, без отставания */
+  @media (min-width:1280px){ .hx-cap { font-size:11px; } }
+  /* блок сразу под первым экраном: заголовок, текст, цифры и кнопки, которые раньше стояли на первом экране */
+  #intro { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:40px 6vw; align-items:end; padding:max(96px,13vh) 4vw 2vh; }
+  #intro h2 { margin:0; font:400 clamp(34px,4.6vw,96px)/.93 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.02em; text-transform:uppercase; }
+  #intro h2 span { display:block; }
+  #intro .in-side p { font:500 clamp(17px,1.35vw,21px)/1.4 'Golos Text', system-ui, sans-serif; max-width:520px; }
+  #intro .hero-stats { margin-top:28px; gap:30px; }
+  #intro .btns { margin-top:30px; }
   .hero-stats { display:flex; gap:26px; margin-top:22px; list-style:none; }
   .hero-stats b { display:block; font:400 26px/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; }
   .hero-stats span { display:block; margin-top:6px; font:500 12px/1.3 'Golos Text', system-ui, sans-serif; color:var(--muted); }
-  .hero-copy { position:absolute; z-index:2; left:4vw; right:4vw; bottom:6vh; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; }
-  .hero-copy p { max-width:520px; font:500 clamp(18px,1.6vw,24px)/1.35 'Golos Text', system-ui, sans-serif; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:18px; font:400 15px 'Dela Gothic One', 'Arial Black', sans-serif; text-transform:uppercase; padding:0 24px; height:58px; border-radius:8px; border:1.5px solid currentColor;
     transition:transform .35s cubic-bezier(.2,.8,.2,1.4), background .3s, color .3s, border-color .3s; }
@@ -438,7 +455,6 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 
   /* средние экраны */
   @media (max-width:1180px) {
-    .hero-top p { display:none; }
     .co-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"name name" "txt btn"; row-gap:16px; }
     .co-name { grid-area:name; } .co-txt { grid-area:txt; } .co-btn { grid-area:btn; } .co-sep { display:none; }
   }
@@ -449,7 +465,9 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     .row .pv { grid-area:pv; position:relative; inset:auto; filter:none; width:clamp(92px,30vw,240px); align-self:start; }
     .row .desc { align-self:start; font-size:15px; }
     .row .arr { width:28px; height:28px; }
-    .peek { position:relative; left:auto; top:auto; width:100%; opacity:1; transform:none !important; clip-path:none !important; filter:none !important; box-shadow:0 8px 18px rgba(11,10,12,.16); border-radius:8px; }
+    .peek { position:relative; left:auto; top:auto; width:100%; opacity:1; transform:none !important; clip-path:none !important; filter:none !important; box-shadow:0 6px 16px rgba(11,10,12,.14); border-radius:6px; background:none; }
+    /* 05.12 Саша (телефон): «у иконок рамка какая-то стрёмная». Стеклянный блик с обводкой нужен капле при наведении на ПК, у неподвижной миниатюры он читается рамкой */
+    .peek::after { display:none; }
   }
   /* планшет и узкое окно: миниатюра справа на всю высоту строки, название и описание слева */
   @media (min-width:821px) and ((hover:none) or (max-width:1099px)) {
@@ -489,7 +507,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   @media (max-width:820px) {
     :root { --hdr:60px; }
     .hline { display:none; }
-    .logo { font-size:20px; }
+    .logo .a2 { height:22px; }
     .menu-btn { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 16px; border-radius:22px; border:1.5px solid currentColor; background:none; color:inherit;
       font:600 12px 'Unbounded', 'Arial', sans-serif; cursor:pointer; }
     .menu-btn i { position:relative; width:14px; height:8px; border-top:1.5px solid; border-bottom:1.5px solid; transition:transform .3s, border-color .3s; }
@@ -505,18 +523,14 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     html:not(.fx) .nav { position:static; visibility:visible; opacity:1; transform:none; flex-direction:row; background:none; color:inherit; box-shadow:none; padding:0; }
     html:not(.fx) .nav a { font:600 11px 'Unbounded', 'Arial', sans-serif; padding:10px 6px; }
 
-    /* герой — в потоке: подпись, место капли, заголовок, пояснение и кнопки не делят одну область */
-    #hero { height:auto; min-height:100svh; display:flex; flex-direction:column; padding:calc(var(--hdr) + 22px) 4vw 28px; }
-    .hero-tag, .hero-h, .hero-copy { position:relative; left:auto; right:auto; top:auto; bottom:auto; }
-    .hero-h { margin-top:auto; font-size:9.2vw; }   /* заголовок внизу у текста; пустоту над ним занимает бюст (heroPlace) */
-    /* цифры под подписью (выбор Саши 09.11 из трёх вариантов, остальные — _lab-archive/home-v30-hero-variants.html) */
-    .hero-tag { order:0; } .hero-top { order:1; } .hero-h { order:2; } .hero-copy { order:3; }
-    .hero-top { position:relative; top:auto; right:auto; width:auto; margin-top:28px; }
-    .hero-stats { margin-top:0; gap:24px; }
+    /* первый экран: бюст и слова на весь экран, мелкие подписи справа столбиком */
+    #hero { height:100svh; min-height:560px; }
+    .hx-cap { font-size:9px; }
+    .hx-cap .r { flex-direction:column; gap:6px; text-align:right; }
+    #intro { grid-template-columns:1fr; padding-top:72px; }
+    #intro .hero-stats { gap:24px; }
+    #intro .btns .btn { flex:1 1 auto; }
     .hero-stats b { font-size:30px; }
-    .hero-h { padding-top:44vw; }   /* минимум места под бюст на низких экранах */
-    .hero-copy { margin-top:0; padding-top:26px; flex-direction:column; align-items:stretch; gap:20px; }
-    .hero-copy p { font-size:18px; }
     .btns { flex-wrap:wrap; }
     .btn { flex:1 1 auto; height:54px; padding:0 16px; font-size:14px; }
     .btn .arr { width:40px; height:40px; margin-right:-10px; }
@@ -548,21 +562,98 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     .cta-links i { display:none; }
     .cta-links { flex-direction:column; align-items:flex-start; gap:0; }
   }
+
+  /* ===== меню на весь экран со скрамблом (выбор Саши 05.12 в конструкторе) =====
+     Кнопка «меню» в шапке вместо строки пунктов, на компьютере и на телефоне; сам слой собирает shell.js.
+     Без скрипта (нет класса fx) остаётся старая строка пунктов #nav. Копия блока из shell.css: главная держит стили у себя, меняй оба места */
+  /* кнопка-капсула «меню»: высота и радиус как у переключателя «дизайн / продакшн» (4 + 34 + 4 = 42 px), тёмная заливка; при наведении лаковая заливка выезжает слоем.
+     На тёмной шапке (продакшн, тёмные секции) капсула светлая; на телефоне крупнее, чтобы попадал палец */
+  .fm-btn { --cb:#0B0A0C; --cf:#fff; --cr:rgba(255,255,255,.28); position:relative; isolation:isolate; overflow:hidden; display:none; align-items:center; gap:12px; flex:none; order:3; height:42px; padding:0 20px;
+    border-radius:30px; border:0; background:var(--cb); color:var(--cf); box-shadow:inset 0 0 0 1.5px var(--cr); cursor:pointer;
+    font:600 11px 'Unbounded', 'Arial', sans-serif; letter-spacing:.02em; text-transform:lowercase; transition:color .3s, background-color .4s, box-shadow .4s; }
+  .fm-btn::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; opacity:0; transition:opacity .35s;
+    background:linear-gradient(100deg,#E8102A,#FF4F93 55%,#8F3BFF); }
+  .fm-btn:hover::before, .fm-btn:focus-visible::before { opacity:1; }
+  .fm-btn:hover, .fm-btn:focus-visible { color:#fff; box-shadow:inset 0 0 0 1.5px transparent, 0 6px 18px rgba(232,16,42,.35); }
+  .fm-btn i { width:16px; height:8px; border-top:1.5px solid; border-bottom:1.5px solid; transition:transform .3s; }
+  .fm-btn:hover i { transform:scaleX(1.25); }
+  .fm-btn.inv { --cb:#FFF5F8; --cf:#0B0A0C; --cr:transparent; }
+  html.fx .fm-btn { display:inline-flex; }
+  html.fx #menuBtn { display:none !important; }
+  /* ссылки шапки на компьютере; на телефоне их нет, остаётся одна капсула */
+  html.fx .nav { order:2; gap:26px; margin-right:24px; }
+  html.fx .nav a { font-size:11px; }
+  html.fx .hline { margin:0 2.4vw; min-width:0; }
+  @media (max-width:820px) {
+    html.fx #nav { display:none !important; }
+    .fm-btn { height:44px; padding:0 16px; gap:10px; font-size:11px; }
+  }
+  /* цвета слоя: дизайн — чёрный с красным; продакшн берёт токены своей страницы */
+  .fm { --fm-bg:#0B0A0C; --fm-fg:#FFF5F8; --fm-acc:#E8102A; --fm-dim:rgba(255,245,248,.55); --fm-line:rgba(255,255,255,.14);
+    position:fixed; inset:0; z-index:40; display:flex; flex-direction:column; background:var(--fm-bg); color:var(--fm-fg);
+    visibility:hidden; opacity:0; transition:opacity .35s cubic-bezier(.7,0,.25,1), visibility 0s .45s; overflow-y:auto; overscroll-behavior:contain; }
+  .fm.prod { --fm-bg:var(--bg, #0B0A0C); --fm-fg:var(--fg, #FFF5F8); --fm-acc:var(--acc, #E8102A); --fm-dim:var(--fg2, rgba(255,245,248,.55)); --fm-line:var(--line, rgba(255,255,255,.14)); }
+  .fm.open { visibility:visible; opacity:1; transition:opacity .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .fm-top { flex:none; height:var(--hdr); display:flex; align-items:center; justify-content:space-between; padding:0 4vw; }
+  .fm-top .logo { color:var(--fm-fg); }
+  .fm-top .logo .a2b { fill:var(--fm-acc); }
+  .fm-x { display:inline-flex; align-items:center; gap:12px; height:42px; padding:0 20px; border-radius:30px; background:var(--fm-fg); border:0; color:var(--fm-bg); cursor:pointer;
+    font:600 11px 'Unbounded', 'Arial', sans-serif; letter-spacing:.02em; text-transform:lowercase; transition:background-color .3s, color .3s; }
+  .fm-x i { position:relative; width:14px; height:14px; }
+  .fm-x i::before, .fm-x i::after { content:''; position:absolute; left:-1px; right:-1px; top:6px; height:1.5px; background:currentColor; transform:rotate(45deg); }
+  .fm-x i::after { transform:rotate(-45deg); }
+  .fm-x:hover, .fm-x:focus-visible { background:var(--fm-acc); color:#fff; }
+  .fm :focus-visible { outline:2px solid var(--fm-acc); outline-offset:4px; }
+  .fm-list { flex:1; display:flex; flex-direction:column; justify-content:center; list-style:none; padding:2vh 4vw 4vh; }
+  .fm-list li { border-top:1px solid var(--fm-line); }
+  .fm-list li:last-child { border-bottom:1px solid var(--fm-line); }
+  .fm-i { display:flex; align-items:flex-start; justify-content:space-between; gap:2vw; padding:.6vw 0 .2vw; color:var(--fm-fg); transition:color .25s; -webkit-tap-highlight-color:transparent; }
+  .fm-m { display:block; flex:1; min-width:0; overflow:hidden; padding-bottom:.04em; }
+  .fm-w { display:block; white-space:nowrap; font:400 var(--fs,11vw)/.9 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.045em; text-transform:uppercase;
+    transform:translateY(105%); transition:transform .7s cubic-bezier(.2,.8,.15,1); transition-delay:calc(var(--k) * 60ms); }
+  .fm.open .fm-w { transform:none; }
+  .fm.closing .fm-w { transform:translateY(-105%); transition-duration:.38s; transition-timing-function:cubic-bezier(.7,0,.25,1); transition-delay:calc(var(--k) * 30ms); }
+  .fm-n { flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:6px; margin-top:1.1vw; font:600 11px 'Unbounded', 'Arial', sans-serif; letter-spacing:.04em; color:var(--fm-dim);
+    opacity:0; transition:opacity .4s, color .25s; transition-delay:calc(var(--k) * 60ms + .25s); }
+  .fm.open .fm-n { opacity:1; }
+  .fm-n em { font-style:normal; text-transform:lowercase; color:var(--fm-acc); }
+  .fm-i[aria-current] .fm-w, .fm-i.cur .fm-w { color:var(--fm-acc); }
+  .fm-i:hover, .fm-i:focus-visible, .fm-i.hot { color:var(--fm-acc); }
+  .fm-i:hover .fm-n, .fm-i:focus-visible .fm-n, .fm-i.hot .fm-n { color:var(--fm-acc); }
+  .fm-i:focus-visible { outline:none; }
+  .fm-i:focus-visible .fm-w { text-decoration:underline; text-decoration-thickness:.06em; text-underline-offset:.08em; }
+  .fm-foot { flex:none; display:flex; justify-content:space-between; gap:16px; padding:0 4vw 60px; font:600 11px 'Unbounded', 'Arial', sans-serif; color:var(--fm-dim); }
+  html.fm-lock, html.fm-lock body { overflow:hidden; }
+  @media (max-width:820px) {
+    .fm-list { padding:1vh 4vw 3vh; }
+    .fm-i { position:relative; padding:20px 0 2px; }
+    .fm-n { position:absolute; right:0; top:6px; margin:0; flex-direction:row; gap:8px; font-size:10px; }
+    .fm-foot { flex-direction:column; gap:6px; padding-bottom:84px; }
+    .fm-x { height:44px; padding:0 22px; font-size:12px; }
+  }
+
+  /* ===== зерно плёнки: мелкое и слабое, поверх всего сайта; холст добавляет shell.js, при уменьшенном движении зерна нет ===== */
+  #grain { position:fixed; inset:0; width:100%; height:100%; z-index:65; pointer-events:none; mix-blend-mode:overlay; }
+  @media (prefers-reduced-motion: reduce) {
+    .fm, .fm.open, .fm-w, .fm.closing .fm-w, .fm-n, .fm-i { transition:none !important; transition-delay:0s !important; }
+    .fm-w, .fm.closing .fm-w { transform:none; }
+    #grain { display:none; }
+  }
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M671 726Q652 669 620 583L301 583L251 726L0 726L280 0L648 0L930 726ZM563 427Q525 322 485 217L461 152Q426 243 358 427Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
-<script src="curtain.js"></script>
-<script src="whip.js"></script>
+<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M898.7 1015.0L677.9 615.0L284.8 615.0L64 1015.0L0 1015.0L552 15.0L598 15.0L1150 1015.0ZM315.7 559.0L647 559.0L481.3 258.9Z"/><path id="bB" vector-effect="non-scaling-stroke" d="M897.5 557.5L898.3 559.0L1008.3 559.0L1187.5 234.3L1196.8 210.6L1201 185.4L1200.6 165.2L1197.1 146.4L1190.7 128.4L1181 110.7L1169.2 95.6L1154.4 81.9L1138.4 71.3L1120 63.0L1099.4 57.7L1078.2 56.0L1057 58.0L1036.5 63.7L1017.3 72.9L1000 85.2L985.1 100.4L973.5 117.1L925.2 88.9L934.4 74.5L944.8 61.3L968.5 38.6L982.4 28.7L996.9 20.2L1027.1 7.8L1059.2 1.1L1076 0.0L1093.1 0.5L1125.4 6.1L1156 17.4L1181.2 32.1L1202.8 49.9L1221.5 71.0L1237.1 95.7L1248.1 121.6L1254.8 148.7L1257.2 176.6L1255.1 205.7L1248.5 233.1L1237.2 260.1L1072.3 559.0L1259.5 559.0L1259.5 615.0L929.2 615.0L930 616.5L928.3 616.5L895.7 557.5Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
+<script src="curtain.js?v=03885306"></script>
+<script src="whip.js?v=fd5305da"></script>
 
 <div id="ring" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feImage id="lensMap" x="0" y="0" width="96" height="96" preserveAspectRatio="none" result="map"/>
   <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header id="hdr">
-  <a class="logo" href="#hero" aria-label="Александр Абрамович, в начало">А<i>А</i></a>
+  <a class="logo" href="#hero" aria-label="Александр Абрамович, в начало"><svg class="a2" viewBox="0 0 1240.7 1015.0" aria-hidden="true" focusable="false"><path class="a2a" fill-rule="evenodd" d="M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z"/><path class="a2b" d="M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z"/></svg></a>
   <span class="hline" aria-hidden="true"></span>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Меню<i aria-hidden="true"></i></button>
+  <button class="fm-btn" id="fmBtn" type="button" aria-expanded="false" aria-haspopup="dialog">меню<i aria-hidden="true"></i></button>
   <nav class="nav" id="nav" aria-label="Разделы">
     <a href="./" aria-current="page">главная</a>
     <a href="works.html">работы</a>
@@ -574,25 +665,31 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <main>
   <section id="hero" class="light">
     <canvas id="room" aria-hidden="true"></canvas>
+    <h1 class="sr">Александр Абрамович, дизайнер: сайты, презентации и&nbsp;реклама</h1>
+    <div class="hx-w" id="wTop" aria-hidden="true">ABRAMOVICH<i class="bl"></i></div>
     <div id="heroBlob" aria-hidden="true"><img class="still" src="head-still.webp" alt="" loading="lazy"></div>
     <script>/* заставка ждёт первый кадр головы (data-ok) или запасную картинку (still-on) */
     window.Boot && Boot.ready(new Promise((r) => { const h = document.getElementById('heroBlob'), c = () => {
       if (h.dataset.ok) return r();
       if (h.classList.contains('still-on')) { const i = h.querySelector('.still'); i.loading = 'eager'; (i.decode ? i.decode() : Promise.resolve()).then(r, r); }
     }; c(); new MutationObserver(c).observe(h, { attributes: true }); }));</script>
-    <canvas id="dots" aria-hidden="true"></canvas>
-    <div class="hero-tag">Александр Абрамович<em>графический дизайнер · Иркутск</em></div>
-    <h1 class="hero-h"><span>Сайты,</span><span>презентации</span><span class="ln3">и&nbsp;<span class="dots-line" id="dotsLine">реклама</span></span></h1>
-    <div class="hero-top">
-      <p>Сайты на Тильде, презентации, наружка, айдентика. Работаю с бизнесом и студиями по всей России.</p>
-      <ul class="hero-stats">
-        <li><b>35+</b><span>проектов<br>в 2026</span></li>
-        <li><b>5</b><span>смет подряд<br>у одного клиента</span></li>
-        <li><b>11</b><span>страниц сайта<br>за неделю</span></li>
-      </ul>
+    <div class="hx-w" id="wBot" aria-hidden="true">DESIGN<i class="bl"></i></div>
+    <canvas class="hx-d" id="dBot" aria-hidden="true"></canvas>
+    <div class="hx-cap" id="hxCap" aria-hidden="true">
+      <p>Портфолио<br>2026</p>
+      <p class="r"><span>Графический<br>дизайнер</span><span>Александр<br>Абрамович</span></p>
     </div>
-    <div class="hero-copy">
-      <p>Для бизнеса и студий по всей России. До первого макета выясняю, кому и что вы продаёте.</p>
+  </section>
+
+  <section id="intro" class="light" aria-label="Чем занимаюсь">
+    <h2><span>Сайты,</span><span>презентации</span><span>и&nbsp;реклама</span></h2>
+    <div class="in-side">
+      <p>Сайты на&nbsp;Тильде, презентации, наружка, айдентика. Для&nbsp;бизнеса и&nbsp;студий по&nbsp;всей России. До&nbsp;первого макета выясняю, кому и&nbsp;что вы продаёте.</p>
+      <ul class="hero-stats">
+        <li><b>35+</b><span>проектов<br>в&nbsp;2026</span></li>
+        <li><b>5</b><span>смет подряд<br>у&nbsp;одного клиента</span></li>
+        <li><b>11</b><span>страниц сайта<br>за&nbsp;неделю</span></li>
+      </ul>
       <div class="btns">
         <a class="btn" href="works.html">Портфолио</a>
         <a class="btn fill" href="#cta">Написать <span class="arr" aria-hidden="true">→</span></a>
@@ -690,15 +787,16 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 </main>
 <footer class="dark"><span>© 2026 Александр Абрамович</span><span>Иркутск · работаю по всей России</span></footer>
 
-<script src="liquid.js"></script>
+<script src="liquid.js?v=a6014d8d"></script>
 <script type="module">
 const host = document.getElementById('heroBlob');
 // после пролёта из продакшна three.js и голову запускаем, когда страница приземлилась: запуск three.js (~0,15 с), шейдеры и Draco иначе дёргают анимацию.
 // Файлы при этом уже качаются заранее (modulepreload в <head>), ждём только запуск. Без пролёта — сразу, как раньше.
 // Safari до 17 не знает modulepreload: там качаем сразу, иначе загрузка three.js начнётся только после посадки
-const rl = document.createElement('link').relList, early = rl && rl.supports && rl.supports('modulepreload') ? null : import('./blob.js');
+const rl = document.createElement('link').relList, early = rl && rl.supports && rl.supports('modulepreload') ? null : import('./blob.js?v=24fdb1e7');
 (window.Whip ? Whip.landed : Promise.resolve())
-  .then(() => early || import('./blob.js'))
+  .then(() => early || import('./blob.js?v=24fdb1e7'))
+  // хромовый бюст. 05.12 пробовали 3D-голову Саши (_3d/голова Саши, face.js): Саша «мне вообще эта голова не нравится, возвращай нашего чувачка»
   .then(({ mountHead }) => { if (!mountHead(host, { model: 'bust.glb', data: window.__bust, place: window.heroPlace })) host.classList.add('still-on'); })
   .catch((e) => { console.warn('head: three.js не загрузилась', e); host.classList.add('still-on'); });
 </script>
@@ -751,17 +849,9 @@ let bands = [];
 function readBands(){ bands = [...document.querySelectorAll('section.light')].map(s => { const r = s.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; }); }
 function headerSync(){ const y = scrollY + 34; hdr.classList.toggle('on-light', bands.some(([a, b]) => y >= a && y <= b)); hdr.classList.toggle('solid', scrollY > 40); }
 
-/* меню на телефоне */
-const menuBtn = $('menuBtn'), nav = $('nav');
-function setMenu(open, refocus){ hdr.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); if (!open && refocus) menuBtn.focus(); }
-menuBtn.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
-nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('open')) setMenu(false, true); });
-document.addEventListener('click', e => { if (hdr.classList.contains('open') && !hdr.contains(e.target)) setMenu(false); });
-
-/* ---------- герой: «заявки» из частиц ---------- */
-const hero = $('hero'), dc = $('dots'), dx = dc.getContext('2d');
-let FONT = null, CAP = 700, P = [], WAVES = [], dotsIdle = 0, dotsT = 0;
+/* ---------- контуры букв Dela Gothic (dela.json): по ним рисуются пиксельные слова .pix ниже ---------- */
+const hero = $('hero');
+let FONT = null, CAP = 700;
 function glyphCap(){ const o = FONT.glyphs['Н'].o.split(' '); let m = 0;
   for (let i = 0; i < o.length; i++) if (o[i] === 'l' || o[i] === 'm') m = Math.max(m, +o[i + 2]); return m; }
 function fillLines(ctx, lines, w, h, align, fs, ls){
@@ -789,92 +879,9 @@ function fillLines(ctx, lines, w, h, align, fs, ls){
   });
   ctx.fill('nonzero');
 }
-function sample(lines, box, align, step, fs, ls){
-  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(box.w)); c.height = Math.max(1, Math.round(box.h));
-  const x = c.getContext('2d', { willReadFrequently: true }); fillLines(x, lines, c.width, c.height, align, fs, ls);
-  const d = x.getImageData(0, 0, c.width, c.height).data, out = [];
-  for (let y = step >> 1; y < c.height; y += step) for (let i = step >> 1; i < c.width; i += step)
-    if (d[(y * c.width + i) * 4] > 128) out.push([Math.round(box.x + i), Math.round(box.y + y)]);
-  return out;
-}
-let dotsKey = '';
-function buildDots(){
-  if (!FONT) return;
-  if (window.Boot && Boot.on && !buildDots.go) { if (!buildDots.wait) { buildDots.wait = 1; Boot.landed.then(() => { buildDots.go = 1; buildDots(); }); } return; }
-  const DPR = Math.min(2, devicePixelRatio || 1), hh = hero.offsetHeight;
-  const step = W <= 820 ? 2 : Math.max(2, Math.round(W / 430));
-  const hr = hero.getBoundingClientRect(), line = $('dotsLine'), lr = line.getBoundingClientRect(), cs = getComputedStyle(line);
-  const fs = parseFloat(cs.fontSize), ls = (parseFloat(cs.letterSpacing) || 0) / fs;
-  const box = { x: lr.left - hr.left, y: lr.top - hr.top, w: lr.width, h: lr.height };
-  const key = [W, hh, DPR, step, fs, box.x, box.y, box.w].map(Math.round).join();
-  if (key === dotsKey) return;                                 // ничего не поменялось — не пересобираем
-  const moved = !dotsKey || dotsKey.split(',').slice(3).join() !== key.split(',').slice(3).join();   // слово сдвинулось или сменило размер
-  dotsKey = key;
-  dc.width = Math.round(W * DPR); dc.height = Math.round(hh * DPR); dx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const A = sample([line.textContent.trim().toUpperCase()], box, 'left', step, fs, ls);
-  const old = P, now = performance.now();
-  P = A.map((a, i) => {
-    let p = old[i];
-    if (p && moved) { p.x = a[0]; p.y = a[1]; p.vx = p.vy = 0; p.born = 0; }   // смена раскладки: точки встают сразу, без перелёта через экран
-    if (!p) { const ang = Math.random() * 6.283, r = 25 + Math.random() * 110;   // появление: облачко рядом со своим местом, волной слева направо
-      p = { x: a[0] + Math.cos(ang) * r, y: a[1] + Math.sin(ang) * r * .6, vx: 0, vy: 0, h: 0, born: now + 60 + ((a[0] - box.x) / box.w) * 480 + Math.random() * 90 }; }
-    p.a = a; p.size = step - .5; return p;
-  });
-  hero.classList.add('dots-on'); dotsIdle = 0;
-  if (RM.matches) stillDots(); else dotsFx.sync();
-}
 const LAC = [[255, 79, 147], [232, 16, 42], [143, 59, 255], [61, 107, 255], [98, 216, 255], [255, 79, 147]];
 function lacAt(u){ u = ((u % 1) + 1) % 1 * (LAC.length - 1); const k = u | 0, m = u - k, a = LAC[k], b = LAC[k + 1];
   return [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m, a[2] + (b[2] - a[2]) * m]; }
-addEventListener('pointerdown', e => { const r = hero.getBoundingClientRect();
-  if (RM.matches || e.clientY > r.bottom || e.target.closest('a,button')) return;
-  WAVES.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() }); });
-function waveHit(o, t){
-  for (const w of WAVES){
-    const age = (t - w.t0) / 1000, rad = age * 900, ex = o.x - w.x, ey = o.y - w.y, e = Math.hypot(ex, ey) + .01, band = Math.abs(e - rad);
-    if (band < 70){ const f = (1 - band / 70) * (1 - age / 1.4) * 5200; o.vx += ex / e * f * .016; o.vy += ey / e * f * .016; o.h = 1; }
-  }
-}
-const CALM = [], HOTS = [];
-function drawDots(t, dt){
-  if (!P.length) return;
-  const hr = hero.getBoundingClientRect(), px = pointer.x - hr.left, py = pointer.y - hr.top, push = stirring();
-  dx.clearRect(0, 0, W, hr.height);
-  const R = IS_TOUCH ? 56 : 130, damp = Math.pow(.004, dt), cool = Math.exp(-dt * .55), shift = (dotsT += dt) * .05;
-  WAVES = WAVES.filter(w => t - w.t0 < 1400);
-  for (const w of WAVES){ const age = (t - w.t0) / 1000;      // само кольцо — тонкая радужная линия
-    const c = lacAt(age * .7); dx.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, .55 - age * .4)})`;
-    dx.lineWidth = 1.5; dx.beginPath(); dx.arc(w.x, w.y, age * 900, 0, 6.283); dx.stroke(); }
-  let busy = WAVES.length > 0 || push;
-  for (const p of P){
-    if (t < p.born) { busy = true; continue; }
-    let ax = (p.a[0] - p.x) * 7.5, ay = (p.a[1] - p.y) * 7.5;
-    const ddx = p.x - px, ddy = p.y - py, d2 = ddx * ddx + ddy * ddy;
-    if (push && d2 < R * R){ const d = Math.sqrt(d2) + .01, f = (1 - d / R) * 2600; ax += ddx / d * f; ay += ddy / d * f; p.h = 1; }
-    if (WAVES.length) waveHit(p, t);
-    p.vx = (p.vx + ax * dt) * damp; p.vy = (p.vy + ay * dt) * damp;
-    p.x += p.vx * dt * 6; p.y += p.vy * dt * 6;
-    p.h *= cool;
-    if (p.h > .04) { HOTS.push(p); busy = true; } else { CALM.push(p); if (Math.abs(p.vx) + Math.abs(p.vy) >= 3) busy = true; }
-  }
-  dx.fillStyle = '#0B0A0C';
-  for (const p of CALM) { const sp = Math.abs(p.vx) + Math.abs(p.vy) < 3; dx.fillRect(sp ? p.a[0] : p.x, sp ? p.a[1] : p.y, p.size, p.size); }   // успокоившаяся точка встаёт ровно в свою клетку
-  for (const p of HOTS){
-    const c = lacAt(p.x / W * .9 + p.y / hr.height * .25 + shift), h = Math.min(1, p.h * 1.25);
-    dx.fillStyle = `rgb(${11 + (c[0] - 11) * h | 0},${10 + (c[1] - 10) * h | 0},${12 + (c[2] - 12) * h | 0})`;
-    dx.fillRect(p.x, p.y, p.size, p.size);
-  }
-  CALM.length = 0; HOTS.length = 0;
-  dotsIdle = busy ? 0 : dotsIdle + 1;
-  if (dotsIdle > 30) dotsFx.sleep();                          // слово собрано и никто не трогает — кадры не нужны
-}
-function stillDots(){
-  if (!P.length) return;
-  dx.clearRect(0, 0, W, hero.offsetHeight); dx.fillStyle = '#0B0A0C';
-  for (const p of P){ p.x = p.a[0]; p.y = p.a[1]; p.vx = p.vy = 0; p.h = 0; p.born = 0; dx.fillRect(p.a[0], p.a[1], p.size, p.size); }
-}
-const dotsFx = effect(hero, drawDots, stillDots);
-
 /* комната: задняя стена в центре, пол, потолок и стены сходятся к ней; на компьютере чуть следует за мышью */
 const room = $('room'), rc = room.getContext('2d'); let vpx = .5, vpy = .5;
 function drawRoom(){
@@ -906,31 +913,218 @@ const roomFx = effect(hero, () => {
   if (Math.abs(nx - vpx) > .0004 || Math.abs(ny - vpy) > .0004) { vpx = nx; vpy = ny; drawRoom(); } else roomFx.sleep();
 }, () => { if (vpx !== .5 || vpy !== .5) { vpx = vpy = .5; drawRoom(); } });
 
-/* капля: место считается от реального текста — не заходит на подписи, цифры и кнопки */
-window.heroPlace = function (w, h){
-  const hr = hero.getBoundingClientRect();
-  if (matchMedia('(max-width: 820px)').matches){
-    // бюст стоит над заголовком и опускается вместе с ним
-    // бюст растёт на всю пустоту между цифрами и заголовком, плечи уходят за первую строку
-    const h1 = document.querySelector('.hero-h > span').getBoundingClientRect();
-    const up = document.querySelector('.hero-top').getBoundingClientRect().bottom - hr.top + 14;
-    const h1t = h1.top - hr.top, r = Math.max(w * .29, Math.min(w * .52, (h1t - up) / 1.517));
-    return { cx: w * .64, cy: h1t - r * .517, r };
-  }
-  // фигура крупная и стоит низко: макушка чуть ниже цифр справа, грудь уходит за нижний край героя
-  const top = document.querySelector('.hero-top').getBoundingClientRect();
-  const y0 = top.bottom - hr.top + 24, y1 = h + h * .02, r = Math.max(150, Math.min((y1 - y0) / 2, w * .23)) * 1.12;
-  return { cx: w * .655, cy: y0 + h * .045 + r, r };
-};
+/* бюст по центру: место считает layoutHero по словам первого экрана. Голову можно заменить одной строкой model: в mountHead выше */
+window.heroPlace = function (w, h){ if (!HX.place) layoutHero(); return HX.place || { cx: w / 2, cy: h * .6, r: h * .35 }; };
 const heroBlob = $('heroBlob');
 function placeStill(){   // статичная капля (нет WebGL или не загрузилась three.js) стоит на том же месте
   const img = heroBlob.querySelector('.still'), p = heroPlace(heroBlob.clientWidth, heroBlob.clientHeight), s = p.r * 500 / 380;
   Object.assign(img.style, { left: p.cx - s + 'px', top: p.cy - s + 'px', width: s * 2 + 'px' });
-  // на телефоне бюст висит над заголовком: низ фигуры растворяется, обреза не видно
-  const fade = matchMedia('(max-width: 820px)').matches ? `linear-gradient(#000 ${p.cy + p.r * .55}px, transparent ${p.cy + p.r * 1.05}px)` : '';
-  heroBlob.style.webkitMaskImage = heroBlob.style.maskImage = fade;
+  // низ бюста не обрывается ровной линией, а тает (маску считает layoutHero)
+  heroBlob.style.webkitMaskImage = heroBlob.style.maskImage = HX.mask || '';
 }
 setTimeout(() => { if (!heroBlob.dataset.ok) heroBlob.classList.add('still-on'); }, 4000);
+
+/* ---------- первый экран: ABRAMOVICH чёрный за бюстом, DESIGN красный перед плечами, одного кегля ----------
+   Саша 05.12: «одинаковые», «абрамович обычным», «пиксели мельче чтобы их больше было», «сделай design красным всё таки».
+   Кегль задаёт ABRAMOVICH во всю ширину с полями 4vw, DESIGN того же размера по центру стоит на нижнем крае экрана, в полосе между словами мелкие подписи.
+   Оба слова обычным текстом (Саша: «без эффекта частиц»). При прокрутке бюст, ABRAMOVICH и подписи уезжают медленнее страницы, DESIGN перед ними уходит вместе с ней */
+const HX = { place: null, mask: '', w: [], crown: .045 };   // crown: на сколько долей радиуса макушка модели выше верха шара (замерено глазами)
+const wTop = $('wTop'), wBot = $('wBot'), hxCap = $('hxCap');
+const mctx = document.createElement('canvas').getContext('2d');
+function inkOf(word){   // края букв при кегле 100px: отступ слева, ширина, высота над базовой линией
+  mctx.font = '400 100px "Anton"'; mctx.fontKerning = 'none'; const m = mctx.measureText(word);
+  return { l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, asc: m.actualBoundingBoxAscent };
+}
+function blobMask(end, h){ return `linear-gradient(#000 ${end - (end < h ? 120 : 50)}px, transparent ${end}px)`; }   // низ бюста тает к end (в координатах #heroBlob)
+function layoutHero(){
+  const w = hero.clientWidth, h = hero.clientHeight, M = Math.round(w * .04), phone = innerWidth <= 820 && h > w;   // телефонная раскладка только стоя: лёжа (812×375) работает обычная
+  const m1 = inkOf('ABRAMOVICH'), m2 = inkOf('DESIGN');
+  const k1 = (w - 2 * M) / m1.w, k2 = k1;     // один кегль: ABRAMOVICH во всю ширину, DESIGN такого же размера по центру
+  wTop.style.fontSize = 100 * k1 + 'px'; wBot.style.fontSize = 100 * k2 + 'px';
+  const b1 = wTop.querySelector('.bl').offsetTop, b2 = wBot.querySelector('.bl').offsetTop;   // базовая линия внутри строки
+  const cap1 = m1.asc * k1, cap2 = m2.asc * k2, iw1 = m1.w * k1, iw2 = m2.w * k2;
+  const topLim = hdr.offsetHeight + Math.max(12, h * .035), topMin = hdr.offsetHeight + 6, botLim = h - Math.max(14, h * .035);
+  // полоса между словами: в ней мелкие подписи
+  const minGap = Math.max(phone ? 34 : 44, cap1 * .14, hxCap.offsetHeight + 14), maxGap = h * .2;
+  let top2 = botLim - cap2, top1, pr = 0, pcy = 0;
+  if (phone) {   // телефон: голова здесь в полэкрана и закрыла бы середину ABRAMOVICH, поэтому слово целиком под шапкой, под ним подписи,
+                 // ниже бюст до низа экрана, DESIGN внизу на груди
+    top1 = topLim;
+    const headTop = top1 + cap1 + 14 + hxCap.offsetHeight + 12;   // макушка ниже подписей
+    pr = Math.min(w * .62, (h * 1.02 - headTop) / 2); pcy = headTop + pr * (1 + HX.crown);
+  } else {
+    let gap = top2 - cap1 - topLim;
+    if (gap > maxGap) gap = maxGap; else if (gap < minGap) gap = minGap;
+    top1 = top2 - gap - cap1;
+    const need = topMin - top1;
+    if (need > 0) { const d = Math.min(need, Math.max(0, h - Math.max(8, h * .012) - botLim)); top1 += d; top2 += d; }   // низкий экран: стопка опускается к низу
+  }
+  hxCap.style.top = Math.round(phone ? top1 + cap1 + 14 : (top1 + cap1 + top2) / 2 - hxCap.offsetHeight / 2) + 'px';   // подписи посередине полосы, на телефоне сразу под ABRAMOVICH
+  const place = (el, m, k, iw, top, b, cap) => { el.style.left = (w - iw) / 2 + m.l * k + 'px'; el.style.top = top - (b - cap) + 'px'; };
+  place(wTop, m1, k1, iw1, top1, b1, cap1); place(wBot, m2, k2, iw2, top2, b2, cap2);
+  HX.w = [   // геометрия слова для частиц (только DESIGN): левый край букв, верх букв, высота заглавной, ширина, кегль, смещение начала строки
+    { word: 'DESIGN', ink: (w - iw2) / 2, top: top2, cap: cap2, iw: iw2, fs: 100 * k2, l: m2.l * k2 }];
+  // бюст по центру; на компьютере макушка чуть выше ABRAMOVICH, грудь на нижнем крае экрана
+  let r, cy;
+  if (phone) { r = pr; cy = pcy; } else {
+    const ht0 = top1 - h * .035, headTop = Math.max(ht0, hdr.offsetHeight + 12 + HX.crown * (h * 1.02 - ht0) / 2);   // макушка выступает над шаром на ~4% радиуса; сама не заходит в шапку: не меньше 12 px под ней
+    r = (h + h * .02 - headTop) / 2; cy = headTop + r; }
+  heroBlob.style.transformOrigin = `${w * .5}px ${cy}px`;
+  HX.place = { cx: w * .5, cy, r };
+  // низ бюста тает: у края экрана или, если голова маленькая, там, где модель кончается
+  const mEnd = phone ? Math.min(h, cy + r * 1.95) : h;
+  HX.mEnd = mEnd; HX.mask = blobMask(mEnd, h);
+  if (heroBlob.__head) heroBlob.__head.resize();
+}
+/* ---------- DESIGN из частиц ----------
+   Точка = квадрат в сетке, выборка по форме букв Anton. Спокойные чёрные ровно в клетках; курсор расталкивает и красит в лак, остывают в чёрный;
+   клик пускает кольцевую волну; при прокрутке вниз точки разлетаются каждая по своему направлению и гаснут (рассыпание привязано к прокрутке, обратимо) */
+const dCan = [$('dBot')], dCtx = dCan.map(c => c.getContext('2d'));
+let DW = [], WAVES = [], dotsKey = '', dotsIdle = 0, dotsDirty = true, scrollP = 0, dotsBuilt = false, dotsGo = false;
+const DOTS = false;   // Саша 05.12 «без эффекта частиц»: DESIGN обычным красным текстом. Код частиц оставлен (Саша то включает, то выключает), true возвращает его
+const DOT = [232, 16, 42], DOT_C = '#E8102A';   // цвет спокойных точек DESIGN: красный сайта (--red)
+const NB = 24, HL = 8, TONE = [], MAXN = 24000, BK = new Int32Array(NB * (HL + 1) + 1);   // оттенки лака × уровень нагрева: готовые строки цвета, чтобы не собирать их на каждую точку; MAXN: предел точек на слово; BK: корзины цвета
+for (let b = 0; b < NB; b++){ const c = lacAt(b / NB); TONE.push([]);
+  for (let l = 0; l <= HL; l++){ const h = l / HL; TONE[b].push(`rgb(${DOT[0] + (c[0] - DOT[0]) * h | 0},${DOT[1] + (c[1] - DOT[1]) * h | 0},${DOT[2] + (c[2] - DOT[2]) * h | 0})`); } }   // остывают обратно в красный
+function sampleWord(g, sd, DPR){   // клетки сетки, попавшие в буквы: слово тем же шрифтом и кеглем, что DOM-слово, в скрытом холсте в пикселях экрана.
+  // sd = шаг в пикселях экрана (целый): квадраты ложатся ровно на пиксели и не мылятся даже при шаге 3 (квадрат 2 + зазор 1)
+  const pad = Math.ceil(g.fs * .04) + 2, bw = Math.ceil((g.iw + pad * 2) * DPR), bh = Math.ceil((g.cap + pad * 2) * DPR);
+  const c = document.createElement('canvas'); c.width = bw; c.height = bh;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.scale(DPR, DPR); x.font = `400 ${g.fs}px "Anton"`; x.fontKerning = 'none'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+  x.fillText(g.word, pad + g.l, pad + g.cap);   // базовая линия = верх букв + высота заглавной, как у .hx-w (маркер .bl)
+  const d = x.getImageData(0, 0, bw, bh).data, st = sd / DPR, out = [];
+  const ox = Math.round((g.ink - pad) * DPR) / DPR, oy = Math.round((g.top - pad) * DPR) / DPR;   // начало сетки тоже на целом пикселе экрана
+  for (let j = 0; j * sd < bh; j++) for (let i = 0; i * sd < bw; i++){
+    const sx = Math.min(bw - 1, i * sd + (sd >> 1)), sy = Math.min(bh - 1, j * sd + (sd >> 1));
+    if (d[(sy * bw + sx) * 4 + 3] > 128) out.push(ox + i * st, oy + j * st);
+  }
+  return { a: out, ox, oy, bw: bw / DPR };
+}
+function buildDots(){
+  if (!DOTS || !dotsGo || !HX.w.length || !dCtx[0]) return;
+  const DPR = Math.min(3, devicePixelRatio || 1), w = hero.clientWidth, hh = hero.clientHeight;   // до 3: при пределе 2 телефон растягивал бы холст в 1,5 раза и квадраты мылились
+  // шаг сетки в пикселях экрана ≈ высота заглавной / 110 («пиксели мельче чтобы их больше было»), не меньше 3: квадрат 2 + зазор 1, мельче квадраты сливаются в серое
+  const steps = HX.w.map(g => Math.max(3, Math.round(g.cap * DPR / 110)));
+  const key = [w, hh, DPR, ...HX.w.flatMap((g, i) => [g.ink, g.top, g.cap, g.iw, steps[i]])].map(Math.round).join();
+  if (key === dotsKey) return;                              // раскладка не менялась: точки не пересобираем
+  dotsKey = key; const first = !dotsBuilt, now = performance.now();
+  dCan.forEach(c => { c.width = Math.round(w * DPR); c.height = Math.round(hh * DPR); });
+  dCtx.forEach(x => x.setTransform(DPR, 0, 0, DPR, 0, 0));
+  const dist = innerHeight * .6;
+  DW = HX.w.map((g, wi) => {
+    let sd = steps[wi], s = sampleWord(g, sd, DPR);
+    while ((s.a.length >> 1) > MAXN) s = sampleWord(g, ++sd, DPR);   // большой экран с плотными пикселями: точек больше, чем успеем рисовать каждый кадр, шаг крупнее
+    const n = s.a.length >> 1, d = { n, step: sd / DPR, size: (sd - 1) / DPR, cap: g.cap, wi,
+      ax: new Float32Array(n), ay: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n),
+      h: new Float32Array(n), born: new Float64Array(n), fx: new Float32Array(n), fy: new Float32Array(n), tone: new Uint8Array(n), hot: new Int32Array(n),
+      hid: new Uint8Array(n), ord: new Int32Array(n) };
+    for (let i = 0; i < n; i++){
+      const X = s.a[i * 2], Y = s.a[i * 2 + 1]; d.ax[i] = X; d.ay[i] = Y;
+      if (first && !RM.matches){   // появление: облачко рядом со своим местом, волна собирает слева направо
+        const ang = Math.random() * 6.283, r = g.cap * (.1 + Math.random() * .35);
+        d.x[i] = X + Math.cos(ang) * r; d.y[i] = Y + Math.sin(ang) * r * .6;
+        d.born[i] = now + 60 + (X - s.ox) / s.bw * 520 + Math.random() * 90 + wi * 160;
+      } else { d.x[i] = X; d.y[i] = Y; }
+      // рассыпание: случайное направление с уклоном вверх и в стороны от центра, расстояние до ~0,6 высоты экрана
+      const th = Math.random() * 6.283, side = (X - w / 2) / (w / 2), len = dist * (.25 + Math.random() * .75);
+      d.fx[i] = (Math.cos(th) * .7 + side * .6) * len; d.fy[i] = (Math.sin(th) * .7 - .55) * len;
+      d.tone[i] = Math.floor(((X / w * .9 + Y / hh * .25) % 1 + 1) % 1 * NB);
+    }
+    return d;
+  });
+  dotsBuilt = true; dotsIdle = 0; dotsDirty = true;
+  hero.classList.add('dots-on');
+  if (RM.matches) stillDots(); else dotsFx.sync();
+}
+addEventListener('pointerdown', e => { const r = hero.getBoundingClientRect();
+  if (!DOTS || RM.matches || scrollP > .3 || e.clientY > r.bottom || e.clientY < r.top || e.target.closest('a,button')) return;
+  WAVES.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() }); });
+function waveHit(d, i, t){   // кольцевая волна от клика толкает точки на фронте
+  for (const w of WAVES){
+    const age = (t - w.t0) / 1000, rad = age * 900, ex = d.x[i] - w.x, ey = d.y[i] - w.y, e = Math.hypot(ex, ey) + .01, band = Math.abs(e - rad);
+    if (band < 70){ const f = (1 - band / 70) * (1 - age / 1.4) * 5200; d.vx[i] += ex / e * f * .016; d.vy[i] += ey / e * f * .016; d.h[i] = 1; }
+  }
+}
+function drawDots(t, dt){
+  if (!DW.length) { dotsFx.sleep(); return; }
+  const hr = hero.getBoundingClientRect(), px = pointer.x - hr.left, py = pointer.y - hr.top, push = stirring();
+  const hw = hero.clientWidth, hh = hero.clientHeight, p = scrollP, p2 = p * p, heat = Math.min(1, p * 3.5), alpha = p < .5 ? 1 : Math.max(0, (.85 - p) / .35);
+  const damp = Math.pow(.004, dt), cool = Math.exp(-dt * .55);
+  WAVES = WAVES.filter(w => t - w.t0 < 1400);
+  let busy = WAVES.length > 0 || push || dotsDirty; dotsDirty = false;
+  DW.forEach((d, wi) => {
+    const x = dCtx[wi], R = Math.max(d.cap * .35, IS_TOUCH ? 44 : 0), step = d.size, hot = d.hot;
+    x.clearRect(0, 0, hw, hh);
+    if (wi === DW.length - 1) for (const w of WAVES){ const age = (t - w.t0) / 1000;   // само кольцо — тонкая радужная линия (рисуем один раз, на верхнем холсте)
+      const c = lacAt(age * .7); x.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, .55 - age * .4)})`;
+      x.lineWidth = 1.5; x.beginPath(); x.arc(w.x, w.y, age * 900, 0, 6.283); x.stroke(); }
+    x.globalAlpha = alpha; x.fillStyle = DOT_C;
+    let nh = 0;
+    const calmFill = alpha > 0;
+    for (let i = 0; i < d.n; i++){
+      if (t < d.born[i]) { busy = true; continue; }
+      let ax = (d.ax[i] - d.x[i]) * 7.5, ay = (d.ay[i] - d.y[i]) * 7.5;
+      const ddx = d.x[i] - px, ddy = d.y[i] - py, d2 = ddx * ddx + ddy * ddy;
+      if (push && d2 < R * R){ const dd = Math.sqrt(d2) + .01, f = (1 - dd / R) * 2600; ax += ddx / dd * f; ay += ddy / dd * f; d.h[i] = 1; }
+      if (WAVES.length) waveHit(d, i, t);
+      d.vx[i] = (d.vx[i] + ax * dt) * damp; d.vy[i] = (d.vy[i] + ay * dt) * damp;
+      d.x[i] += d.vx[i] * dt * 6; d.y[i] += d.vy[i] * dt * 6;
+      d.h[i] *= cool;
+      const moving = Math.abs(d.vx[i]) + Math.abs(d.vy[i]) >= 3;
+      if (moving) busy = true;
+      if (d.h[i] > .04) busy = true;   // ещё остывает: не засыпать, иначе цвет застынет на чёрном слове
+      if (p > 0 || d.h[i] > .04) hot[nh++] = i;
+      else if (calmFill) { const sp = !moving; x.fillRect(sp ? d.ax[i] : d.x[i], sp ? d.ay[i] : d.y[i], step, step); }   // успокоившаяся точка встаёт ровно в свою клетку
+    }
+    if (calmFill && nh) {   // нагретые точки раскладываем по корзинам цвета (сортировка подсчётом): цвет меняется не чаще 216 раз за кадр, а не на каждой точке
+      const NC = NB * (HL + 1), hid = d.hid, ord = d.ord; BK.fill(0);
+      for (let k = 0; k < nh; k++){ const i = hot[k], id = d.tone[i] * (HL + 1) + Math.round(Math.min(1, Math.max(d.h[i] * 1.25, heat)) * HL); hid[k] = id; BK[id + 1]++; }
+      for (let b = 1; b <= NC; b++) BK[b] += BK[b - 1];
+      for (let k = 0; k < nh; k++) ord[BK[hid[k]]++] = hot[k];   // после раскладки BK[b] = конец корзины b
+      for (let b = 0, k = 0; b < NC; b++){
+        const end = BK[b]; if (k >= end) continue;
+        x.fillStyle = TONE[(b / (HL + 1)) | 0][b % (HL + 1)];
+        for (; k < end; k++){ const i = ord[k]; x.fillRect(d.x[i] + d.fx[i] * p2, d.y[i] + d.fy[i] * p2, step, step); }
+      }
+    }
+    x.globalAlpha = 1;
+  });
+  dotsIdle = busy ? 0 : dotsIdle + 1;
+  if (dotsIdle > 30) dotsFx.sleep();                         // слова собраны и никто не трогает — кадры не нужны
+}
+function stillDots(){   // уменьшенное движение: неподвижный растр, без разлёта
+  DW.forEach((d, wi) => { const x = dCtx[wi]; x.clearRect(0, 0, hero.clientWidth, hero.clientHeight); x.fillStyle = DOT_C;
+    for (let i = 0; i < d.n; i++){ d.x[i] = d.ax[i]; d.y[i] = d.ay[i]; d.vx[i] = d.vy[i] = d.h[i] = 0; d.born[i] = 0; x.fillRect(d.ax[i], d.ay[i], d.size, d.size); } });
+}
+const dotsFx = DOTS ? effect(hero, drawDots, stillDots) : { sync(){}, sleep(){}, sleeping: false, vis: false };   // частицы выключены: кадры не заводим вовсе
+
+/* прокрутка вниз: p = прокрутка / высота первого экрана. Рассыпание точек считает drawDots по scrollP; здесь бюст, подписи и пробуждение кадров */
+let scq = false;
+function scrollFx(){
+  scq = false;
+  const hh = hero.offsetHeight || 1, p = RM.matches ? 0 : Math.min(1, Math.max(0, scrollY / hh));
+  if (p === scrollP && !scrollFx.force) return;
+  scrollFx.force = false; scrollP = p; dotsDirty = true;
+  heroBlob.style.transform = p ? `translateY(${p * hh * .35}px) scale(${1 - .1 * p})` : '';   // бюст уезжает медленнее страницы (параллакс .35) и уменьшается до .9
+  wTop.style.transform = hxCap.style.transform = p ? `translateY(${p * hh * .35}px)` : '';   // ABRAMOVICH и подписи держатся за бюстом, пока DESIGN перед ним рассыпается
+  if (HX.place) {   // низ бюста тает у нижнего края первого экрана, а не обрезается по нему ровной линией: край экрана в координатах бюста
+    const s = 1 - .1 * p, cy = HX.place.cy, edge = cy + (hh - p * hh * .35 - cy) / s;
+    heroBlob.style.webkitMaskImage = heroBlob.style.maskImage = p ? blobMask(Math.min(HX.mEnd, edge), hh) : HX.mask; }
+  hxCap.classList.toggle('sc', p > 0); hxCap.style.setProperty('--cap', Math.max(0, 1 - p / .4).toFixed(3));   // подписи гаснут к p = .4
+  if (dotsFx.sleeping && dotsFx.vis) dotsFx.sync();
+}
+addEventListener('scroll', () => { if (scq) return; scq = true; requestAnimationFrame(scrollFx); }, { passive: true });
+RM.addEventListener('change', () => { scrollFx.force = true; scrollFx(); });
+// шрифт слов: пока не загрузился, слова скрыты (иначе прыгнут); запасной показ через 2,5 с. Точки стартуют, когда страница приземлилась (после пролёта из продакшна)
+function wordsFont(){
+  const t = setTimeout(() => { relayout(); hero.classList.add('hx-ready'); }, 2500);
+  document.fonts.load('400 100px "Anton"', 'ABRAMOVICHDESIGN').catch(() => {}).then(() => {
+    clearTimeout(t); hero.classList.add('hx-ready');
+    if (DOTS && dCtx[0]) hero.classList.add('dots-on');    // с этого мига DOM-текст прозрачен: слово придёт точками (частицы выключены или нет canvas — обычный текст)
+    (window.Whip ? Whip.landed : Promise.resolve()).then(() => { dotsGo = true; relayout(); });
+  });
+}
 
 /* ---------- лента: данные в одном месте, карточка = ссылка на кейс ---------- */
 const STRIP = [
@@ -1171,7 +1365,7 @@ function pixWord(host){
 
 /* размеры: всё пересчитывается по факту изменения, а не каждый кадр */
 /* крупные заголовки: самое длинное слово не вылезает за край — кегль уменьшается, пока не влезет (по ширине текста, без холста частиц) */
-const FIT = '.ph h2, .co-h, #cta h2';
+const FIT = '.ph h2, .co-h, #cta h2, #intro h2';
 function fitHeads(){
   document.querySelectorAll(FIT).forEach(el => {
     el.style.fontSize = '';
@@ -1183,9 +1377,10 @@ function fitHeads(){
 }
 let fitW = 0;
 document.fonts.ready.then(fitHeads);
-function relayout(){ W = innerWidth; H = innerHeight; if (W !== fitW) { fitW = W; fitHeads(); } readBands(); stripGeom(); headerSync(); drawRoom(); placeStill(); if (FONT) buildDots(); }
+function relayout(){ W = innerWidth; H = innerHeight; if (W !== fitW) { fitW = W; fitHeads(); } readBands(); stripGeom(); headerSync(); drawRoom(); layoutHero(); placeStill(); buildDots(); scrollFx.force = true; scrollFx(); }
 let rq = 0; const schedule = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(relayout); };
 addEventListener('resize', schedule);
+(function watchDPR(){ matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { schedule(); watchDPR(); }, { once: true }); })();   // окно перенесли на монитор с другой плотностью: точки пересобираются чёткими
 new ResizeObserver(schedule).observe(document.body);
 new ResizeObserver(schedule).observe(hero);
 let sq = false;
@@ -1194,6 +1389,18 @@ addEventListener('scroll', () => { if (sq) return; sq = true; requestAnimationFr
 function fontReady(){ CAP = glyphCap(); document.fonts.ready.then(() => { fitHeads(); relayout(); document.querySelectorAll('.pix').forEach(pixWord); }); }
 fetch('dela.json').then(r => r.json()).then(f => { FONT = f; fontReady(); });
 relayout();
+wordsFont();
 </script>
+<!-- общее с остальными страницами: меню на весь экран и зерно (шапка, курсор и появление у главной свои, поэтому data-lite) -->
+<script src="shell.js?v=8864b6ba" data-lite></script>
+<!-- приёмы из банка, выбор Саши 05.12 в конструкторе: шоурил из окошка, наклон ленты от скорости, футер под страницей, вход в кейс, подпись в курсоре.
+     Мозаика не вошла. Каждый приём своим файлом в fx/, общий реестр fx/fxlab.js; в конструкторе те же файлы -->
+<script src="fx/fxlab.js?v=4ebd3451"></script>
+<script>[['reel', 'on'], ['skew', 'on'], ['foot', 'on'], ['casehead', 'julia'], ['label', 'on']].forEach(([k, v]) => FXLAB.set(k, v));</script>
+<script src="fx/reel.js?v=9f6d69ee" defer></script>
+<script src="fx/skew.js?v=0812e877" defer></script>
+<script src="fx/foot.js?v=3d192690" defer></script>
+<script src="fx/casehead.js?v=1f4e7362" defer></script>
+<script src="fx/label.js?v=ec2af820" defer></script>
 </body>
 </html>

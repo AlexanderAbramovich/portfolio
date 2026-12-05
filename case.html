@@ -8,9 +8,8 @@
 html.boot #boot{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:250;pointer-events:auto;animation:bootKill 0s 4.2s forwards}
 html.boot #boot .pn{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#E8102A}
 html.boot #boot .pn::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:150%;background:linear-gradient(115deg,#E8102A 0%,#FF4F93 25%,#8F3BFF 48%,#3D6BFF 66%,#8F3BFF 84%,#FF4F93 100%);animation:bLq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
-html.boot #boot .m{position:relative;display:flex;--F:clamp(64px,12vw,200px);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
-html.boot #boot .a{position:relative;display:block;width:calc(var(--F)*.93);height:calc(var(--F)*.726)}
-html.boot #boot .a+.a{margin-left:calc(var(--F)*-.027)}
+html.boot #boot .m{position:relative;display:block;--F:clamp(64px,12vw,200px);width:calc(var(--F)*1.365);height:calc(var(--F)*1.1);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
+html.boot #boot .a{position:absolute;inset:0;display:block}
 html.boot #boot .a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html.boot #boot .a>svg{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.5px}
 html.boot #boot .a+.a>svg{stroke:rgba(11,10,12,.42)}
@@ -87,7 +86,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     // своя ссылка без шторки (уменьшенное движение) в той же вкладке; новая вкладка (Ctrl-клик) начинается с history.length 1 — ей заставка нужна
     if (!force && t === 'navigate' && history.length > 1 && d.referrer && d.referrer.indexOf(base) === 0) return;
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var prod = /production(\.html)?$/.test(location.pathname);
+    var prod = /production(\.html)?$/.test(location.pathname) || d.documentElement.hasAttribute('data-prod');   // кейсы продакшна: <html data-prod>
     var warm = nav && (nav.transferSize === 0 || (t === 'reload' && nav.transferSize < 1000));
     var MIN = RM ? 300 : warm ? 450 : 700, t0 = performance.now();
     var pending = 0, parsed = false, fonts = false, minOk = false, done = false, isLanded = false, P = .12;
@@ -180,7 +179,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexanderabramovich.github.io/portfolio/og-card-2026-10b.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cpath d='M32 11 51 53H41.5l-3.4-8H25.9l-3.4 8H13zm0 14-4 11h8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cg fill='%23fff' transform='translate(8.78 14.00) scale(0.03744)'%3E%3Cpath fill-rule='evenodd' d='M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z'/%3E%3Cpath d='M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z'/%3E%3C/g%3E%3C/svg%3E">
 <!-- шрифты со своего адреса (fonts.css + fonts/, раньше Google Fonts) и не держат первый кадр: пока грузятся, экран закрыт заставкой (boot.html) -->
 <!-- эти 6 файлов нужны каждой странице на первом экране (проверено): качаем сразу, не дожидаясь fonts.css -->
 <link rel="preload" as="font" type="font/woff2" href="fonts/dela-cyrillic.woff2" crossorigin>
@@ -189,11 +188,11 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <link rel="preload" as="font" type="font/woff2" href="fonts/unbounded-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-latin.woff2" crossorigin>
-<link rel="preload" as="style" href="fonts.css">
-<link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all';window.__fcss&&__fcss()">
-<noscript><link rel="stylesheet" href="fonts.css"></noscript>
+<link rel="preload" as="style" href="fonts.css?v=540a4ee6">
+<link rel="stylesheet" href="fonts.css?v=540a4ee6" media="print" onload="this.media='all';window.__fcss&&__fcss()">
+<noscript><link rel="stylesheet" href="fonts.css?v=540a4ee6"></noscript>
 <script>document.documentElement.classList.add('fx'); setTimeout(() => { if (!window.__fxOK) document.documentElement.classList.remove('fx'); }, 2500);</script>
-<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="shell.css?v=91e2a884">
 <style>
   /* кейс целиком в цветах проекта: тема ставится на :root до первой отрисовки */
   html, body { transition:background-color .6s, color .6s; }
@@ -366,18 +365,18 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M671 726Q652 669 620 583L301 583L251 726L0 726L280 0L648 0L930 726ZM563 427Q525 322 485 217L461 152Q426 243 358 427Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
-<script src="curtain.js"></script>
-<script src="whip.js"></script>
+<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M898.7 1015.0L677.9 615.0L284.8 615.0L64 1015.0L0 1015.0L552 15.0L598 15.0L1150 1015.0ZM315.7 559.0L647 559.0L481.3 258.9Z"/><path id="bB" vector-effect="non-scaling-stroke" d="M897.5 557.5L898.3 559.0L1008.3 559.0L1187.5 234.3L1196.8 210.6L1201 185.4L1200.6 165.2L1197.1 146.4L1190.7 128.4L1181 110.7L1169.2 95.6L1154.4 81.9L1138.4 71.3L1120 63.0L1099.4 57.7L1078.2 56.0L1057 58.0L1036.5 63.7L1017.3 72.9L1000 85.2L985.1 100.4L973.5 117.1L925.2 88.9L934.4 74.5L944.8 61.3L968.5 38.6L982.4 28.7L996.9 20.2L1027.1 7.8L1059.2 1.1L1076 0.0L1093.1 0.5L1125.4 6.1L1156 17.4L1181.2 32.1L1202.8 49.9L1221.5 71.0L1237.1 95.7L1248.1 121.6L1254.8 148.7L1257.2 176.6L1255.1 205.7L1248.5 233.1L1237.2 260.1L1072.3 559.0L1259.5 559.0L1259.5 615.0L929.2 615.0L930 616.5L928.3 616.5L895.7 557.5Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
+<script src="curtain.js?v=03885306"></script>
+<script src="whip.js?v=fd5305da"></script>
 <div id="ring" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feImage id="lensMap" x="0" y="0" width="96" height="96" preserveAspectRatio="none" result="map"/>
   <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header id="hdr">
-  <a class="logo" href="./" aria-label="Александр Абрамович, на главную">А<i>А</i></a>
+  <a class="logo" href="./" aria-label="Александр Абрамович, на главную"><svg class="a2" viewBox="0 0 1240.7 1015.0" aria-hidden="true" focusable="false"><path class="a2a" fill-rule="evenodd" d="M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z"/><path class="a2b" d="M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z"/></svg></a>
   <span class="hline" aria-hidden="true"></span>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Меню<i aria-hidden="true"></i></button>
+  <button class="fm-btn" id="fmBtn" type="button" aria-expanded="false" aria-haspopup="dialog">меню<i aria-hidden="true"></i></button>
   <nav class="nav" id="nav" aria-label="Разделы">
     <a href="./">главная</a>
     <a href="works.html" aria-current="page">работы</a>
@@ -401,7 +400,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 </div>
 <footer><span>© 2026 Александр Абрамович</span><span>Иркутск · работаю по всей России</span></footer>
 
-<script src="shell.js"></script>
+<script src="shell.js?v=8864b6ba"></script>
 <script>
 const { $, reveal } = Shell;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -11,8 +11,10 @@
   .curtain { position:fixed; inset:0; z-index:200; display:grid; place-items:center; pointer-events:none;
     background:var(--cbg, linear-gradient(115deg,#E8102A 0%,#FF4F93 38%,#8F3BFF 72%,#3D6BFF 100%)); color:var(--cfg,#fff);
     clip-path:inset(100% 0 0 0); }
-  .curtain b { font:400 clamp(64px,12vw,200px)/1 'Dela Gothic One','Arial Black',sans-serif; letter-spacing:-.04em; opacity:0; transform:translateY(30px); }
-  .curtain b i { font-style:normal; color:var(--cacc, #0B0A0C); }
+  .curtain b { --F:clamp(64px,12vw,200px); display:block; width:calc(var(--F) * 1.365); height:calc(var(--F) * 1.1); opacity:0; transform:translateY(30px); }
+  .curtain b svg { display:block; width:100%; height:100%; overflow:visible; }
+  .curtain b .a2a { fill:currentColor; }
+  .curtain b .a2b { fill:var(--cacc, #0B0A0C); }
   .curtain.in { pointer-events:auto; animation:cIn .5s cubic-bezier(.7,0,.25,1) forwards; }
   .curtain.in b { animation:cLogo .3s .12s cubic-bezier(.2,.8,.2,1) forwards; }
   .curtain.cover { clip-path:inset(0); }
@@ -27,7 +29,7 @@
 
   const make = (c) => {
     const el = document.createElement('div'); el.className = 'curtain'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<b>А<i>А</i></b>';
+    el.innerHTML = '<b><svg viewBox="0 0 1259.5 1015.0"><path class="a2a" fill-rule="evenodd" d="M898.7 1015.0L677.9 615.0L284.8 615.0L64 1015.0L0 1015.0L552 15.0L598 15.0L1150 1015.0ZM315.7 559.0L647 559.0L481.3 258.9Z"/><path class="a2b" d="M897.5 557.5L898.3 559.0L1008.3 559.0L1187.5 234.3L1196.8 210.6L1201 185.4L1200.6 165.2L1197.1 146.4L1190.7 128.4L1181 110.7L1169.2 95.6L1154.4 81.9L1138.4 71.3L1120 63.0L1099.4 57.7L1078.2 56.0L1057 58.0L1036.5 63.7L1017.3 72.9L1000 85.2L985.1 100.4L973.5 117.1L925.2 88.9L934.4 74.5L944.8 61.3L968.5 38.6L982.4 28.7L996.9 20.2L1027.1 7.8L1059.2 1.1L1076 0.0L1093.1 0.5L1125.4 6.1L1156 17.4L1181.2 32.1L1202.8 49.9L1221.5 71.0L1237.1 95.7L1248.1 121.6L1254.8 148.7L1257.2 176.6L1255.1 205.7L1248.5 233.1L1237.2 260.1L1072.3 559.0L1259.5 559.0L1259.5 615.0L929.2 615.0L930 616.5L928.3 616.5L895.7 557.5Z"/></svg></b>';   // знак А² («глянец»)
     if (c && c.bg) { el.style.setProperty('--cbg', c.bg); el.style.setProperty('--cfg', c.fg || '#fff'); el.style.setProperty('--cacc', c.fg || '#fff'); }
     return el;
   };

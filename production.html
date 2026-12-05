@@ -8,9 +8,8 @@
 html.boot #boot{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:250;pointer-events:auto;animation:bootKill 0s 4.2s forwards}
 html.boot #boot .pn{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#E8102A}
 html.boot #boot .pn::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:150%;background:linear-gradient(115deg,#E8102A 0%,#FF4F93 25%,#8F3BFF 48%,#3D6BFF 66%,#8F3BFF 84%,#FF4F93 100%);animation:bLq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
-html.boot #boot .m{position:relative;display:flex;--F:clamp(64px,12vw,200px);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
-html.boot #boot .a{position:relative;display:block;width:calc(var(--F)*.93);height:calc(var(--F)*.726)}
-html.boot #boot .a+.a{margin-left:calc(var(--F)*-.027)}
+html.boot #boot .m{position:relative;display:block;--F:clamp(64px,12vw,200px);width:calc(var(--F)*1.365);height:calc(var(--F)*1.1);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
+html.boot #boot .a{position:absolute;inset:0;display:block}
 html.boot #boot .a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html.boot #boot .a>svg{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.5px}
 html.boot #boot .a+.a>svg{stroke:rgba(11,10,12,.42)}
@@ -87,7 +86,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     // своя ссылка без шторки (уменьшенное движение) в той же вкладке; новая вкладка (Ctrl-клик) начинается с history.length 1 — ей заставка нужна
     if (!force && t === 'navigate' && history.length > 1 && d.referrer && d.referrer.indexOf(base) === 0) return;
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var prod = /production(\.html)?$/.test(location.pathname);
+    var prod = /production(\.html)?$/.test(location.pathname) || d.documentElement.hasAttribute('data-prod');   // кейсы продакшна: <html data-prod>
     var warm = nav && (nav.transferSize === 0 || (t === 'reload' && nav.transferSize < 1000));
     var MIN = RM ? 300 : warm ? 450 : 700, t0 = performance.now();
     var pending = 0, parsed = false, fonts = false, minOk = false, done = false, isLanded = false, P = .12;
@@ -180,7 +179,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alexanderabramovich.github.io/portfolio/og-prod-2026-11.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cpath d='M32 11 51 53H41.5l-3.4-8H25.9l-3.4 8H13zm0 14-4 11h8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cg fill='%23fff' transform='translate(8.78 14.00) scale(0.03744)'%3E%3Cpath fill-rule='evenodd' d='M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z'/%3E%3Cpath d='M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z'/%3E%3C/g%3E%3C/svg%3E">
 <!-- шрифты со своего адреса (fonts.css + fonts/, раньше Google Fonts) и не держат первый кадр: пока грузятся, экран закрыт заставкой (boot.html) -->
 <!-- эти 6 файлов нужны каждой странице на первом экране (проверено): качаем сразу, не дожидаясь fonts.css -->
 <link rel="preload" as="font" type="font/woff2" href="fonts/dela-cyrillic.woff2" crossorigin>
@@ -189,15 +188,15 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <link rel="preload" as="font" type="font/woff2" href="fonts/unbounded-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-latin.woff2" crossorigin>
-<link rel="preload" as="style" href="fonts.css">
-<link rel="stylesheet" href="fonts.css" media="print" onload="this.media='all';window.__fcss&&__fcss()">
-<noscript><link rel="stylesheet" href="fonts.css"></noscript>
+<link rel="preload" as="style" href="fonts.css?v=540a4ee6">
+<link rel="stylesheet" href="fonts.css?v=540a4ee6" media="print" onload="this.media='all';window.__fcss&&__fcss()">
+<noscript><link rel="stylesheet" href="fonts.css?v=540a4ee6"></noscript>
 <script>
   // прилетели пролётом: первый кадр — цвет заслонки, пока грузится whip.js
   (function () { try { var c = JSON.parse(sessionStorage.getItem('whip')); if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.style.backgroundColor = c.bg; } catch (e) {} })();
   document.documentElement.classList.add('fx'); setTimeout(() => { if (!window.__fxOK) document.documentElement.classList.remove('fx'); }, 2500);
 </script>
-<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="shell.css?v=91e2a884">
 <style>
   /* продакшн = тот же сайт в чёрных тонах */
   :root { --bg:#0B0A0C; --bg2:#141215; --card:#151317; --fg:#FFF5F8; --fg2:#9A919C; --acc:#E8102A; --line:rgba(255,245,248,.13); }
@@ -312,6 +311,24 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   .solo { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:2vw; align-items:end; }
   .solo .w-name { font-size:clamp(30px,3.4vw,60px); }
 
+  /* ——— как работаю удалённо: четыре шага ——— */
+  .how { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6vh 3vw; list-style:none; counter-reset:h; }
+  .how li { counter-increment:h; padding-top:3vh; border-top:1.5px solid var(--fg); }
+  .how li::before { content:counter(h, decimal-leading-zero); display:block; margin-bottom:2.4vh; font:400 clamp(28px,2.6vw,44px)/1 'Dela Gothic One', 'Arial Black', sans-serif; color:var(--red); }
+  .how h3 { font:400 clamp(22px,1.9vw,32px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; text-transform:uppercase; }
+  .how p { margin-top:14px; font:400 15px/1.55 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.82); }
+  .w-more { display:inline-flex; align-items:center; gap:10px; margin-top:18px; font:600 12px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:var(--fg); border-bottom:1.5px solid var(--red); padding-bottom:4px; }
+  .w-more:hover { color:var(--red); }
+
+  /* ——— цены «от»: название · что входит · цена ——— */
+  .prices { list-style:none; border-top:1.5px solid var(--fg); }
+  .prices li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:2vw 4vw; align-items:baseline; padding:4.5vh 0; border-bottom:1px solid var(--line); }
+  .prices h3 { font:400 clamp(22px,2.2vw,38px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; text-transform:uppercase; }
+  .prices .pd { font:400 15px/1.55 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.82); }
+  .prices .w-more { margin-top:14px; }
+  .prices b { font:400 clamp(28px,2.8vw,48px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.02em; white-space:nowrap; text-align:right; }
+  .prices b i { font:900 .9em/1 'Unbounded', 'Arial', sans-serif; font-style:normal; }   /* в Dela Gothic нет знака рубля */
+
   /* ——— финал ——— */
   .reach { padding:18vh 4vw 16vh; text-align:left; position:relative; overflow:hidden; border-top:1px solid var(--line); }
   .reach::before { content:''; position:absolute; left:-10vw; top:-20vh; width:60vw; height:70vh; border-radius:50%; filter:blur(90px); opacity:.35;
@@ -357,6 +374,9 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     .verts .play b { width:32px; height:32px; } .verts .play b::before { border-width:5px 0 5px 8px; }
     .verts figure figcaption { font-size:10px; }
     .reach .btns .btn { flex:1 1 100%; justify-content:center; }
+    .how { grid-template-columns:1fr; gap:4vh; }
+    .prices li { grid-template-columns:1fr; gap:12px; padding:4vh 0; }
+    .prices b { text-align:left; }
   }
   @media (prefers-reduced-motion: reduce) {
     .glow, .grain, .ticker div, .scroll-cue::after { animation:none; }
@@ -364,22 +384,22 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M671 726Q652 669 620 583L301 583L251 726L0 726L280 0L648 0L930 726ZM563 427Q525 322 485 217L461 152Q426 243 358 427Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 930 726"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 930 726"><use href="#bA"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
-<script src="curtain.js"></script>
-<script src="whip.js"></script>
+<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M898.7 1015.0L677.9 615.0L284.8 615.0L64 1015.0L0 1015.0L552 15.0L598 15.0L1150 1015.0ZM315.7 559.0L647 559.0L481.3 258.9Z"/><path id="bB" vector-effect="non-scaling-stroke" d="M897.5 557.5L898.3 559.0L1008.3 559.0L1187.5 234.3L1196.8 210.6L1201 185.4L1200.6 165.2L1197.1 146.4L1190.7 128.4L1181 110.7L1169.2 95.6L1154.4 81.9L1138.4 71.3L1120 63.0L1099.4 57.7L1078.2 56.0L1057 58.0L1036.5 63.7L1017.3 72.9L1000 85.2L985.1 100.4L973.5 117.1L925.2 88.9L934.4 74.5L944.8 61.3L968.5 38.6L982.4 28.7L996.9 20.2L1027.1 7.8L1059.2 1.1L1076 0.0L1093.1 0.5L1125.4 6.1L1156 17.4L1181.2 32.1L1202.8 49.9L1221.5 71.0L1237.1 95.7L1248.1 121.6L1254.8 148.7L1257.2 176.6L1255.1 205.7L1248.5 233.1L1237.2 260.1L1072.3 559.0L1259.5 559.0L1259.5 615.0L929.2 615.0L930 616.5L928.3 616.5L895.7 557.5Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
+<script src="curtain.js?v=03885306"></script>
+<script src="whip.js?v=fd5305da"></script>
 <div id="ring" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feImage id="lensMap" x="0" y="0" width="96" height="96" preserveAspectRatio="none" result="map"/>
   <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header id="hdr" class="on-dark">
-  <a class="logo" href="#top" aria-label="Александр Абрамович, в начало">А<i>А</i></a>
+  <a class="logo" href="#top" aria-label="Александр Абрамович, в начало"><svg class="a2" viewBox="0 0 1240.7 1015.0" aria-hidden="true" focusable="false"><path class="a2a" fill-rule="evenodd" d="M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z"/><path class="a2b" d="M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z"/></svg></a>
   <span class="hline" aria-hidden="true"></span>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Меню<i aria-hidden="true"></i></button>
+  <button class="fm-btn" id="fmBtn" type="button" aria-expanded="false" aria-haspopup="dialog">меню<i aria-hidden="true"></i></button>
   <nav class="nav" id="nav" aria-label="Разделы">
     <a href="#top" aria-current="page">шоурил</a>
-    <a href="#clips">работы</a>
-    <a href="contacts.html">контакты</a>
+    <a href="#trailers">работы</a>
+    <a href="contacts.html?prod">контакты</a>
   </nav>
 </header>
 
@@ -393,20 +413,20 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     <div class="glow" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <div class="hero-tag">Александр Абрамович<em>монтаж и пост-продакшн · Иркутск</em></div>
+    <div class="hero-tag">Александр Абрамович<em>монтаж и пост-продакшн · удалённо по России</em></div>
     <div class="hero-top">
       <p>Монтаж, цвет, звук, графика и 3D. Клипы артистам, рилсы с концертов, трейлеры спектаклей.</p>
       <ul class="stats">
-        <li><b>10</b><span>проектов<br>с октября</span></li>
-        <li><b>24</b><span>ролика<br>на странице</span></li>
+        <li><b>1:32</b><span>трейлер из часа<br>спектакля</span></li>
+        <li><b>4&nbsp;дня</b><span>до первой версии<br>трейлера</span></li>
         <li><b>3D</b><span>в одном кадре<br>с живыми актёрами</span></li>
       </ul>
     </div>
     <h1 class="hero-h rv"><span><span>Клипы,</span></span><span><span>концерты</span></span><span><span>и&nbsp;<span class="grad">трейлеры</span></span></span></h1>
     <div class="hero-copy">
-      <p>Собираю ролик целиком: от первой склейки до цвета, звука и эффектов. Беру клипы, концерты и вертикали для соцсетей.</p>
+      <p>Собираю ролик целиком: от первой склейки до цвета, звука и эффектов. Беру трейлеры, клипы, концерты и вертикали для соцсетей.</p>
       <div class="btns">
-        <a class="btn" href="#clips">Смотреть работы</a>
+        <a class="btn" href="#trailers">Смотреть работы</a>
         <a class="btn fill" href="#reach">Написать <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -414,33 +434,61 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 
   <div class="ticker dark" aria-hidden="true"><div id="tick"></div></div>
 
-  <section class="cat dark" id="clips" aria-labelledby="h-clips">
-    <div class="cat-h rv"><h2 id="h-clips">Клипы<sup>03</sup></h2><span class="ln"></span><p>Монтаж под бит, цвет, саунд-дизайн, графика и переходы.</p></div>
-    <div id="clipsList"></div>
-  </section>
-
   <section class="cat dark" id="trailers" aria-labelledby="h-tr">
     <div class="cat-h rv"><h2 id="h-tr">Трейлеры<sup>01</sup></h2><span class="ln"></span><p>Живые съёмки, 3D и VFX в одном кадре.</p></div>
     <div id="trList"></div>
   </section>
 
+  <section class="cat dark" id="clips" aria-labelledby="h-clips">
+    <div class="cat-h rv"><h2 id="h-clips">Клипы<sup>03</sup></h2><span class="ln"></span><p>Монтаж под бит, цвет, саунд-дизайн, графика и переходы.</p></div>
+    <div id="clipsList"></div>
+  </section>
+
   <section class="cat dark" id="gigs" aria-labelledby="h-gigs">
-    <div class="cat-h rv"><h2 id="h-gigs">Концерты<sup>03</sup></h2><span class="ln"></span><p>Монтирую вертикали под рилсы и клипы ВК: из своей съёмки из зала или из чужой.</p></div>
+    <div class="cat-h rv"><h2 id="h-gigs">Концерты<sup>03</sup></h2><span class="ln"></span><p>Рекапы и вертикали под рилсы и клипы ВК из записи с зала.</p></div>
     <div id="gigList"></div>
   </section>
 
   <section class="cat dark" id="reels" aria-labelledby="h-reels">
-    <div class="cat-h rv"><h2 id="h-reels">Рилсы<sup>03</sup></h2><span class="ln"></span><p>Бэкстейдж, промо вечеринок и спорт: вертикали под соцсети артистов и организаторов.</p></div>
+    <div class="cat-h rv"><h2 id="h-reels">Рилсы<sup>04</sup></h2><span class="ln"></span><p>Бэкстейдж, промо вечеринок и спорт: вертикали под соцсети артистов и организаторов.</p></div>
     <div id="reelList"></div>
   </section>
 
+  <section class="cat dark" id="how" aria-labelledby="h-how">
+    <div class="cat-h rv"><h2 id="h-how">Удалённо</h2><span class="ln"></span><p>Снимаете вы или ваш оператор, всё остальное делаю я. Работаю из Иркутска с заказчиками по всей России.</p></div>
+    <ol class="how rv">
+      <li><h3>Вы снимаете</h3><p>Сами или с вашим оператором. Если нужен кадр под эффект, как шахматы в «Инь и Янь», заранее скажу, что снять.</p></li>
+      <li><h3>Присылаете ссылку</h3><p>Исходники на Яндекс Диске, Google Drive или в любом облаке. Плюс пара слов: где покажете ролик и когда премьера.</p></li>
+      <li><h3>Смета и&nbsp;срок за&nbsp;день</h3><p>Отвечу в течение дня: как соберу ролик, сколько стоит и когда пришлю первую версию. Начинаю после предоплаты 50%.</p></li>
+      <li><h3>Монтаж</h3><p>Сначала только история и&nbsp;ритм, склейки в&nbsp;удары музыки. Правим, пока не&nbsp;скажете «это финал».</p></li>
+      <li><h3>Цвет и звук</h3><p>Делаю после утверждённого монтажа, поэтому правки не&nbsp;ломают готовый цвет и&nbsp;сведение.</p></li>
+      <li><h3>Мастер и вертикали</h3><p>Два круга правок входят в&nbsp;цену, каждый следующий 7&nbsp;000&nbsp;₽. Потом мастер под&nbsp;сайт и&nbsp;показ, вертикали под&nbsp;соцсети.</p></li>
+    </ol>
+  </section>
+
+  <section class="cat dark" id="price" aria-labelledby="h-price">
+    <div class="cat-h rv"><h2 id="h-price">Цены</h2><span class="ln"></span><p>Точную сумму и срок называю в смете, когда посмотрю исходники. Предоплата 50%. После утверждённого монтажа два круга правок входят в&nbsp;цену, каждый следующий 7&nbsp;000&nbsp;₽.</p></div>
+    <ul class="prices rv">
+      <li><h3>Трейлер или промо</h3>
+        <div><div class="pd">Ролик от&nbsp;60 до&nbsp;90 секунд: монтаж, цвет, звук и&nbsp;мастер под&nbsp;сайт. С&nbsp;3D-сценой, как шахматы в&nbsp;«Инь и&nbsp;Янь», от&nbsp;110&nbsp;000&nbsp;₽.</div><a class="w-more" href="trailer-yin-yang.html">Пример: «Инь и Янь» <span aria-hidden="true">→</span></a></div>
+        <b>от&nbsp;90&nbsp;000&nbsp;<i>₽</i></b></li>
+      <li><h3>Пакет спектакля</h3>
+        <div><div class="pd">Трейлер, три тизера под&nbsp;соцсети и&nbsp;афиша в&nbsp;одном стиле к&nbsp;премьере.</div></div>
+        <b>120&nbsp;000&nbsp;<i>₽</i></b></li>
+      <li><h3>Клип артисту</h3>
+        <div><div class="pd">По вашей съёмке: монтаж под бит, цвет, звук, графика и переходы.</div><a class="w-more" href="#clips">Примеры клипов <span aria-hidden="true">→</span></a></div>
+        <b>от&nbsp;12&nbsp;500&nbsp;<i>₽</i></b></li>
+      <li><h3>Концерт</h3>
+        <div><div class="pd">Анонс, рекап и&nbsp;три вертикали под&nbsp;рилсы из&nbsp;вашей записи. Сезон из&nbsp;четырёх концертов 120&nbsp;000&nbsp;₽.</div><a class="w-more" href="#gigs">Примеры с концертов <span aria-hidden="true">→</span></a></div>
+        <b>35&nbsp;000&nbsp;<i>₽</i></b></li>
+    </ul>
+  </section>
+
   <section class="reach dark" id="reach" aria-labelledby="h-reach">
-    <h2 id="h-reach" class="rv">Снимем<br>клип<i>?</i></h2>
-    <p class="rv">Клип, трейлер или рилсы с концерта. Напишите, что за проект, и я отвечу, как его собрать.</p>
-    <div class="btns rv">
-      <a class="btn fill" href="https://t.me/Abramovich_AB" target="_blank" rel="noopener">Telegram <span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn" href="contacts.html">Все контакты</a>
-    </div>
+    <h2 id="h-reach" class="rv">Пришлите<br>материал<i>.</i></h2>
+    <p class="rv">Трейлер спектакля, клип или рилсы с концерта. Пришлите ссылку на исходники и дату премьеры или события. Отвечу в течение дня.</p>
+    <div class="rv" data-brief=""></div>
+    <div class="bf-alt rv">Без формы: <a href="https://t.me/Abramovich_AB" target="_blank" rel="noopener">@Abramovich_AB</a> в Telegram · <a href="contacts.html?prod">все контакты</a></div>
   </section>
 </main>
 <footer><span>© 2026 Александр Абрамович</span><span>Иркутск · работаю по всей России</span></footer>
@@ -451,27 +499,29 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   <button class="lb-x" id="lbX" type="button" aria-label="Закрыть">×</button>
 </div>
 
-<script src="shell.js"></script>
+<script src="brief.js?v=53354840"></script>
+<script src="shell.js?v=8864b6ba"></script>
 <script>
 const { $, reveal, IS_TOUCH, RM } = Shell;
 const P = 'images/prod/', W = 'images/projects/weeknd-fanclips/reel/';
 
 /* ——— данные ——— */
 const CLIPS = [
-  { id:'militantum', name:'MILITANTUM', sub:'Тёмный принц · фан-клип на альбом', dur:'2:25', big:true, ar:'cine',
+  { id:'gippy', name:'Сопрано', sub:'GIPPY · клип', dur:'2:02', big:true,
+    desc:'Эстетика старой видеокассеты: ночное видение, таймкод, переходы «кадр в кадре». Плюс вертикали под рилсы.',
+    roles:['монтаж','цвет','графика','переходы'], credit:'оператор: Мамед',
+    verts:[ { id:'gippy-r1', cap:'рилс · припев', dur:'0:20' }, { id:'gippy-r2', cap:'рилс · ночь у BMW', dur:'0:20' } ] },
+  { id:'militantum', name:'MILITANTUM', sub:'Тёмный принц · фан-клип на альбом', dur:'2:25',
     desc:'Семь треков альбома в одном клипе: свёл музыку в микс на 2:25 со своими переходами и саунд-дизайном, собрал картинку в едином стиле плёнки и концертного света.',
     roles:['монтаж','цвет','звук','графика'] },
   { id:'fortuna', name:'Highway × White Like Rolls', sub:'FORTUNA 812 · фан-клип к концерту в Иркутске', dur:'0:53',
     desc:'Два трека одним клипом: белая студия на смене бита переходит в чёрную толпу.',
     roles:['монтаж','цвет','звук','графика'] },
-  { id:'gippy', name:'Сопрано', sub:'GIPPY · клип', dur:'2:02',
-    desc:'Эстетика старой видеокассеты: ночное видение, таймкод, переходы «кадр в кадре». Плюс вертикали под рилсы.',
-    roles:['монтаж','цвет','графика','переходы'], credit:'оператор: Мамед',
-    verts:[ { id:'gippy-r1', cap:'рилс · припев', dur:'0:20' }, { id:'gippy-r2', cap:'рилс · ночь у BMW', dur:'0:20' } ] },
 ];
 const TRAILERS = [
   { id:'zhuk', name:'Инь и Янь', sub:'Богдан Жук · трейлер спектакля', dur:'1:32', big:true,
-    desc:'Живые актёры и 3D-шахматы в одном кадре: фигуры разлетаются от смаха, камера пролетает над доской. Голос, музыка и грейд собраны в один ритм. К трейлеру сделал три сторис для соцсетей.',
+    src:P+'yin-yang/trailer-720.mp4', poster:P+'yin-yang/poster-960.jpg', go:'trailer-yin-yang.html', label:'смотреть кейс',
+    desc:'Час спектакля в полторы минуты. Свёл цвет из лога, собрал звук, сделал 3D-шахматы, которые зависают в воздухе после смаха актрисы. Первая версия через 4 дня после съёмки.',
     roles:['монтаж','цвет','звук','3D','VFX'],
     verts:[ { id:'zhuk-r2', cap:'сторис · закулисье', dur:'0:14' }, { id:'zhuk-r3', cap:'сторис · смах', dur:'0:14' }, { id:'zhuk-r1', cap:'сторис · пролёт', dur:'0:11' } ] },
 ];
@@ -487,6 +537,9 @@ const GIGS = [
     verts:[ { src:W+'1.mp4', poster:W+'poster-1.jpg', cap:'moth to a flame' }, { src:W+'2.mp4', poster:W+'poster-2.jpg', cap:'blinding lights' }, { src:W+'3.mp4', poster:W+'poster-3.jpg', cap:'são paulo' } ] },
 ];
 const REELS = [
+  { name:'Пьеро', sub:'Бэкстейдж фотосъёмки · Иркутск, ноябрь 2026', desc:'Три стильных рилса с одной съёмки и четвёртый с готовыми кадрами фотографа. Плёночный цвет, чёрно-белые стоп-кадры в паузе трека под щелчок затвора, склейки точно в удары.',
+    roles:['монтаж','цвет','звук'], credit:'фото: Данила Сусликов', go:'reels-pierrot.html', more:'Как сделаны рилсы',
+    verts:[ { id:'pierrot-1', cap:'pierrot', dur:'0:24' }, { id:'pierrot-2', cap:'violin', dur:'0:24' }, { id:'pierrot-3', cap:'knife', dur:'0:17' }, { id:'pierrot-4', cap:'лиана', dur:'0:18' } ] },
   { name:'Слава, диджей', sub:'Бэкстейдж фотосъёмки · Иркутск, ноябрь 2026', desc:'Снял бэкстейдж и собрал три рилса в эстетике DV-камеры, каждый в своём темпе: тёмное электро, тех-хаус и хард-техно. Окна-кадры на чёрном, сплиты, срывы плёнки и стоп-кадр на дропе.',
     roles:['съёмка','монтаж','цвет','звук'],
     verts:[ { id:'slava-1', cap:'dv', dur:'0:23' }, { id:'slava-2', cap:'свет', dur:'0:21' }, { id:'slava-3', cap:'backstage', dur:'0:16' } ] },
@@ -502,21 +555,20 @@ const SOLO = [
 
 /* ——— разметка ——— */
 const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const shot = (src, poster, label, cls = '', dur = '', cap = '') =>
-  `<a class="shot ${cls}" href="${src}" data-v="${src}" data-cap="${esc(cap || label)}" aria-label="Смотреть: ${esc(cap || label)}">
+const shot = (src, poster, label, cls = '', dur = '', cap = '', go = '') =>
+  `<a class="shot ${cls}" href="${go || src}" data-v="${src}"${go ? ' data-go="1"' : ''} data-cap="${esc(cap || label)}" aria-label="${go ? 'Кейс' : 'Смотреть'}: ${esc(cap || label)}">
      <img src="${poster}" alt="" loading="lazy"><span class="play"><b aria-hidden="true"></b><span>${esc(label)}</span></span>${dur ? `<span class="dur">${dur}</span>` : ''}</a>`;
 const roles = (w) => `<div class="roles">${w.roles.map((r) => `<span>${r}</span>`).join('')}${w.credit ? `<span class="cr">${w.credit}</span>` : ''}</div>`;
 const vertsHtml = (vs, title) => `<div class="verts${vs.length !== 3 ? ' n' + vs.length : ''}">${vs.map((v) => `<figure>${shot(v.src || P + v.id + '.mp4', v.poster || P + v.id + '.jpg', '', 'v916', v.dur || '', `${title} · ${v.cap}`)}<figcaption>${v.cap}</figcaption></figure>`).join('')}</div>`;
 const work = (w) => `<article class="work rv">
-    ${shot(P + w.id + '.mp4', P + w.id + '.jpg', 'смотреть', w.ar || '', w.dur, `${w.name} · ${w.sub}`)}
-    <div class="w-info"><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><div><p class="w-desc">${w.desc}</p>${roles(w)}</div></div>
+    ${shot(w.src || P + w.id + '.mp4', w.poster || P + w.id + '.jpg', w.label || 'смотреть', w.ar || '', w.dur, `${w.name} · ${w.sub}`, w.go)}
+    <div class="w-info"><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><div><p class="w-desc">${w.desc}</p>${roles(w)}${w.go ? `<a class="w-more" href="${w.go}">Как сделан трейлер <span aria-hidden="true">→</span></a>` : ''}</div></div>
     ${w.verts ? `<div class="verts-head">вертикали</div>${vertsHtml(w.verts, w.name)}` : ''}
   </article>`;
-$('clipsList').innerHTML = work(CLIPS[0]) + `<div class="w-grid2">${work(CLIPS[1]) + work({ ...CLIPS[2], verts:null })}</div>`
-  + `<div class="rv"><div class="verts-head">GIPPY · сопрано · вертикали</div>${vertsHtml(CLIPS[2].verts, 'Сопрано')}</div>`;
+$('clipsList').innerHTML = work(CLIPS[0]) + `<div class="w-grid2">${work(CLIPS[1]) + work(CLIPS[2])}</div>`;
 $('trList').innerHTML = TRAILERS.map(work).join('');
 const gig = (g) => `<article class="gig rv">
-    <div class="gig-side"><h3 class="w-name">${esc(g.name)}<small>${esc(g.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${g.desc}</p>${roles(g)}</div>
+    <div class="gig-side"><h3 class="w-name">${esc(g.name)}<small>${esc(g.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${g.desc}</p>${roles(g)}${g.go ? `<a class="w-more" href="${g.go}">${g.more} <span aria-hidden="true">→</span></a>` : ''}</div>
     ${vertsHtml(g.verts, g.name)}</article>`;
 $('gigList').innerHTML = GIGS.map(gig).join('');
 $('reelList').innerHTML = REELS.map(gig).join('') + `<div class="duo">${SOLO.map((w) => `<article class="solo rv">
@@ -565,7 +617,7 @@ let lastFocus = null;
 const openLb = (src, cap) => { lastFocus = document.activeElement; lbV.src = src; $('lbCap').textContent = cap; lb.classList.add('open'); document.body.style.overflow = 'hidden';
   if (!rv.paused) rv.pause(); lbV.play().catch(() => {}); $('lbX').focus(); };
 const closeLb = () => { lb.classList.remove('open'); lbV.pause(); document.body.style.overflow = ''; setTimeout(() => { lbV.removeAttribute('src'); lbV.load(); }, 360); reelSync(reelVis); lastFocus && lastFocus.focus(); };
-document.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (!s) return; e.preventDefault(); openLb(s.dataset.v, s.dataset.cap); });
+document.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (!s || s.dataset.go) return; e.preventDefault(); openLb(s.dataset.v, s.dataset.cap); });
 $('lbX').addEventListener('click', closeLb);
 lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
@@ -574,6 +626,23 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.cont
 window.Boot && Boot.ready(Promise.all([Boot.imgs($('top')), Promise.race([
   new Promise((r) => { if (rv.readyState >= 2) return r(); rv.addEventListener('loadeddata', r, { once: true }); rv.addEventListener('error', r, { once: true }); }),
   new Promise((r) => setTimeout(r, 1500)) ])]));
+
+/* якорь в адресе (#price, #trailers со страниц кейса, услуг и контактов): браузер сам до раздела не доезжает, доводим явно,
+   когда заставка ушла, и ещё раз после загрузки (шрифты и картинки сдвигают разделы), если человек ещё не начал листать.
+   Прыжок сразу, без плавной прокрутки сайта (scroll-behavior:smooth): ехать 10 000 px при входе незачем */
+if (location.hash.length > 1) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) {
+    let y0 = -1;
+    const goHash = () => {
+      if (y0 >= 0 && Math.abs(scrollY - y0) > 4) return;
+      const h = document.documentElement, sb = h.style.scrollBehavior;
+      h.style.scrollBehavior = 'auto'; target.scrollIntoView(); h.style.scrollBehavior = sb; y0 = scrollY;
+    };
+    ((window.Boot && Boot.landed) || Promise.resolve()).then(() => setTimeout(goHash, 0));
+    if (document.readyState === 'complete') setTimeout(goHash, 300); else addEventListener('load', () => setTimeout(goHash, 0), { once: true });
+  }
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru" data-prod>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="bootCss">
+#boot{display:none}
+html.boot #boot{display:block;position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:250;pointer-events:auto;animation:bootKill 0s 4.2s forwards}
+html.boot #boot .pn{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#E8102A}
+html.boot #boot .pn::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:150%;background:linear-gradient(115deg,#E8102A 0%,#FF4F93 25%,#8F3BFF 48%,#3D6BFF 66%,#8F3BFF 84%,#FF4F93 100%);animation:bLq 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+html.boot #boot .m{position:relative;display:block;--F:clamp(64px,12vw,200px);width:calc(var(--F)*1.365);height:calc(var(--F)*1.1);opacity:0;transform:translateY(30px);animation:bIn .3s .12s cubic-bezier(.2,.8,.2,1) forwards}
+html.boot #boot .a{position:absolute;inset:0;display:block}
+html.boot #boot .a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html.boot #boot .a>svg{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.5px}
+html.boot #boot .a+.a>svg{stroke:rgba(11,10,12,.42)}
+html.boot #boot .f{position:absolute;inset:0;clip-path:inset(calc(100% - var(--bp,.12)*100%) 0 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+html.boot #boot .a+.a .f{transition-delay:.09s}
+html.boot #boot .f svg{fill:#fff;stroke:none}
+html.boot #boot .a+.a .f svg{fill:#0B0A0C}
+html.boot #boot .tc,html.boot #boot .rec,html.boot #boot .sp{display:none}
+@keyframes bLq{to{transform:translateX(-33.3%)}}
+@keyframes bIn{to{opacity:1;transform:none}}
+@keyframes bootKill{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* уход дизайн-стороны: шторка уезжает вверх, монограмма вместе с ней — копия cOut / cLogoOut из curtain.js */
+html.boot #boot.out{pointer-events:none;animation:none}
+html.boot #boot.out .pn{animation:bOut .62s cubic-bezier(.7,0,.25,1) forwards}
+html.boot #boot.out .m{opacity:1;animation:bUp .62s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes bOut{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes bUp{from{transform:none}to{transform:translateY(-12vh)}}
+/* продакшн: чёрная плёнка, зерно мелкое и слабое, таймкод, REC; уход — пролёт вбок */
+html.boot-prod #boot .pn{background:#0B0A0C}
+html.boot-prod #boot .pn::before{display:none}
+html.boot-prod #boot .pn::after{content:'';position:absolute;inset:-24px;opacity:.05;pointer-events:none;mix-blend-mode:screen;animation:bGr .4s steps(4) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px}
+html.boot-prod #boot .a>svg{stroke:rgba(255,245,248,.32)}
+html.boot-prod #boot .a+.a>svg{stroke:rgba(255,245,248,.32)}
+html.boot-prod #boot .a:first-child .f svg{fill:url(#bLg)}
+html.boot-prod #boot .a+.a .f svg{fill:#FFF5F8}
+html.boot-prod #boot .tc{display:block;position:absolute;left:16px;bottom:16px;font:400 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:rgba(255,245,248,.45);font-style:normal}
+html.boot-prod #boot .rec{display:block;position:absolute;right:16px;top:16px;width:7px;height:7px;border-radius:50%;background:#E8102A;animation:bRec 1s steps(2) infinite}
+html.boot-prod #boot .sp{display:block;position:absolute;left:100%;height:2px;border-radius:1px;opacity:0;background:linear-gradient(90deg,rgba(255,79,147,0),#FF4F93 30%,#8F3BFF 70%,rgba(61,107,255,0))}
+html.boot-prod #boot .sp:nth-of-type(1){top:22%;width:60vw}
+html.boot-prod #boot .sp:nth-of-type(2){top:41%;width:86vw}
+html.boot-prod #boot .sp:nth-of-type(3){top:63%;width:70vw}
+html.boot-prod #boot .sp:nth-of-type(4){top:78%;width:90vw}
+@media (min-width:821px){
+  html.boot-prod #boot .tc{left:3vw;bottom:3vh;font-size:11px}
+  html.boot-prod #boot .rec{right:3vw;top:3vh}
+  html.boot-prod #boot .sp:nth-of-type(1){width:34vw} html.boot-prod #boot .sp:nth-of-type(2){width:52vw}
+  html.boot-prod #boot .sp:nth-of-type(3){width:40vw} html.boot-prod #boot .sp:nth-of-type(4){width:60vw}
+}
+html.boot-prod #boot.out .pn{animation:bWhip .52s cubic-bezier(.7,0,.25,1) forwards}
+html.boot-prod #boot.out .pn::after{animation:none}
+html.boot-prod #boot.out .m{animation:bSm .52s cubic-bezier(.7,0,.25,1) forwards;transform-origin:100% 50%;filter:url(#bMb)}
+html.boot-prod #boot.out .sp{opacity:.75;animation:bSp .38s cubic-bezier(.5,0,.2,1) forwards}
+html.boot-prod #boot.out .sp:nth-of-type(2){animation-delay:40ms} html.boot-prod #boot.out .sp:nth-of-type(3){animation-delay:70ms} html.boot-prod #boot.out .sp:nth-of-type(4){animation-delay:110ms}
+@keyframes bGr{0%{transform:translate(0,0)}25%{transform:translate(-12px,8px)}50%{transform:translate(10px,-6px)}75%{transform:translate(-6px,-12px)}}
+@keyframes bRec{50%{opacity:0}}
+@keyframes bWhip{to{transform:translateX(-110%)}}
+@keyframes bSm{0%{opacity:1;transform:none}58%{opacity:0}100%{opacity:0;transform:scaleX(1.3)}}
+@keyframes bSp{to{transform:translateX(-200vw)}}
+/* интро страницы ждут, пока шторка откроет экран: показ блоков и заголовок продакшна */
+html.fx.boot-hold .rv.in{opacity:0;transform:translateY(40px)}
+html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
+@media (prefers-reduced-motion:reduce){
+  html.boot #boot .pn::before,html.boot-prod #boot .pn::after,html.boot-prod #boot .rec{animation:none}
+  html.boot #boot .m{opacity:1;transform:none;animation:none}
+  html.boot #boot .f{transition:none}
+  html.boot #boot.out .pn,html.boot #boot.out .m,html.boot-prod #boot.out .pn,html.boot-prod #boot.out .m{animation:none;filter:none}
+  html.boot #boot.out{animation:bFade .2s linear forwards}
+  html.boot-prod #boot.out .sp{display:none}
+  @keyframes bFade{to{opacity:0}}
+}
+</style>
+<script id="bootJs">
+(function () {
+  var d = document, h = d.documentElement, landedR, landed = new Promise(function (r) { landedR = r; });
+  var B = window.Boot = { on: false, landed: Promise.resolve(), ready: function () {}, imgs: function () { return Promise.resolve(); } };
+  try {
+    if (window.__redir) return;                                              // главная уже уводит старую ссылку (#/works…) на новую страницу: заставка будет там
+    var ss = sessionStorage, nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, t = nav && nav.type;
+    if (ss.getItem('curtain') || ss.getItem('whip')) return;                 // пришли шторкой или пролётом: они уже закрывают экран (флаг не трогаем, его прочтут они)
+    if (t === 'back_forward') return;
+    var force = ss.getItem('bootGo'); if (force) ss.removeItem('bootGo');   // переадресация со старой ссылки или 404: это заход снаружи
+    var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+    // своя ссылка без шторки (уменьшенное движение) в той же вкладке; новая вкладка (Ctrl-клик) начинается с history.length 1 — ей заставка нужна
+    if (!force && t === 'navigate' && history.length > 1 && d.referrer && d.referrer.indexOf(base) === 0) return;
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var prod = /production(\.html)?$/.test(location.pathname) || d.documentElement.hasAttribute('data-prod');   // кейсы продакшна: <html data-prod>
+    var warm = nav && (nav.transferSize === 0 || (t === 'reload' && nav.transferSize < 1000));
+    var MIN = RM ? 300 : warm ? 450 : 700, t0 = performance.now();
+    var pending = 0, parsed = false, fonts = false, minOk = false, done = false, isLanded = false, P = .12;
+    h.classList.add('boot', 'boot-hold'); if (prod) h.classList.add('boot-prod'); h.setAttribute('aria-busy', 'true');
+    var el = function () { return d.getElementById('boot'); };
+    var mark = B.log = [], lg = function (k) { mark.push([k, Math.round(performance.now())]); };
+    var setP = function (v) { if (done || v <= P) return; P = v; lg('p' + v); h.style.setProperty('--bp', v); };
+    var land = function () { if (isLanded) return; isLanded = true; h.classList.remove('boot-hold'); landedR(); };
+    // пока шторка закрыта, страницу под ней не листают и фокус по невидимым ссылкам не гуляет: иначе шторка откроется посреди страницы
+    var KEYS = { Tab: 1, Enter: 1, ' ': 1, PageUp: 1, PageDown: 1, ArrowUp: 1, ArrowDown: 1, Home: 1, End: 1 };
+    var stop = function (e) { if (!done) e.preventDefault(); };
+    var stopKey = function (e) { if (!done && KEYS[e.key]) e.preventDefault(); };
+    addEventListener('wheel', stop, { passive: false }); addEventListener('touchmove', stop, { passive: false }); addEventListener('keydown', stopKey, true);
+    var free = function () { removeEventListener('wheel', stop, { passive: false }); removeEventListener('touchmove', stop, { passive: false }); removeEventListener('keydown', stopKey, true); };
+    var finish = function () { land(); free(); var b = el(); if (b) b.remove(); h.classList.remove('boot', 'boot-prod'); h.style.removeProperty('--bp'); h.removeAttribute('aria-busy'); };
+    var blur = function (b) {
+      var f = b.querySelector('#bMb feGaussianBlur'), s = performance.now();
+      if (!f) return;
+      var k = function (n) { var u = Math.min(1, (n - s) / 300); f.setAttribute('stdDeviation', (u * u * 28).toFixed(1) + ' 0'); if (u < 1 && el()) requestAnimationFrame(k); };
+      requestAnimationFrame(k);
+    };
+    var out = function () {
+      var b = el(); if (!b) return finish();
+      b.classList.add('out');
+      setTimeout(land, RM ? 0 : prod ? 160 : 220);
+      setTimeout(finish, RM ? 220 : prod ? 600 : 720);
+      if (prod && !RM) blur(b);
+    };
+    var go = function () {
+      if (done) return;
+      lg(parsed && fonts && minOk && pending <= 0 ? 'go' : 'cap ' + [parsed, fonts, minOk, pending].join());
+      h.style.setProperty('--bp', 1); done = true; h.removeAttribute('aria-busy');
+      setTimeout(out, RM ? 0 : 180);
+    };
+    var check = function () { if (!done && parsed && fonts && minOk && pending <= 0) go(); };
+    B.on = true; B.landed = landed;
+    B.ready = function (p) {
+      if (done) return;
+      pending++; lg('wait');
+      var dec = function () { pending--; lg('got'); if (pending <= 0) setP(.9); check(); };
+      Promise.resolve(p).then(dec, dec);
+    };
+    // первые картинки на экране: раскодированы (или упали) — можно открывать
+    B.imgs = function (root) {
+      var list = [].slice.call((root || d).querySelectorAll('img')).filter(function (i) { var r = i.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0; }).slice(0, 6);
+      return Promise.all(list.map(function (i) {
+        if (i.loading === 'lazy') i.loading = 'eager';
+        return (i.decode ? i.decode() : Promise.resolve()).catch(function () {});
+      }));
+    };
+    // шрифты: fonts.css (свои файлы, бывший Google Fonts) не блокирует отрисовку и зовёт __fcss по onload; дальше ждём сами файлы шрифтов
+    new Promise(function (r) { window.__fcss = r; setTimeout(r, 2500); })
+      .then(function () { lg('css'); return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 0); }); }); })
+      .then(function () { lg('frame'); return d.fonts && d.fonts.ready; })
+      .then(function () { lg('fonts.ready'); })
+      .then(function () { return d.fonts && !d.fonts.check("400 40px 'Dela Gothic One'", 'АА') && d.fonts.load("400 40px 'Dela Gothic One'", 'АА'); })
+      .catch(function () {})
+      .then(function () { fonts = true; setP(.6); check(); });
+    var onParsed = function () { if (parsed || d.readyState === 'loading') return; parsed = true; setP(.3); check(); };
+    d.addEventListener('readystatechange', onParsed); onParsed();
+    setTimeout(function () { minOk = true; check(); }, MIN);
+    setTimeout(go, 3000);                 // потолок: дольше трёх секунд не держим никогда
+    setTimeout(land, 3800);
+    addEventListener('pageshow', function (e) { if (e.persisted) { done = true; finish(); } });
+    if (prod && !RM) {                    // таймкод 25 к/с от первого кадра заставки
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tc = function () {
+        if (done) return;
+        var x = el() && el().querySelector('.tc');
+        if (x) { var f = Math.floor((performance.now() - t0) / 40), s = Math.floor(f / 25); x.textContent = '00:00:' + pad(s % 60) + ':' + pad(f % 25); }
+        requestAnimationFrame(tc);
+      };
+      requestAnimationFrame(tc);
+    }
+  } catch (e) { done = true; h.classList.remove('boot', 'boot-hold', 'boot-prod'); try { if (free) free(); } catch (x) {} }
+})();
+</script>
+<title>Рилсы «Пьеро» — Александр Абрамович</title>
+<meta name="description" content="Рилсы с бэкстейджа фотосъёмки для фотографа Данилы Сусликова: монтаж в удары трека, плёночный цвет и звук.">
+<link rel="canonical" href="https://alexanderabramovich.github.io/portfolio/reels-pierrot.html">
+<meta name="theme-color" content="#F4F2F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Александр Абрамович">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://alexanderabramovich.github.io/portfolio/reels-pierrot.html">
+<meta property="og:title" content="Рилсы «Пьеро» — Александр Абрамович">
+<meta property="og:description" content="Рилсы с бэкстейджа фотосъёмки для фотографа Данилы Сусликова: монтаж в удары трека, плёночный цвет и звук.">
+<meta property="og:image" content="https://alexanderabramovich.github.io/portfolio/og-pierrot.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alexanderabramovich.github.io/portfolio/og-pierrot.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E8102A'/%3E%3Cg fill='%23fff' transform='translate(8.78 14.00) scale(0.03744)'%3E%3Cpath fill-rule='evenodd' d='M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z'/%3E%3Cpath d='M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/dela-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/dela-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/unbounded-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/unbounded-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/golos-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/golos-latin.woff2" crossorigin>
+<link rel="preload" as="style" href="fonts.css?v=540a4ee6">
+<link rel="stylesheet" href="fonts.css?v=540a4ee6" media="print" onload="this.media='all';window.__fcss&&__fcss()">
+<noscript><link rel="stylesheet" href="fonts.css?v=540a4ee6"></noscript>
+<link rel="preload" as="image" href="images/prod/pierrot-1.jpg">
+<script>
+  (function () { try { var c = JSON.parse(sessionStorage.getItem('whip')); if (c && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.style.backgroundColor = c.bg; } catch (e) {} })();
+  document.documentElement.classList.add('fx'); setTimeout(() => { if (!window.__fxOK) document.documentElement.classList.remove('fx'); }, 2500);
+</script>
+<link rel="stylesheet" href="shell.css?v=91e2a884">
+<style>
+  /* кейс продакшна: те же чёрные тона, что production.html и trailer-yin-yang.html */
+  :root { --bg:#0B0A0C; --bg2:#141215; --card:#151317; --fg:#FFF5F8; --fg2:#9A919C; --acc:#E8102A; --line:rgba(255,245,248,.13); }
+  html, body { background:var(--bg); color:var(--fg); }
+  header.solid { background:rgba(11,10,12,.62); box-shadow:inset 0 -1px 0 rgba(255,255,255,.1); }
+  .pill { color:var(--fg); background:linear-gradient(rgba(255,245,248,.06),rgba(255,245,248,.06)) padding-box, linear-gradient(100deg,var(--line),var(--line)) border-box; }
+
+  .wrap { padding:0 4vw; }
+  .back { display:flex; width:max-content; align-items:center; gap:10px; padding:8px 0; font:600 12px 'Unbounded', 'Arial', sans-serif; text-transform:lowercase; color:var(--fg2); transition:color .3s; }
+  .back span { font:400 18px 'Golos Text', system-ui, sans-serif; transition:transform .3s; }
+  .back:hover { color:var(--fg); } .back:hover span { transform:translateX(-5px); }
+
+  /* ——— первый экран: название и четыре рилса ——— */
+  #top { padding-top:calc(var(--hdr) + 4vh); }
+  .c-head { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:4vw; align-items:end; margin-top:3vh; }
+  .kicker { font:600 12px/1.4 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:var(--acc); }
+  .c-h { margin-top:14px; font:400 clamp(52px,8.4vw,168px)/.86 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.05em; text-transform:uppercase; }
+  .lead { max-width:560px; font:500 clamp(16px,1.3vw,20px)/1.45 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.86); }
+  .hero-verts { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1.4vw; margin-top:4vh; }
+
+  /* титры: кто, что, из чего, когда */
+  .credits { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3vw; margin-top:5vh; padding-top:3vh; border-top:1px solid var(--line); }
+  .credits dt { font:600 11px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:var(--fg2); }
+  .credits dd { margin-top:10px; font:500 15px/1.5 'Golos Text', system-ui, sans-serif; }
+
+  /* ——— блоки кейса ——— */
+  .blk { padding:16vh 4vw 0; }
+  .blk-h { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:4vw; align-items:end; margin-bottom:6vh; }
+  .blk-h h2 { font:400 clamp(34px,5.4vw,104px)/.9 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.045em; text-transform:uppercase; }
+  .blk-h h2 small { display:block; margin-bottom:18px; font:600 12px 'Unbounded', 'Arial', sans-serif; letter-spacing:0; color:var(--acc); }
+  .blk-h p { font:400 clamp(16px,1.25vw,19px)/1.55 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.84); }
+  .blk-h p + p { margin-top:1em; }
+
+  .nums { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3vw; }
+  .nums li { list-style:none; padding:3vh 0 0; border-top:1.5px solid var(--fg); }
+  .nums b { display:block; font:400 clamp(40px,5vw,92px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.04em; }
+  .nums b i { font-style:normal; color:var(--acc); }
+  .nums span { display:block; margin-top:14px; font:400 14px/1.45 'Golos Text', system-ui, sans-serif; color:var(--fg2); }
+
+  .cap { margin-top:12px; font:500 12px 'Unbounded', 'Arial', sans-serif; color:var(--fg2); text-transform:lowercase; }
+  .cap b { font-weight:600; color:var(--fg); margin-right:8px; }
+
+  /* телефон / плёнка: тянем шторку, кадры вертикальные */
+  .pairs { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:3vw 1.4vw; }
+  .ba { position:relative; width:100%; aspect-ratio:9/16; overflow:hidden; border-radius:12px; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; background:var(--bg2); }
+  .ba img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .ba .before { clip-path:inset(0 calc(100% - var(--p,50%)) 0 0); }
+  .ba .bar { position:absolute; top:0; bottom:0; left:var(--p,50%); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.2); }
+  .ba .knob { position:absolute; top:50%; left:var(--p,50%); width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; display:grid; place-items:center; color:#fff;
+    background:rgba(20,16,24,.45); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7); font:600 15px 'Golos Text', system-ui, sans-serif; }
+  .ba:focus-visible { outline:2px solid var(--acc); outline-offset:4px; }
+  .ba .tag { position:absolute; top:12px; z-index:1; padding:7px 10px; border-radius:16px; font:600 9px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:#fff; background:rgba(20,16,24,.55); }
+  .ba .tag.l { left:10px; } .ba .tag.r { right:10px; background:var(--acc); }
+
+  /* три стильных рилса: три колонки */
+  .more { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3vw; }
+  .more li { list-style:none; padding-top:3vh; border-top:1px solid var(--line); }
+  .more h3 { font:400 clamp(24px,2.2vw,38px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; text-transform:uppercase; }
+  .more p { margin-top:14px; font:400 15px/1.55 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.82); }
+
+  /* рилс с фото: текст и ролик рядом */
+  .photo-duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:4vw; align-items:end; }
+  .photo-duo .blk-h { grid-template-columns:1fr; margin-bottom:0; }
+
+  /* вертикали 9:16 */
+  .shot { position:relative; display:block; width:100%; aspect-ratio:9/16; overflow:hidden; border-radius:10px; background:var(--bg2); cursor:pointer; isolation:isolate; }
+  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .shot:hover img { transform:scale(1.035); }
+  .shot::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(0deg, rgba(11,10,12,.75) 0%, rgba(11,10,12,0) 45%); }
+  .shot .pb { position:absolute; z-index:2; left:14px; bottom:14px; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:rgba(255,245,248,.14);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1.5px rgba(255,245,248,.4); transition:background-color .3s, transform .4s cubic-bezier(.3,1.6,.4,1); }
+  .shot .pb::before { content:''; margin-left:3px; border-style:solid; border-width:7px 0 7px 11px; border-color:transparent transparent transparent #fff; }
+  .shot:hover .pb, .shot:focus-visible .pb { background:var(--acc); transform:scale(1.12); }
+  .shot:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  .shot .dur { position:absolute; z-index:2; right:12px; bottom:26px; font:500 12px 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.8); }
+  figure figcaption.vc { margin-top:10px; font:500 12px 'Unbounded', 'Arial', sans-serif; color:var(--fg2); text-transform:lowercase; }
+
+  /* ——— финал: написать ——— */
+  .reach { margin-top:18vh; padding:16vh 4vw 14vh; position:relative; overflow:hidden; border-top:1px solid var(--line); }
+  .reach h2 { font:400 clamp(44px,8.8vw,170px)/.9 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.045em; text-transform:uppercase; }
+  .reach h2 i { font-style:normal; color:var(--acc); }
+  .reach p { max-width:600px; margin-top:4vh; font:500 clamp(16px,1.4vw,21px)/1.45 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.84); }
+  .btn { display:inline-flex; align-items:center; gap:14px; height:54px; padding:0 22px; border-radius:8px; font:600 13px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase;
+    border:1.5px solid rgba(255,245,248,.5); transition:border-color .3s, background-color .3s; }
+  .btn:hover { border-color:#fff; background:rgba(255,245,248,.08); }
+  .btn.fill { background:#FFF5F8; color:#0B0A0C; border-color:#FFF5F8; }
+  .btn.fill .arr { display:grid; place-items:center; width:30px; height:30px; border-radius:6px; background:var(--acc); color:#fff; font:400 18px 'Golos Text', system-ui, sans-serif; }
+  .btn.fill:hover { background:#fff; }
+  .nextw { display:flex; justify-content:space-between; align-items:center; gap:3vw; padding:8vh 4vw; border-top:1px solid var(--line); }
+  .nextw span { font:600 12px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:var(--fg2); }
+  .nextw b { display:block; margin-top:10px; font:400 clamp(30px,4.4vw,80px)/.9 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.04em; text-transform:uppercase; transition:color .3s; }
+  .nextw a:hover b { color:var(--acc); }
+  .nextw .arr2 { font:400 clamp(30px,4vw,70px)/1 'Golos Text', system-ui, sans-serif; }
+
+  /* ——— плеер рилса со звуком ——— */
+  .lb { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:6vh 4vw; background:rgba(5,4,6,.94); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+    opacity:0; visibility:hidden; transition:opacity .35s, visibility 0s .35s; }
+  .lb.open { opacity:1; visibility:visible; transition:opacity .35s; }
+  .lb video { max-width:100%; max-height:84vh; border-radius:8px; background:#000; }
+  .lb-cap { position:absolute; left:4vw; bottom:3vh; font:600 12px 'Unbounded', 'Arial', sans-serif; color:var(--fg2); text-transform:uppercase; }
+  .lb-x { position:absolute; top:22px; right:4vw; width:52px; height:52px; border-radius:50%; border:1.5px solid rgba(255,245,248,.4); background:none; color:#fff; cursor:pointer; font:400 26px/1 'Golos Text', system-ui, sans-serif; }
+
+  @media (max-width:820px) {
+    #top { padding-top:calc(var(--hdr) + 3vh); }
+    .c-head { grid-template-columns:1fr; gap:2.4vh; }
+    .hero-verts { grid-template-columns:1fr 1fr; gap:10px; }
+    .credits { grid-template-columns:1fr 1fr; gap:4vh 6vw; }
+    .blk { padding-top:11vh; }
+    .blk-h { grid-template-columns:1fr; gap:3vh; margin-bottom:4vh; }
+    .nums { grid-template-columns:1fr; gap:3vh; }
+    .pairs { grid-template-columns:1fr 1fr; gap:4vh 10px; }
+    .more { grid-template-columns:1fr; gap:4vh; }
+    .photo-duo { grid-template-columns:1fr; gap:4vh; }
+    .photo-duo figure { max-width:300px; }
+    .shot .pb { width:36px; height:36px; left:10px; bottom:10px; } .shot .pb::before { border-width:5px 0 5px 8px; }
+    .reach { margin-top:12vh; }
+  }
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><svg width="0" height="0" style="position:absolute" focusable="false"><defs><path id="bA" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="M898.7 1015.0L677.9 615.0L284.8 615.0L64 1015.0L0 1015.0L552 15.0L598 15.0L1150 1015.0ZM315.7 559.0L647 559.0L481.3 258.9Z"/><path id="bB" vector-effect="non-scaling-stroke" d="M897.5 557.5L898.3 559.0L1008.3 559.0L1187.5 234.3L1196.8 210.6L1201 185.4L1200.6 165.2L1197.1 146.4L1190.7 128.4L1181 110.7L1169.2 95.6L1154.4 81.9L1138.4 71.3L1120 63.0L1099.4 57.7L1078.2 56.0L1057 58.0L1036.5 63.7L1017.3 72.9L1000 85.2L985.1 100.4L973.5 117.1L925.2 88.9L934.4 74.5L944.8 61.3L968.5 38.6L982.4 28.7L996.9 20.2L1027.1 7.8L1059.2 1.1L1076 0.0L1093.1 0.5L1125.4 6.1L1156 17.4L1181.2 32.1L1202.8 49.9L1221.5 71.0L1237.1 95.7L1248.1 121.6L1254.8 148.7L1257.2 176.6L1255.1 205.7L1248.5 233.1L1237.2 260.1L1072.3 559.0L1259.5 559.0L1259.5 615.0L929.2 615.0L930 616.5L928.3 616.5L895.7 557.5Z"/><linearGradient id="bLg" x1="0" y1=".15" x2="1" y2=".85"><stop offset="0" stop-color="#E8102A"/><stop offset=".38" stop-color="#FF4F93"/><stop offset=".72" stop-color="#8F3BFF"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient><filter id="bMb" x="-40%" y="0" width="180%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter></defs></svg><div class="pn"><div class="m"><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bA"/></svg></span></span><span class="a"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg><span class="f"><svg viewBox="0 0 1259.5 1015.0"><use href="#bB"/></svg></span></span></div><i class="tc">00:00:00:00</i><i class="rec"></i></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i></div>
+<script src="curtain.js?v=03885306"></script>
+<script src="whip.js?v=fd5305da"></script>
+<div id="ring" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feImage id="lensMap" x="0" y="0" width="96" height="96" preserveAspectRatio="none" result="map"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header id="hdr" class="on-dark">
+  <a class="logo" href="production.html" aria-label="Александр Абрамович, все работы продакшна"><svg class="a2" viewBox="0 0 1240.7 1015.0" aria-hidden="true" focusable="false"><path class="a2a" fill-rule="evenodd" d="M941.1 1015.0L734.1 620.0L415.9 620.0L208.9 1015.0L0 1015.0L524.1 15.0L625.9 15.0L1150 1015.0ZM474.6 508.0L675.4 508.0L575 316.4Z"/><path class="a2b" d="M942.1 621.5L881.8 506.5L883.5 506.5L884.3 508.0L976.8 508.0L1115.9 242.2L1120.7 229.4L1123.5 215.2L1124.2 201.6L1122.8 188.0L1120 176.3L1115.3 164.4L1108.9 153.2L1101.1 143.0L1092 134.0L1081.7 126.4L1070.4 120.3L1058.4 115.8L1042.6 112.6L1026.6 112.2L1010.8 114.5L996.3 119.3L982.1 126.8L970.1 136.2L959.2 148.0L950.9 161.0L852.2 108.0L870.2 80.0L892 55.9L918 35.0L946.2 19.0L977.5 7.5L1009.4 1.3L1042.7 0.3L1074.9 4.5L1101.8 12.2L1127.8 23.8L1151.9 38.8L1172.8 56.2L1192 77.2L1207.9 100.3L1220.1 124.5L1229.2 151.0L1234.9 180.7L1236.1 211.4L1232.5 242.7L1224.6 271.9L1213.9 296.8L1103.2 508.0L1240.7 508.0L1240.7 620.0L943 620.0L943.8 621.5Z"/></svg></a>
+  <span class="hline" aria-hidden="true"></span>
+  <button class="fm-btn" id="fmBtn" type="button" aria-expanded="false" aria-haspopup="dialog">меню<i aria-hidden="true"></i></button>
+  <nav class="nav" id="nav" aria-label="Разделы">
+    <a href="production.html#reels">все работы</a>
+    <a href="#color">разбор</a>
+    <a href="contacts.html?prod">контакты</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="wrap dark">
+    <a class="back" href="production.html#reels"><span aria-hidden="true">←</span>все работы</a>
+    <div class="c-head">
+      <div><p class="kicker">Рилсы с&nbsp;бэкстейджа · 2026</p><h1 class="c-h">Пьеро</h1></div>
+      <p class="lead">Бэкстейдж фотосъёмки для фотографа Данилы Сусликова. Задача: рилсы для его соцсетей, по&nbsp;которым видно и&nbsp;образы, и&nbsp;саму съёмку.</p>
+    </div>
+
+    <div class="hero-verts" id="heroVerts"></div>
+
+    <dl class="credits">
+      <div><dt>Заказчик</dt><dd>Данила Сусликов, фотограф</dd></div>
+      <div><dt>Моя работа</dt><dd>Монтаж, цвет и&nbsp;звук: девять рилсов, здесь четыре стильных</dd></div>
+      <div><dt>Материал</dt><dd>65 клипов с&nbsp;айфона в&nbsp;4K, около 12&nbsp;минут</dd></div>
+      <div><dt>Сроки</dt><dd>Съёмка 28 ноября вечером, первые шесть рилсов к&nbsp;утру</dd></div>
+    </dl>
+  </section>
+
+  <section class="blk dark" id="task" aria-labelledby="h-task">
+    <div class="blk-h rv">
+      <h2 id="h-task"><small>задача</small>Час съёмки в&nbsp;девять рилсов</h2>
+      <div>
+        <p>За&nbsp;час Данила снял модель в&nbsp;четырёх образах: Пьеро на&nbsp;сером фоне, скрипка на&nbsp;красном, нож на&nbsp;оранжевом, блонд на&nbsp;белом. Бэкстейдж снимали на&nbsp;айфон.</p>
+        <p>Нужны были два вида роликов. Простые нарезки по&nbsp;15 секунд с&nbsp;живым цветом, на&nbsp;которые Данила сам кладёт музыку при&nbsp;выкладке. И&nbsp;стильные рилсы со&nbsp;своим треком, цветом и&nbsp;ритмом.</p>
+      </div>
+    </div>
+    <ul class="nums rv">
+      <li><b>65<i>→</i>9</b><span>клипов с&nbsp;телефона в&nbsp;рилсы</span></li>
+      <li><b>1 ночь</b><span>от&nbsp;съёмки до&nbsp;первых шести рилсов</span></li>
+      <li><b>4 образа</b><span>у&nbsp;каждого стильного рилса свой трек и&nbsp;темп</span></li>
+    </ul>
+  </section>
+
+  <section class="blk dark" id="color" aria-labelledby="h-color">
+    <div class="blk-h rv">
+      <h2 id="h-color"><small>цвет</small>Айфон в&nbsp;плёнку</h2>
+      <p>Студийный свет на&nbsp;айфоне даёт ровную плоскую картинку. В&nbsp;стильных рилсах сделал плёночный цвет: тёплая кожа, мягкие тени, зерно и&nbsp;рамка кадра. Слева кадр с&nbsp;телефона, справа из&nbsp;рилса. Потяните ползунок.</p>
+    </div>
+    <div class="pairs" id="pairs"></div>
+  </section>
+
+  <section class="blk dark" id="rhythm" aria-labelledby="h-rhythm">
+    <div class="blk-h rv">
+      <h2 id="h-rhythm"><small>монтаж</small>Склейки в&nbsp;удары</h2>
+      <p>Каждый стильный рилс собран под свой трек. Склейки стоят на&nbsp;басе и&nbsp;клэпах. В&nbsp;паузе трека картинка становится чёрно-белой и&nbsp;идёт пачкой стоп-кадров под&nbsp;щелчок затвора, на&nbsp;дропе возвращается цвет.</p>
+    </div>
+    <ul class="more rv">
+      <li><h3>Pierrot</h3><p>Песня с&nbsp;первой секунды, без&nbsp;вступления. В&nbsp;конце чёрно-белый стоп-кадр крупным планом.</p></li>
+      <li><h3>Violin</h3><p>Склейки только на&nbsp;808 и&nbsp;клэпы. В&nbsp;тишине трека чёрно-белая пачка и&nbsp;четыре щелчка затвора.</p></li>
+      <li><h3>Knife</h3><p>Разгон с&nbsp;окнами и&nbsp;стробом, чёрно-белая пачка в&nbsp;настоящей тишине трека, потом дроп.</p></li>
+    </ul>
+  </section>
+
+  <section class="blk dark" id="photo" aria-labelledby="h-photo">
+    <div class="photo-duo">
+      <div class="blk-h rv">
+        <h2 id="h-photo"><small>фото</small>Бэкстейдж и&nbsp;готовые снимки</h2>
+        <p>Четвёртый рилс показывает результат: видео со&nbsp;съёмки сменяется готовыми снимками Данилы. Склейки на&nbsp;бочку, на&nbsp;каждой смене белая вспышка и&nbsp;щелчок затвора.</p>
+      </div>
+      <figure class="rv" id="photoReel"></figure>
+    </div>
+  </section>
+
+  <section class="reach dark" id="reach" aria-labelledby="h-reach">
+    <h2 id="h-reach" class="rv">Нужны рилсы<br>со&nbsp;съёмки<i>?</i></h2>
+    <p class="rv">Пришлите ссылку на&nbsp;бэкстейдж с&nbsp;телефона или камеры и&nbsp;скажите, где выйдут ролики. Отвечу в&nbsp;течение дня: сколько рилсов получится, сколько стоит и&nbsp;когда будут первые.</p>
+    <div class="rv" data-brief="Рилсы"></div>
+    <div class="bf-alt rv">Без формы: <a href="https://t.me/Abramovich_AB" target="_blank" rel="noopener">@Abramovich_AB</a> в Telegram · <a href="contacts.html?prod">все контакты</a></div>
+  </section>
+
+  <nav class="nextw" aria-label="Следующая работа">
+    <a href="trailer-yin-yang.html"><span>следующая работа</span><b>Инь и&nbsp;Янь</b></a>
+    <a class="arr2" href="trailer-yin-yang.html" aria-hidden="true" tabindex="-1">→</a>
+  </nav>
+</main>
+<footer><span>© 2026 Александр Абрамович</span><span>Иркутск · работаю удалённо по всей России</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр ролика">
+  <video id="lbV" controls playsinline></video>
+  <span class="lb-cap" id="lbCap"></span>
+  <button class="lb-x" id="lbX" type="button" aria-label="Закрыть">×</button>
+</div>
+
+<script src="brief.js?v=53354840"></script>
+<script src="shell.js?v=8864b6ba"></script>
+<script>
+const { $, reveal } = Shell;
+const P = 'images/prod/', Q = 'images/prod/pierrot/';
+
+/* рилсы: стильные из сдачи 28.11 и «Лиана v3» из сдачи 01.12 (те же файлы, что на production.html) */
+const REELS = [
+  { id:'pierrot-1', cap:'pierrot', dur:'0:24' },
+  { id:'pierrot-2', cap:'violin', dur:'0:24' },
+  { id:'pierrot-3', cap:'knife', dur:'0:17' },
+  { id:'pierrot-4', cap:'бэкстейдж и фото', dur:'0:18' },
+];
+/* телефон / плёнка: кадр рилса без плёночного цвета и с ним (секунда рилса) */
+const PAIRS = [
+  { n:1, t:'0:11', cap:'pierrot · крупный план' },
+  { n:2, t:'0:06', cap:'pierrot · серый фон' },
+  { n:3, t:'0:03', cap:'knife · нож' },
+  { n:4, t:'0:11', cap:'knife · белая студия' },
+];
+
+const reel = (r) => `<a class="shot" href="${P + r.id}.mp4" data-v="${P + r.id}.mp4" data-cap="Пьеро · ${r.cap}" aria-label="Смотреть рилс со звуком: ${r.cap}">
+  <img src="${P + r.id}.jpg" alt=""${r.lazy ? ' loading="lazy"' : ''}><span class="pb" aria-hidden="true"></span><span class="dur">${r.dur}</span></a>`;
+$('heroVerts').innerHTML = REELS.map((r) => `<figure>${reel(r)}<figcaption class="vc">${r.cap}</figcaption></figure>`).join('');
+$('photoReel').innerHTML = reel({ ...REELS[3], lazy:true }) + `<figcaption class="vc">бэкстейдж и фото · 0:18</figcaption>`;
+$('pairs').innerHTML = PAIRS.map((p) => `<figure class="rv">
+  <div class="ba" tabindex="0" role="slider" aria-label="Кадр ${p.t}: с телефона и в рилсе" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img src="${Q}film-${p.n}.jpg" alt="${p.cap}, плёночный цвет" loading="lazy"><img class="before" src="${Q}phone-${p.n}.jpg" alt="${p.cap}, кадр с телефона" loading="lazy">
+    <span class="tag l">айфон</span><span class="tag r">рилс</span><span class="bar"></span><span class="knob" aria-hidden="true">⇔</span></div>
+  <figcaption class="cap"><b>${p.t}</b>${p.cap}</figcaption></figure>`).join('');
+reveal();
+
+/* телефон / плёнка: шторка мышью, пальцем и стрелками */
+document.querySelectorAll('.ba').forEach((ba) => {
+  const set = (v) => { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', v + '%'); ba.setAttribute('aria-valuenow', Math.round(v)); };
+  const at = (e) => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let drag = false;
+  ba.addEventListener('pointerdown', (e) => { drag = true; ba.setPointerCapture(e.pointerId); at(e); });
+  ba.addEventListener('pointermove', (e) => { if (drag || e.pointerType === 'mouse') at(e); });
+  ba.addEventListener('pointerup', () => { drag = false; });
+  ba.addEventListener('pointercancel', () => { drag = false; });
+  ba.addEventListener('keydown', (e) => { const v = parseFloat(ba.getAttribute('aria-valuenow')); if (e.key === 'ArrowLeft') { set(v - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(v + 5); e.preventDefault(); } });
+});
+
+/* рилс со звуком: плеер поверх страницы */
+const lb = $('lb'), lbV = $('lbV');
+let lastFocus = null;
+const openLb = (src, cap) => { lastFocus = document.activeElement; lbV.src = src; $('lbCap').textContent = cap; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbV.play().catch(() => {}); $('lbX').focus(); };
+const closeLb = () => { lb.classList.remove('open'); lbV.pause(); document.body.style.overflow = ''; setTimeout(() => { lbV.removeAttribute('src'); lbV.load(); }, 360); lastFocus && lastFocus.focus(); };
+document.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (!s) return; e.preventDefault(); openLb(s.dataset.v, s.dataset.cap); });
+$('lbX').addEventListener('click', closeLb);
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+
+/* заставка уходит, когда раскодированы обложки рилсов */
+window.Boot && Boot.ready(Boot.imgs($('top')));
+</script>
+</body>
+</html>
