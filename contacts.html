@@ -311,7 +311,7 @@ if (document.documentElement.hasAttribute('data-prod')) {
   const logo = document.querySelector('#hdr .logo');
   logo.href = 'production.html'; logo.setAttribute('aria-label', 'Александр Абрамович, все работы продакшна');
   const nav = document.querySelectorAll('#nav a');
-  [['production.html', 'продакшн'], ['production.html#trailers', 'работы'], ['production.html#price', 'цены'], ['contacts.html?prod', 'контакты']].forEach(([h, t], i) => { nav[i].href = h; nav[i].textContent = t; });
+  [['production.html', 'продакшн'], ['production.html#trailers', 'работы'], ['production.html#clips', 'клипы'], ['contacts.html?prod', 'контакты']].forEach(([h, t], i) => { nav[i].href = h; nav[i].textContent = t; });
 }
 
 /* местное время Иркутска: человек из Москвы видит разницу в 5 часов */
