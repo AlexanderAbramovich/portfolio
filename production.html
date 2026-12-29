@@ -452,7 +452,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   </section>
 
   <section class="cat dark" id="youtube" aria-labelledby="h-yt">
-    <div class="cat-h rv"><h2 id="h-yt">YouTube<sup>02</sup></h2><span class="ln"></span><p>Документальные ролики под&nbsp;готовую озвучку: хроника, 3D-карты, графика и&nbsp;звук.</p></div>
+    <div class="cat-h rv"><h2 id="h-yt">YouTube<sup>03</sup></h2><span class="ln"></span><p>Влог, документалка и&nbsp;интро под&nbsp;озвучку: история, графика, цвет и&nbsp;звук.</p></div>
     <div id="ytList"></div>
   </section>
 
@@ -537,6 +537,12 @@ const YT = [
     roles:['монтаж','цвет','звук','музыка','3D','графика'],
     credits:'Хроника: Top Rank, DAZN, PBC, ESPN, Fight Hub TV. Голос диктора: elevenlabs.io. Карта&nbsp;Токио: ©&nbsp;участники&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.',
     marks:[ { t:21.5, tc:'0:21', cap:'первый удар барабана' }, { t:33, tc:'0:33', cap:'герой и злодей' }, { t:142.2, tc:'2:22', cap:'26 боёв без падений' }, { t:177.2, tc:'2:57', cap:'перед гонгом' } ] },
+  { id:'nikolai', hd:true, name:'Зимняя сказка', sub:'Влог мастера из Колорадо · первый ролик канала', dur:'1:27',
+    desc:'Николай чинит холодильники и&nbsp;духовки в&nbsp;горах Колорадо. Из&nbsp;съёмки его рабочих дней я&nbsp;собрал историю на&nbsp;двадцать минут: у&nbsp;каждого вызова своя глава, у&nbsp;терминов пояснения, а&nbsp;дорога и&nbsp;снег остались паузами между ними. Здесь&nbsp;отрывок.',
+    roles:['монтаж','цвет','звук','титры'],
+    credits:'Музыка: Mixkit.',
+    links:[ ['https://youtu.be/gAFpa6LVB5w','весь ролик на YouTube, 20:46','↗'], ['case.html?id=nikolai-ng','оформление канала','→'] ],
+    marks:[ { t:8, tc:'0:08', cap:'живое окошко подписки' }, { t:17.4, tc:'0:17', cap:'ремонт за шесть секунд' }, { t:36, tc:'0:36', cap:'мороз в тепловизоре' }, { t:49.9, tc:'0:49', cap:'обед в горах' } ] },
 ];
 const GIGS = [
   { name:'Дора', sub:'Концерт-холл, Иркутск · 7 ноября', desc:'Три рилса для организаторов: зал, артистка крупно, свет и шоу. Снимал из зала по аккредитации.',
@@ -589,7 +595,7 @@ $('gigList').innerHTML = GIGS.map(gig).join('');
 $('reelList').innerHTML = REELS.map(gig).join('') + `<div class="duo">${SOLO.map((w) => `<article class="solo rv">
     ${shot(P + w.id + '.mp4', P + w.id + '.jpg', '', 'v916', w.dur, `${w.name} · ${w.sub}`)}
     <div><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${w.desc}</p>${roles(w)}</div></article>`).join('')}</div>`;
-const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры','документалки'];
+const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры','документалки','влоги'];
 $('tick').innerHTML = [...words, ...words].map((w) => `<span>${w}</span>`).join('');
 reveal();
 requestAnimationFrame(() => document.querySelector('.hero-h').classList.add('in'));

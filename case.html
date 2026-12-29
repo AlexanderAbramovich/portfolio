@@ -277,6 +277,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 
   /* ролики */
   .vids { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,420px), 1fr)); gap:16px; }
+  .vids + .g-3, .vids + .jrows, .vids + .g-card, .vids + .g-masonry { margin-top:16px; } .vids + .g-story { margin-top:14px; }
   .vids.story { grid-template-columns:repeat(4, minmax(0,1fr)); }
   .vids.story .vt { aspect-ratio:9/16; }
   .vt { position:relative; display:block; width:100%; aspect-ratio:16/9; border:0; padding:0; border-radius:12px; overflow:hidden; background:#000; cursor:pointer; }
@@ -437,7 +438,7 @@ const caseP = fetch('cases.json').then((r) => r.json()).then(({ cases, categorie
   </section>`;
 
   /* обложка-кнопка */
-  if (p.liveUrl) h += `<section class="c-hero rv"><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Открыть живой сайт ↗</span></a></section>`;
+  if (p.liveUrl) h += `<section class="c-hero rv"><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">${esc(p.liveLabel || 'Открыть живой сайт')} ↗</span></a></section>`;
   else if (firstVideo) h += `<section class="c-hero rv"><button type="button" data-vid="${esc(firstVideo)}"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Смотреть ролик ▸</span></button></section>`;
   else if (isDeck) h += `<section class="c-hero rv"><button type="button" data-deck="0"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">Посмотреть презентацию ▸</span></button></section>`;
   else if (p.hero) h += `<section class="c-hero rv"><button type="button" data-lb="0"><img src="${p.cover}" alt="${esc(p.title)}"><span class="badge">${esc(p.hero)}</span></button></section>`;
@@ -449,7 +450,7 @@ const caseP = fetch('cases.json').then((r) => r.json()).then(({ cases, categorie
       <li><b>год</b><span>${esc(p.year)}</span></li>
       <li><b>направление</b><span>${esc(cat)}</span></li>
       ${p.tags.length ? `<li><b>что внутри</b><span>${esc(p.tags.join(' · '))}</span></li>` : ''}
-      ${p.liveUrl ? `<li><b>сайт</b><span><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(p.location || p.liveUrl)}</a></span></li>` : ''}
+      ${p.liveUrl ? `<li><b>${esc(p.liveName || 'сайт')}</b><span><a href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(p.location || p.liveUrl)}</a></span></li>` : ''}
     </ul>
     ${p.steps ? `<div class="steps rv"><h2>этапы работы</h2><ol>${p.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
   </section>`;
@@ -462,7 +463,7 @@ const caseP = fetch('cases.json').then((r) => r.json()).then(({ cases, categorie
       const clean = sec.images || [], photos = sec.photos || [], pairs = sec.pairs || [], vids = sec.videos || [];
       const total = clean.length + photos.length + pairs.length + vids.length;
       const uniform = sec.layout === 'story' ? 'g-story' : sec.layout === 'grid3' ? 'g-3' : p.gridRatio === 'card' ? 'g-card' : sec.layout === 'masonry' ? 'g-masonry' : null;
-      const opts = { maxH: sec.layout === 'tall' ? 680 : sec.layout === 'logo' ? 240 : 520, target: sec.layout === 'tall' ? .9 : sec.layout === 'full' ? .01 : 2.4,
+      const opts = { maxH: sec.maxH || (sec.layout === 'tall' ? 680 : sec.layout === 'logo' ? 240 : 520), target: sec.layout === 'tall' ? .9 : sec.layout === 'full' ? .01 : 2.4,
         narrow: sec.layout === 'logo' ? 1.9 : .01, minRowH: sec.pack === 'free' ? 0 : 150, maxSpread: sec.pack === 'free' ? 99 : 3 };
       const group = (list, alt) => {
         if (uniform) return `<div class="${uniform}">${list.map((s, i) => tile(s, `${p.title} — ${sec.title} — ${i + 1}`, uniform === 'g-3' && sec.ar ? `aspect-ratio:${sec.ar}` : '')).join('')}</div>`;
