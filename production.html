@@ -165,7 +165,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 })();
 </script>
 <title>Продакшн — Александр Абрамович</title>
-<meta name="description" content="Клипы, концерты, рилсы и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA, трейлер «Инь и Янь».">
+<meta name="description" content="Клипы, концерты, рилсы, трейлеры и документальные ролики: монтаж, цвет, звук, графика и 3D. Трейлер «Инь и Янь», «Кракатау», Inoue vs Nery, MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA.">
 <link rel="canonical" href="https://alexanderabramovich.github.io/portfolio/production.html">
 <meta name="theme-color" content="#F4F2F5">
 <meta property="og:type" content="website">
@@ -173,7 +173,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://alexanderabramovich.github.io/portfolio/production.html">
 <meta property="og:title" content="Продакшн — Александр Абрамович">
-<meta property="og:description" content="Клипы, концерты, рилсы и трейлеры: монтаж, цвет, звук, графика и 3D. MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA, трейлер «Инь и Янь».">
+<meta property="og:description" content="Клипы, концерты, рилсы, трейлеры и документальные ролики: монтаж, цвет, звук, графика и 3D. Трейлер «Инь и Янь», «Кракатау», Inoue vs Nery, MILITANTUM, FORTUNA 812, GIPPY, Дора, The Weeknd, ETHNA.">
 <meta property="og:image" content="https://alexanderabramovich.github.io/portfolio/og-prod-2026-11.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -298,6 +298,15 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   .verts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:2vw; margin-top:3vw; }
   .verts.n2, .verts.n1, .verts.n4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
   .verts figure figcaption { margin-top:10px; font:500 12px 'Unbounded', 'Arial', sans-serif; color:var(--fg2); text-transform:lowercase; }
+  .marks { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2vw; margin-top:22px; }   /* моменты: кадр ведёт в ролик с этой секунды */
+  .marks figcaption { margin-top:12px; font:500 12px/1.45 'Unbounded', 'Arial', sans-serif; color:var(--fg2); text-transform:lowercase; }
+  .marks figcaption b { margin-right:10px; font-weight:600; color:var(--fg); white-space:nowrap; }
+  .marks figcaption b::before { content:''; display:inline-block; margin-right:7px; border-style:solid; border-width:4px 0 4px 7px; border-color:transparent transparent transparent var(--red); }
+  .marks .shot::after { display:none; }   /* в кадрах своя графика: кнопка и секунда её не закрывают */
+  .marks .play { left:50%; top:50%; bottom:auto; transform:translate(-50%,-50%); opacity:0; transition:opacity .3s; } .marks .play span { display:none; }
+  .marks .shot:hover .play, .marks .shot:focus-visible .play { opacity:1; }
+  .w-src { margin-top:14px; font:400 12px/1.5 'Golos Text', system-ui, sans-serif; color:var(--fg2); }
+  .w-src a { text-decoration:underline; text-underline-offset:3px; } .w-src a:hover { color:var(--fg); }
   .verts-head { display:flex; align-items:baseline; gap:14px; margin-top:6vh; font:600 12px 'Unbounded', 'Arial', sans-serif; text-transform:uppercase; color:var(--fg2); }
   .verts-head::after { content:''; flex:1; height:1px; background:var(--line); }
 
@@ -325,6 +334,7 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   .prices li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:2vw 4vw; align-items:baseline; padding:4.5vh 0; border-bottom:1px solid var(--line); }
   .prices h3 { font:400 clamp(22px,2.2vw,38px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.03em; text-transform:uppercase; }
   .prices .pd { font:400 15px/1.55 'Golos Text', system-ui, sans-serif; color:rgba(255,245,248,.82); }
+  .w-links { display:flex; flex-wrap:wrap; gap:4px 28px; }
   .prices .w-more { margin-top:14px; }
   .prices b { font:400 clamp(28px,2.8vw,48px)/1 'Dela Gothic One', 'Arial Black', sans-serif; letter-spacing:-.02em; white-space:nowrap; text-align:right; }
   .prices b i { font:900 .9em/1 'Unbounded', 'Arial', sans-serif; font-style:normal; }   /* в Dela Gothic нет знака рубля */
@@ -373,6 +383,8 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
     .play { left:14px; bottom:14px; } .play span { display:none; }
     .verts .play b { width:32px; height:32px; } .verts .play b::before { border-width:5px 0 5px 8px; }
     .verts figure figcaption { font-size:10px; }
+    .marks { gap:20px 10px; grid-template-columns:repeat(2, minmax(0,1fr)); } .marks figcaption { margin-top:9px; font-size:10px; } .marks figcaption b { display:block; margin:0 0 3px; }
+    .marks .play { left:50%; bottom:auto; }
     .reach .btns .btn { flex:1 1 100%; justify-content:center; }
     .how { grid-template-columns:1fr; gap:4vh; }
     .prices li { grid-template-columns:1fr; gap:12px; padding:4vh 0; }
@@ -437,6 +449,11 @@ html.fx.boot-hold .hero-h.in>span>span{transform:translateY(105%)}
   <section class="cat dark" id="trailers" aria-labelledby="h-tr">
     <div class="cat-h rv"><h2 id="h-tr">Трейлеры<sup>01</sup></h2><span class="ln"></span><p>Живые съёмки, 3D и VFX в одном кадре.</p></div>
     <div id="trList"></div>
+  </section>
+
+  <section class="cat dark" id="youtube" aria-labelledby="h-yt">
+    <div class="cat-h rv"><h2 id="h-yt">YouTube<sup>02</sup></h2><span class="ln"></span><p>Документальные ролики под&nbsp;готовую озвучку: хроника, 3D-карты, графика и&nbsp;звук.</p></div>
+    <div id="ytList"></div>
   </section>
 
   <section class="cat dark" id="clips" aria-labelledby="h-clips">
@@ -508,6 +525,19 @@ const TRAILERS = [
     roles:['монтаж','цвет','звук','3D','VFX'],
     verts:[ { id:'zhuk-r2', cap:'сторис · закулисье', dur:'0:14' }, { id:'zhuk-r3', cap:'сторис · смах', dur:'0:14' }, { id:'zhuk-r1', cap:'сторис · пролёт', dur:'0:11' } ] },
 ];
+/* hd: 1080p для большого экрана; marks: кадр и секунда, с которой ролик начнётся; credits: чьи материалы внутри, по условиям лицензий */
+const YT = [
+  { id:'krakatau', hd:true, name:'Кракатау', sub:'Начало документального фильма · 1883 год', dur:'1:20',
+    desc:'Восемьдесят секунд, и&nbsp;у&nbsp;каждой фразы диктора свой кадр. Ожившие снимки и&nbsp;рисунки XIX&nbsp;века, 3D-карта пролива по&nbsp;реальным высотам и&nbsp;волна давления, которая обходит глобус.',
+    roles:['монтаж','цвет','звук','3D','графика'],
+    credits:'Фото Анджера: Woodbury &amp; Page, <a href="https://commons.wikimedia.org/wiki/File:Hoofdstraat_te_Anjer_bij_Serang,_KITLV_3141.tiff" target="_blank" rel="noopener">KITLV 3141</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, и&nbsp;<a href="https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_groot_stuk_koraal_ligt_op_de_plaats_waar_het_postkantoor_te_Anjer_voor_de_uitbarsting_van_de_Karakatau_in_1883_stond._TMnr_60005532.jpg" target="_blank" rel="noopener">Tropenmuseum 60005532</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Музыка: Eugenio&nbsp;Mininni.',
+    marks:[ { t:10.4, tc:'0:10', cap:'99 дней до взрыва' }, { t:42.2, tc:'0:42', cap:'две трети острова' }, { t:54.3, tc:'0:54', cap:'волна давления' }, { t:57.9, tc:'0:57', cap:'вода на 41 метр' } ] },
+  { id:'inoue-nery', hd:true, name:'Inoue vs Nery', sub:'Интро к ролику о бое · на английском', dur:'3:13',
+    desc:'Три минуты до&nbsp;первого гонга. Настил ринга стал кожей барабана: кто падает, тот в&nbsp;него бьёт, а&nbsp;последний удар открывает титр. Прошлое чёрно-белое с&nbsp;красным, цвет приходит вместе с&nbsp;Иноуэ.',
+    roles:['монтаж','цвет','звук','музыка','3D','графика'],
+    credits:'Хроника: Top Rank, DAZN, PBC, ESPN, Fight Hub TV. Голос диктора: elevenlabs.io. Карта&nbsp;Токио: ©&nbsp;участники&nbsp;<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.',
+    marks:[ { t:21.5, tc:'0:21', cap:'первый удар барабана' }, { t:33, tc:'0:33', cap:'герой и злодей' }, { t:142.2, tc:'2:22', cap:'26 боёв без падений' }, { t:177.2, tc:'2:57', cap:'перед гонгом' } ] },
+];
 const GIGS = [
   { name:'Дора', sub:'Концерт-холл, Иркутск · 7 ноября', desc:'Три рилса для организаторов: зал, артистка крупно, свет и шоу. Снимал из зала по аккредитации.',
     roles:['съёмка','монтаж','цвет'],
@@ -538,18 +568,20 @@ const SOLO = [
 
 /* ——— разметка ——— */
 const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const shot = (src, poster, label, cls = '', dur = '', cap = '', go = '') =>
-  `<a class="shot ${cls}" href="${go || src}" data-v="${src}"${go ? ' data-go="1"' : ''} data-cap="${esc(cap || label)}" aria-label="${go ? 'Кейс' : 'Смотреть'}: ${esc(cap || label)}">
+const shot = (src, poster, label, cls = '', dur = '', cap = '', go = '', hd = '') =>
+  `<a class="shot ${cls}" href="${go || src}" data-v="${src}"${hd ? ` data-hd="${hd}"` : ''}${go ? ' data-go="1"' : ''} data-cap="${esc(cap || label)}" aria-label="${go ? 'Кейс' : 'Смотреть'}: ${esc(cap || label)}">
      <img src="${poster}" alt="" loading="lazy"><span class="play"><b aria-hidden="true"></b><span>${esc(label)}</span></span>${dur ? `<span class="dur">${dur}</span>` : ''}</a>`;
 const roles = (w) => `<div class="roles">${w.roles.map((r) => `<span>${r}</span>`).join('')}${w.credit ? `<span class="cr">${w.credit}</span>` : ''}</div>`;
 const vertsHtml = (vs, title) => `<div class="verts${vs.length !== 3 ? ' n' + vs.length : ''}">${vs.map((v) => `<figure>${shot(v.src || P + v.id + '.mp4', v.poster || P + v.id + '.jpg', '', 'v916', v.dur || '', `${title} · ${v.cap}`)}<figcaption>${v.cap}</figcaption></figure>`).join('')}</div>`;
+const marksHtml = (w) => `<div class="marks">${w.marks.map((m, i) => `<figure>${shot(`${P}${w.id}.mp4#t=${m.t}`, `${P}${w.id}-${i + 1}.jpg`, '', '', '', `${w.name} · ${m.cap}`, '', w.hd ? `${P}${w.id}-hd.mp4#t=${m.t}` : '')}<figcaption><b>${m.tc}</b>${m.cap}</figcaption></figure>`).join('')}</div>`;
 const work = (w) => `<article class="work rv">
-    ${shot(w.src || P + w.id + '.mp4', w.poster || P + w.id + '.jpg', w.label || 'смотреть', w.ar || '', w.dur, `${w.name} · ${w.sub}`, w.go)}
-    <div class="w-info"><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><div><p class="w-desc">${w.desc}</p>${roles(w)}${w.go ? `<a class="w-more" href="${w.go}">Как сделан трейлер <span aria-hidden="true">→</span></a>` : ''}</div></div>
-    ${w.verts ? `<div class="verts-head">вертикали</div>${vertsHtml(w.verts, w.name)}` : ''}
+    ${shot(w.src || P + w.id + '.mp4', w.poster || P + w.id + '.jpg', w.label || 'смотреть', w.ar || '', w.dur, `${w.name} · ${w.sub}`, w.go, w.hd ? `${P}${w.id}-hd.mp4` : '')}
+    <div class="w-info"><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><div><p class="w-desc">${w.desc}</p>${roles(w)}${w.credits ? `<p class="w-src">${w.credits}</p>` : ''}${w.go ? `<a class="w-more" href="${w.go}">Как сделан трейлер <span aria-hidden="true">→</span></a>` : ''}${w.links ? `<div class="w-links">${w.links.map(([h, l, a]) => `<a class="w-more" href="${h}"${/^https/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${l} <span aria-hidden="true">${a}</span></a>`).join('')}</div>` : ''}</div></div>
+    ${w.marks ? `<div class="verts-head">моменты</div>${marksHtml(w)}` : ''}${w.verts ? `<div class="verts-head">вертикали</div>${vertsHtml(w.verts, w.name)}` : ''}
   </article>`;
 $('clipsList').innerHTML = work(CLIPS[0]) + `<div class="w-grid2">${work(CLIPS[1]) + work(CLIPS[2])}</div>`;
 $('trList').innerHTML = TRAILERS.map(work).join('');
+$('ytList').innerHTML = YT.map(work).join('');
 const gig = (g) => `<article class="gig rv">
     <div class="gig-side"><h3 class="w-name">${esc(g.name)}<small>${esc(g.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${g.desc}</p>${roles(g)}${g.go ? `<a class="w-more" href="${g.go}">${g.more} <span aria-hidden="true">→</span></a>` : ''}</div>
     ${vertsHtml(g.verts, g.name)}</article>`;
@@ -557,7 +589,7 @@ $('gigList').innerHTML = GIGS.map(gig).join('');
 $('reelList').innerHTML = REELS.map(gig).join('') + `<div class="duo">${SOLO.map((w) => `<article class="solo rv">
     ${shot(P + w.id + '.mp4', P + w.id + '.jpg', '', 'v916', w.dur, `${w.name} · ${w.sub}`)}
     <div><h3 class="w-name">${esc(w.name)}<small>${esc(w.sub)}</small></h3><p class="w-desc" style="margin-top:18px">${w.desc}</p>${roles(w)}</div></article>`).join('')}</div>`;
-const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры'];
+const words = ['монтаж','цвет','звук','VFX','3D','графика','клипы','концерты','рилсы','трейлеры','документалки'];
 $('tick').innerHTML = [...words, ...words].map((w) => `<span>${w}</span>`).join('');
 reveal();
 requestAnimationFrame(() => document.querySelector('.hero-h').classList.add('in'));
@@ -596,11 +628,13 @@ if (!IS_TOUCH) document.querySelectorAll('.shot').forEach((s) => {
 
 /* ——— плеер ——— */
 const lb = $('lb'), lbV = $('lbV');
+/* 1080p сжат в AV1 (в H.264 файл вышел бы больше 100 МБ, GitHub такой не берёт): только большой экран и только если браузер его играет, иначе 720p */
+const HD = !matchMedia('(max-width:820px)').matches && !(navigator.connection && navigator.connection.saveData) && lbV.canPlayType('video/mp4; codecs="av01.0.08M.10"') !== '';
 let lastFocus = null;
 const openLb = (src, cap) => { lastFocus = document.activeElement; lbV.src = src; $('lbCap').textContent = cap; lb.classList.add('open'); document.body.style.overflow = 'hidden';
   if (!rv.paused) rv.pause(); lbV.play().catch(() => {}); $('lbX').focus(); };
 const closeLb = () => { lb.classList.remove('open'); lbV.pause(); document.body.style.overflow = ''; setTimeout(() => { lbV.removeAttribute('src'); lbV.load(); }, 360); reelSync(reelVis); lastFocus && lastFocus.focus(); };
-document.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (!s || s.dataset.go) return; e.preventDefault(); openLb(s.dataset.v, s.dataset.cap); });
+document.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (!s || s.dataset.go) return; e.preventDefault(); openLb(HD && s.dataset.hd || s.dataset.v, s.dataset.cap); });
 $('lbX').addEventListener('click', closeLb);
 lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
